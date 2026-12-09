@@ -1,0 +1,30 @@
+# Cinderwood
+
+A [Unity 2D játékfejlesztés](https://github.com/JuhaszZoltan/Unity2DGameDev2026) jegyzet mintaprojektje: egy 2D platformer, amely a jegyzet fejezeteit követve épül fel. Egy varázslótanonc átverekszi magát egy elátkozott erdőn, hogy újra meggyújtsa az őrtorony jelzőtüzét.
+
+**Unity:** 6.7 LTS (6000.7.0f1), Universal 2D
+
+## A projekt fejezetről fejezetre
+
+A `main` ág története a jegyzet fejezeteit követi: minden fejezet végén egy commit rögzíti a projekt aktuális állapotát. Ha elakadsz, vagy csak egy későbbi fejezettől szeretnél bekapcsolódni, a megfelelő commitból indulhatsz.
+
+| Fejezet | Mi van benne |
+|---|---|
+| 1. | Üres Universal 2D projekt a saját `Assets/_Project` mappával; `Sandbox` scene a kísérletekhez: `Box`, `Ground`, `Coin` a `Spinner` scripttel |
+
+## Megnyitás
+
+1. Telepítsd a Unity Hubot és benne a Unity 6.7 LTS szerkesztőt (a jegyzet 1. fejezete lépésenként leírja).
+2. A Unity Hub **Projects** oldalán az **Add** gombbal add hozzá a letöltött mappát, majd nyisd meg.
+3. Az első megnyitás percekig tart: a Unity ekkor építi fel a `Library` mappát, amely szándékosan nincs a repóban.
+4. Ha a megnyitás után üres jelenetet látsz, nem hiányzik semmi: a Unity ilyenkor nem tudja, melyik jelenettel kezdjen. A Project ablakban nyisd meg az `Assets/_Project/Scenes` mappát, és kattints duplán a jelenetre.
+
+Ha a Hub más szerkesztőverziót ajánl fel, válaszd a 6000.7-es sort: újabb verzióval megnyitva a projekt átalakul, és visszafelé már nem nyitható meg.
+
+A `Library`, a `Temp`, a `Logs` és a `UserSettings` mappát a `.gitignore` kihagyja: ezeket a Unity minden gépen újra létrehozza.
+
+## Közreműködők
+
+Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/).
+
+Készült a [BMSZC Verebélÿ László Technikum](https://www.verebelyszki.hu/) számára.

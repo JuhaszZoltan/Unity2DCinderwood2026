@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -57,10 +57,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -86,7 +86,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -137,16 +137,16 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Tilesheet - WOODS_0
+      name: Woods_Ground
       rect:
         serializedVersion: 2
-        x: 0
-        y: 191
-        width: 97
-        height: 97
+        x: 416
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
       pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 32, y: 32, z: 32, w: 32}
       customData: 
       outline: []
       physicsShape: []
@@ -159,67 +159,45 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tilesheet - WOODS_1
+      name: Woods_Platform
       rect:
         serializedVersion: 2
-        x: 127
-        y: 0
-        width: 258
-        height: 288
+        x: 416
+        y: 96
+        width: 96
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 32, y: 0, z: 32, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d3e7047b9ef6c2d80800000000000000
-      internalID: -8274115365793923523
+      spriteID: 39f11122ad38da948b47da7568796b53
+      internalID: 2020810427
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tilesheet - WOODS_2
+      name: Woods_PlatformStone
       rect:
         serializedVersion: 2
-        x: 383
-        y: 0
-        width: 129
-        height: 288
+        x: 384
+        y: 160
+        width: 128
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 32, y: 0, z: 32, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1bec1bc591ad6ee40800000000000000
-      internalID: 5685471382066024113
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Tilesheet - WOODS_3
-      rect:
-        serializedVersion: 2
-        x: 31
-        y: 31
-        width: 66
-        height: 98
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a360d8cbe6155ae40800000000000000
-      internalID: 5667025242167248442
+      spriteID: 5ee6635e0df707a488b34f5e4aba70ae
+      internalID: -1582055019
       vertices: []
       indices: 
       edges: []
@@ -228,7 +206,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: c674c7fb92edb72449b55ed0bde9dbc4
     internalID: 0
     vertices: []
     indices: 
@@ -238,10 +216,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Tilesheet - WOODS_0: 8749218646506458846
       Tilesheet - WOODS_1: -8274115365793923523
       Tilesheet - WOODS_2: 5685471382066024113
       Tilesheet - WOODS_3: 5667025242167248442
+      Woods_Ground: 8749218646506458846
+      Woods_Platform: 2020810427
+      Woods_PlatformStone: -1582055019
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

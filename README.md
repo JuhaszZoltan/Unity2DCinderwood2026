@@ -12,6 +12,7 @@ A `main` ág története a jegyzet fejezeteit követi: minden fejezet végén eg
 |---|---|
 | 1. | Üres Universal 2D projekt a saját `Assets/_Project` mappával; `Sandbox` scene a kísérletekhez: `Box`, `Ground`, `Coin` a `Spinner` scripttel |
 | 2. | Az erdő grafikája (`Assets/ThirdParty/KarsioriWoods`); `Level01` scene hat háttérréteggel, sorting layerek, parallaxis (`ParallaxLayer`), ideiglenes kameramozgatás (`DebugCameraPan`) |
+| 3. | A csempelap három sprite-ja 9-slicinghez; `Ground`, `Platform`, `PlatformStone` (variant) és `TestBall` prefab; az első pályaszakasz a `Level` alatt, `Ground` layer; `Bouncy` Physics Material 2D |
 
 ## Megnyitás
 

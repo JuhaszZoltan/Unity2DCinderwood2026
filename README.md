@@ -15,6 +15,7 @@ A `main` ág története a jegyzet fejezeteit követi: minden fejezet végén eg
 | 3. | A csempelap három sprite-ja 9-slicinghez; `Ground`, `Platform`, `PlatformStone` (variant) és `TestBall` prefab; az első pályaszakasz a `Level` alatt, `Ground` layer; `Bouncy` Physics Material 2D |
 | 4. | A hős grafikája (`Assets/ThirdParty/LuizMeloWizard`, nyolc sprite sheet rácsra szeletelve, pivot a talpnál); `Player` a `Level01` scene-ben és prefabként: Rigidbody 2D, Capsule Collider 2D, `Player` tag |
 | 5. | A hős animációi (`Assets/_Project/Animations/Player`): `Player_Idle` és `Player_Run` clip, `Player` Animator Controller a `Speed` paraméterrel és a két átmenettel; Animator a `Player` prefabon |
+| 6. | A hős mozgása: `PlayerMovement` script (Input System *Move* akció, `linearVelocityX`, `flipX`, az Animator `Speed` paramétere); `NoFriction` Physics Material 2D a kapszulán; a `DebugCameraPan` kikapcsolva |
 
 ## Megnyitás
 

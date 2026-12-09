@@ -11,6 +11,7 @@ A `main` ág története a jegyzet fejezeteit követi: minden fejezet végén eg
 | Fejezet | Mi van benne |
 |---|---|
 | 1. | Üres Universal 2D projekt a saját `Assets/_Project` mappával; `Sandbox` scene a kísérletekhez: `Box`, `Ground`, `Coin` a `Spinner` scripttel |
+| 2. | Az erdő grafikája (`Assets/ThirdParty/KarsioriWoods`); `Level01` scene hat háttérréteggel, sorting layerek, parallaxis (`ParallaxLayer`), ideiglenes kameramozgatás (`DebugCameraPan`) |
 
 ## Megnyitás
 
@@ -22,6 +23,10 @@ A `main` ág története a jegyzet fejezeteit követi: minden fejezet végén eg
 Ha a Hub más szerkesztőverziót ajánl fel, válaszd a 6000.7-es sort: újabb verzióval megnyitva a projekt átalakul, és visszafelé már nem nyitható meg.
 
 A `Library`, a `Temp`, a `Logs` és a `UserSettings` mappát a `.gitignore` kihagyja: ezeket a Unity minden gépen újra létrehozza.
+
+## Felhasznált grafika
+
+A projekt mások szabadon felhasználható (CC0) munkáira épül; a szerzők és a források a [CREDITS.md](CREDITS.md) fájlban vannak.
 
 ## Közreműködők
 

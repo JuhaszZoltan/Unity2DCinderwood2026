@@ -14,7 +14,8 @@ GameObject:
   - component: {fileID: 6617212485085405494}
   - component: {fileID: 8740020094908394715}
   - component: {fileID: 6037503599874115690}
-  m_Layer: 0
+  - component: {fileID: 5124378145313334487}
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -203,3 +204,18 @@ MonoBehaviour:
   _groundLayer:
     serializedVersion: 2
     m_Bits: 8
+--- !u!114 &5124378145313334487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8169554772404381063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c83667e8c97b5a2409feae72b98dbb59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCaster
+  _fireboltPrefab: {fileID: 6796591381936967479, guid: 82abbad27a36eda40a7563035a6d6b42, type: 3}
+  _castOffset: {x: 0.8, y: 1}
+  _cooldown: 0.5

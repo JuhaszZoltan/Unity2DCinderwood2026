@@ -17,6 +17,7 @@ A `main` ág története a jegyzet fejezeteit követi: minden fejezet végén eg
 | 5. | A hős animációi (`Assets/_Project/Animations/Player`): `Player_Idle` és `Player_Run` clip, `Player` Animator Controller a `Speed` paraméterrel és a két átmenettel; Animator a `Player` prefabon |
 | 6. | A hős mozgása: `PlayerMovement` script (Input System *Move* akció, `linearVelocityX`, `flipX`, az Animator `Speed` paramétere); `NoFriction` Physics Material 2D a kapszulán; a `DebugCameraPan` kikapcsolva |
 | 7. | Ugrás: a *Jump* akció, Gravity Scale 3, talajérzékelés (`Physics2D.OverlapBox`, `Ground` layer), coyote time, jump buffer, változó magasságú ugrás; `Player_Jump` és `Player_Fall` clip, az Animator `IsGrounded` és `VelocityY` paramétere, Any State átmenetek |
+| 8. | Tűzgolyó: új *Cast* akció (K, jobb egérgomb, gamepad East), `Player` és `PlayerAttack` layer, Layer Collision Matrix, `Breakable` tag; `Firebolt` prefab (Kinematic Rigidbody 2D, trigger collider, `Trail` részecskék), `FireboltExplosion` részecskeprefab, szétlőhető `Crate`; `Firebolt` és `PlayerCaster` script (`Instantiate`, `Destroy`, `OnTriggerEnter2D`, cooldown) |
 
 ## Megnyitás
 

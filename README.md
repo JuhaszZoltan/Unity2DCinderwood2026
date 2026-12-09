@@ -16,6 +16,7 @@ A `main` ág története a jegyzet fejezeteit követi: minden fejezet végén eg
 | 4. | A hős grafikája (`Assets/ThirdParty/LuizMeloWizard`, nyolc sprite sheet rácsra szeletelve, pivot a talpnál); `Player` a `Level01` scene-ben és prefabként: Rigidbody 2D, Capsule Collider 2D, `Player` tag |
 | 5. | A hős animációi (`Assets/_Project/Animations/Player`): `Player_Idle` és `Player_Run` clip, `Player` Animator Controller a `Speed` paraméterrel és a két átmenettel; Animator a `Player` prefabon |
 | 6. | A hős mozgása: `PlayerMovement` script (Input System *Move* akció, `linearVelocityX`, `flipX`, az Animator `Speed` paramétere); `NoFriction` Physics Material 2D a kapszulán; a `DebugCameraPan` kikapcsolva |
+| 7. | Ugrás: a *Jump* akció, Gravity Scale 3, talajérzékelés (`Physics2D.OverlapBox`, `Ground` layer), coyote time, jump buffer, változó magasságú ugrás; `Player_Jump` és `Player_Fall` clip, az Animator `IsGrounded` és `VelocityY` paramétere, Any State átmenetek |
 
 ## Megnyitás
 

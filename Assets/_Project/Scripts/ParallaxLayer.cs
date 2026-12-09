@@ -4,7 +4,12 @@
 /// Egy háttérréteget részben a kamerával együtt mozgat: ettől a réteg távolabbinak látszik (parallaxis).
 /// Olyan GameObjectre való, amelynek Sprite Renderere Tiled módban legalább három képnyi széles.
 /// A kamerát nem keresi meg: az Inspectorban kell behúzni.
+/// Függőlegesen a réteg teljesen a kamerával megy: a háttérképek pontosan egy képernyőnyi magasak,
+/// így a kamera fölött és alatt soha nem marad üres sáv.
 /// </summary>
+// A háttérnek a kamera UTÁN kell igazodnia. A kamerát a 9. fejezettől a Cinemachine mozgatja,
+// szintén a LateUpdate-ben; ez a sor mondja meg, hogy a mi LateUpdate-ünk később fusson az övénél.
+[DefaultExecutionOrder(100)]
 public class ParallaxLayer : MonoBehaviour
 {
     [Tooltip("A kamera, amelyet a réteg követ (MainCamera).")]
@@ -26,9 +31,9 @@ public class ParallaxLayer : MonoBehaviour
     // LateUpdate, nem Update: ekkor a kamera ebben a képkockában már a végleges helyén van.
     private void LateUpdate()
     {
-        float cameraX = _cameraTransform.position.x;
-        float followed = cameraX * _followFactor;
-        float lag = cameraX - followed;
+        Vector3 cameraPosition = _cameraTransform.position;
+        float followed = cameraPosition.x * _followFactor;
+        float lag = cameraPosition.x - followed;
 
         // Ha a lemaradás eléri egy kép szélességét, a réteg egy képnyit előreugrik.
         // A minta ismétlődik, ezért az ugrás a Game nézetben nem látszik.
@@ -36,7 +41,7 @@ public class ParallaxLayer : MonoBehaviour
 
         transform.position = new Vector3(
             _startPosition.x + followed + wrap,
-            _startPosition.y,
+            _startPosition.y + cameraPosition.y,
             _startPosition.z);
     }
 }

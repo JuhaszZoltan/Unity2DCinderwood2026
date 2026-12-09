@@ -18,6 +18,7 @@ A `main` ág története a jegyzet fejezeteit követi: minden fejezet végén eg
 | 6. | A hős mozgása: `PlayerMovement` script (Input System *Move* akció, `linearVelocityX`, `flipX`, az Animator `Speed` paramétere); `NoFriction` Physics Material 2D a kapszulán; a `DebugCameraPan` kikapcsolva |
 | 7. | Ugrás: a *Jump* akció, Gravity Scale 3, talajérzékelés (`Physics2D.OverlapBox`, `Ground` layer), coyote time, jump buffer, változó magasságú ugrás; `Player_Jump` és `Player_Fall` clip, az Animator `IsGrounded` és `VelocityY` paramétere, Any State átmenetek |
 | 8. | Tűzgolyó: új *Cast* akció (K, jobb egérgomb, gamepad East), `Player` és `PlayerAttack` layer, Layer Collision Matrix, `Breakable` tag; `Firebolt` prefab (Kinematic Rigidbody 2D, trigger collider, `Trail` részecskék), `FireboltExplosion` részecskeprefab, szétlőhető `Crate`; `Firebolt` és `PlayerCaster` script (`Instantiate`, `Destroy`, `OnTriggerEnter2D`, cooldown) |
+| 9. | Kamera: előbb saját `CameraFollow` script (`LateUpdate`, `Vector3.SmoothDamp`), aztán a Cinemachine csomag (6.7.0): `FollowCamera` (Cinemachine Camera, Position Composer holtsávval, csillapítással és előretekintéssel), Cinemachine Brain a `MainCamera` objektumon, pályahatár a `CameraBounds` objektummal (Box Collider 2D, saját `CameraBounds` layer) és a Cinemachine Confiner 2D bővítménnyel; a `ParallaxLayer` függőlegesen is követi a kamerát; a `DebugCameraPan` component lekerült a kameráról |
 
 ## Megnyitás
 

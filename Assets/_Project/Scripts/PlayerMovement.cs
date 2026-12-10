@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 /// A hős mozgása: futás és ugrás. A Move akció alapján beállítja a Rigidbody 2D vízszintes sebességét,
 /// a Jump akcióra felfelé löki a hőst (csak talajról), a hőst a haladás irányába fordítja,
 /// és átadja az Animatornak, amit az a mozdulat kiválasztásához tudni akar (Speed, IsGrounded, VelocityY).
+/// A Knockback metódussal kívülről rövid időre elvehető tőle az irányítás (sérülés).
 /// Arra a GameObjectre való, amelyen a Rigidbody 2D, a Sprite Renderer és az Animator van;
 /// a sprite pivotja a talpnál legyen, mert a talajt a script a transform.position körül keresi.
 /// A projektszintű Input System-akciókra (InputSystem_Actions) támaszkodik.
@@ -54,6 +55,9 @@ public class PlayerMovement : MonoBehaviour
     // Az Update jelzi, hogy a játékos felfelé menet elengedte a gombot; a FixedUpdate hajtja végre.
     private bool _jumpCutRequested;
 
+    // Amíg pozitív (másodperc), a játékos nem irányít: a hőst a visszalökés viszi.
+    private float _controlLockTimer;
+
     private void Awake()
     {
         // Mindent egyszer keresünk meg, nem képkockánként.
@@ -62,6 +66,17 @@ public class PlayerMovement : MonoBehaviour
         _animator = GetComponent<Animator>();
         _moveAction = InputSystem.actions.FindAction("Move");
         _jumpAction = InputSystem.actions.FindAction("Jump");
+    }
+
+    /// <summary>
+    /// Visszalökés: a hős a megadott sebességgel elrepül, és rövid ideig nem irányítható.
+    /// </summary>
+    /// <param name="velocity">A lökés sebessége unit/másodpercben.</param>
+    /// <param name="duration">Ennyi másodpercig nem írja felül a futás a vízszintes sebességet.</param>
+    public void Knockback(Vector2 velocity, float duration)
+    {
+        _rigidbody.linearVelocity = velocity;
+        _controlLockTimer = duration;
     }
 
     // A bemenetet képkockánként olvassuk, hogy a játékos szándéka mindig friss legyen.
@@ -127,6 +142,14 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             _coyoteTimer -= Time.fixedDeltaTime;
+        }
+
+        // Visszalökés alatt nem nyúlunk a sebességhez: különben a futás azonnal felülírná a lökést.
+        if (_controlLockTimer > 0f)
+        {
+            _controlLockTimer -= Time.fixedDeltaTime;
+            _jumpCutRequested = false;
+            return;
         }
 
         // Csak a vízszintes sebességet írjuk; a függőleges a gravitációé és az ugrásé.

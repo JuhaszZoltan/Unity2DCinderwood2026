@@ -1,0 +1,67 @@
+﻿using UnityEngine;
+
+/// <summary>
+/// A hős reakciója a sérülésre: a sebzés forrásától elfelé lökődik, és villog, amíg a védett ideje tart.
+/// A Health Damaged eseményére iratkozik fel. A hős GameObjectjére való.
+/// </summary>
+public class PlayerHurt : MonoBehaviour
+{
+    [Tooltip("A visszalökés sebessége unit/másodpercben: X vízszintesen (a forrástól elfelé), Y felfelé.")]
+    [SerializeField] private Vector2 _knockbackVelocity = new Vector2(6f, 8f);
+
+    [Tooltip("Ennyi másodpercig nem irányítható a hős a visszalökés alatt.")]
+    [SerializeField] private float _knockbackDuration = 0.2f;
+
+    [Tooltip("A villogás üteme: ennyi másodpercenként vált a látható és a láthatatlan között.")]
+    [SerializeField] private float _flashInterval = 0.1f;
+
+    private Health _health;
+    private PlayerMovement _movement;
+    private SpriteRenderer _spriteRenderer;
+
+    private void Awake()
+    {
+        _health = GetComponent<Health>();
+        _movement = GetComponent<PlayerMovement>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    // Feliratkozás és leiratkozás mindig párban: amit az OnEnable felvesz, azt az OnDisable leadja.
+    private void OnEnable()
+    {
+        _health.Damaged += Health_Damaged;
+    }
+
+    private void OnDisable()
+    {
+        _health.Damaged -= Health_Damaged;
+    }
+
+    private void Health_Damaged(Vector2 sourcePosition)
+    {
+        // A forrástól elfelé lökjük a hőst: ha a forrás tőle jobbra van, balra repül.
+        float direction = 1f;
+
+        if (sourcePosition.x > transform.position.x)
+        {
+            direction = -1f;
+        }
+
+        Vector2 velocity = new Vector2(direction * _knockbackVelocity.x, _knockbackVelocity.y);
+        _movement.Knockback(velocity, _knockbackDuration);
+    }
+
+    private void Update()
+    {
+        if (_health.IsInvulnerable)
+        {
+            // Az idő páros és páratlan szakaszai váltják egymást: látszik, nem látszik, látszik…
+            int phase = Mathf.FloorToInt(Time.time / _flashInterval);
+            _spriteRenderer.enabled = phase % 2 == 0;
+        }
+        else
+        {
+            _spriteRenderer.enabled = true;
+        }
+    }
+}

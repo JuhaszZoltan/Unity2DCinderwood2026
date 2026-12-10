@@ -3,7 +3,7 @@
 /// <summary>
 /// A hős tűzgolyója. Amikor létrejön, elindul arra, amerre a saját jobb oldala (transform.right) néz,
 /// és egyenesen repül, amíg el nem talál valamit, vagy le nem jár az ideje.
-/// Találatkor a helyén létrehozza a lobbanás effektjét, és megszűnik.
+/// Találatkor megsebzi, amit eltalált (ha az sebezhető), a helyén létrehozza a lobbanás effektjét, és megszűnik.
 /// Arra a GameObjectre való, amelyen Kinematic Rigidbody 2D és trigger módú collider van.
 /// Hogy mivel ütközhet, azt a layere (PlayerAttack) és a Layer Collision Matrix dönti el.
 /// </summary>
@@ -14,6 +14,9 @@ public class Firebolt : MonoBehaviour
 
     [Tooltip("Ennyi másodperc után magától megszűnik, ha addig semmit sem talált el.")]
     [SerializeField] private float _lifetime = 2f;
+
+    [Tooltip("Ennyi életpontot vesz le a találat (a GDD szerint 3).")]
+    [SerializeField] private int _damage = 3;
 
     [Tooltip("A találat helyén létrehozott effekt prefabja (FireboltExplosion).")]
     [SerializeField] private GameObject _explosionPrefab;
@@ -44,10 +47,10 @@ public class Firebolt : MonoBehaviour
 
         _hasHit = true;
 
-        // Ami törhető, azt a találat megszünteti. (A 11. fejezetben ezt a sebzés váltja fel.)
-        if (other.CompareTag("Breakable"))
+        // Ha az eltalált objektum sebezhető, megsebezzük. Hogy láda, ellenség vagy más, az itt nem számít.
+        if (other.TryGetComponent(out IDamageable target))
         {
-            Destroy(other.gameObject);
+            target.TakeDamage(_damage, transform.position);
         }
 
         Instantiate(_explosionPrefab, transform.position, Quaternion.identity);

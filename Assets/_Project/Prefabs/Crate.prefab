@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 927898217490751767}
   - component: {fileID: 8224356609086861105}
   - component: {fileID: 7412415897042152617}
+  - component: {fileID: 5867165901898238671}
   m_Layer: 0
   m_Name: Crate
   m_TagString: Breakable
@@ -139,3 +140,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &5867165901898238671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277286091622810914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8306a73512295604f83e7b77e5374802, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  _maxHealth: 6
+  _invulnerableTime: 0
+  _destroyOnDeath: 1

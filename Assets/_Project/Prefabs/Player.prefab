@@ -284,4 +284,4 @@ MonoBehaviour:
   _cooldown: 0.4
   _hitLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 513

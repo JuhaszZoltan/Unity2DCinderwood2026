@@ -2,7 +2,7 @@
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// A hős halála: elveszi az irányítást, megállítja az animációt, elsötétíti a hőst,
+/// A hős halála: elveszi az irányítást, elindítja a halál animációját,
 /// majd rövid szünet után újraindítja a pályát. A Health Died eseményére iratkozik fel.
 /// A hős GameObjectjére való.
 /// </summary>
@@ -11,14 +11,11 @@ public class PlayerDeath : MonoBehaviour
     [Tooltip("Ennyi másodperc telik el a halál és a pálya újraindulása között.")]
     [SerializeField] private float _restartDelay = 1f;
 
-    [Tooltip("Erre a színre vált a halott hős (amíg nincs halál-animációja).")]
-    [SerializeField] private Color _deadColor = new Color(0.35f, 0.35f, 0.35f, 1f);
-
     private Health _health;
     private PlayerMovement _movement;
     private PlayerCaster _caster;
+    private PlayerMelee _melee;
     private Rigidbody2D _rigidbody;
-    private SpriteRenderer _spriteRenderer;
     private Animator _animator;
 
     private void Awake()
@@ -26,8 +23,8 @@ public class PlayerDeath : MonoBehaviour
         _health = GetComponent<Health>();
         _movement = GetComponent<PlayerMovement>();
         _caster = GetComponent<PlayerCaster>();
+        _melee = GetComponent<PlayerMelee>();
         _rigidbody = GetComponent<Rigidbody2D>();
-        _spriteRenderer = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
     }
 
@@ -43,16 +40,16 @@ public class PlayerDeath : MonoBehaviour
 
     private void Health_Died()
     {
-        // A halott hős nem fut és nem varázsol: a két scriptet kikapcsoljuk.
+        // A halott hős nem fut, nem varázsol és nem üt: a három scriptet kikapcsoljuk.
         _movement.enabled = false;
         _caster.enabled = false;
+        _melee.enabled = false;
 
         // Vízszintesen megáll, függőlegesen a gravitáció viszi tovább.
         _rigidbody.linearVelocityX = 0f;
 
-        // Az animáció megáll az utolsó képkockán, a hős elsötétül.
-        _animator.enabled = false;
-        _spriteRenderer.color = _deadColor;
+        // A halál mozdulata az Actions rétegen fut, és az utolsó képkockáján megáll (a clip nem ismétlődik).
+        _animator.SetTrigger("Die");
 
         Invoke(nameof(RestartLevel), _restartDelay);
     }

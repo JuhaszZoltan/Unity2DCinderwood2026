@@ -1,7 +1,8 @@
 ﻿using UnityEngine;
 
 /// <summary>
-/// A hős reakciója a sérülésre: a sebzés forrásától elfelé lökődik, és villog, amíg a védett ideje tart.
+/// A hős reakciója a sérülésre: elindul a sérülés animációja, a hős a sebzés forrásától elfelé lökődik,
+/// és villog, amíg a védett ideje tart.
 /// A Health Damaged eseményére iratkozik fel. A hős GameObjectjére való.
 /// </summary>
 public class PlayerHurt : MonoBehaviour
@@ -18,12 +19,14 @@ public class PlayerHurt : MonoBehaviour
     private Health _health;
     private PlayerMovement _movement;
     private SpriteRenderer _spriteRenderer;
+    private Animator _animator;
 
     private void Awake()
     {
         _health = GetComponent<Health>();
         _movement = GetComponent<PlayerMovement>();
         _spriteRenderer = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
     }
 
     // Feliratkozás és leiratkozás mindig párban: amit az OnEnable felvesz, azt az OnDisable leadja.
@@ -39,6 +42,9 @@ public class PlayerHurt : MonoBehaviour
 
     private void Health_Damaged(Vector2 sourcePosition)
     {
+        // A sérülés mozdulata bármelyik másik mozdulatot megszakítja (Any State átmenet az Actions rétegen).
+        _animator.SetTrigger("Hurt");
+
         // A forrástól elfelé lökjük a hőst: ha a forrás tőle jobbra van, balra repül.
         float direction = 1f;
 

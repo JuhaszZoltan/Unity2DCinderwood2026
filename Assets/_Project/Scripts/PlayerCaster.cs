@@ -2,9 +2,10 @@
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// A hős varázslata: a Cast akcióra tűzgolyót hoz létre a hős előtt, arra fordítva, amerre a hős néz.
-/// Két varázslat között várakozási idő (cooldown) telik el.
-/// Arra a GameObjectre való, amelyen a hős Sprite Renderere van (az irányt a flipX mutatja).
+/// A hős varázslata: a Cast akcióra elindítja a varázslás animációját; a tűzgolyót a Player_Cast clip
+/// Animation Eventje hozza létre (ReleaseFirebolt), amikor a mozdulat odaér. A tűzgolyó a hős előtt jelenik meg,
+/// arra fordítva, amerre a hős néz. Két varázslat között várakozási idő (cooldown) telik el.
+/// Arra a GameObjectre való, amelyen a hős Animatora és Sprite Renderere van (az irányt a flipX mutatja).
 /// A projektszintű Input System-akciókra (InputSystem_Actions) támaszkodik.
 /// </summary>
 public class PlayerCaster : MonoBehaviour
@@ -13,12 +14,13 @@ public class PlayerCaster : MonoBehaviour
     [SerializeField] private GameObject _fireboltPrefab;
 
     [Tooltip("Hol jelenik meg a tűzgolyó a hős talpához képest, ha a hős jobbra néz (unit). Balra nézve az X tükröződik.")]
-    [SerializeField] private Vector2 _castOffset = new Vector2(0.8f, 1f);
+    [SerializeField] private Vector2 _castOffset = new Vector2(1.2f, 1.3f);
 
     [Tooltip("Várakozási idő két varázslat között, másodpercben (a GDD szerint 0.5).")]
     [SerializeField] private float _cooldown = 0.5f;
 
     private SpriteRenderer _spriteRenderer;
+    private Animator _animator;
     private InputAction _castAction;
 
     // Visszaszámláló másodpercben; amíg pozitív, nem lehet újra varázsolni.
@@ -27,6 +29,7 @@ public class PlayerCaster : MonoBehaviour
     private void Awake()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
         _castAction = InputSystem.actions.FindAction("Cast");
     }
 
@@ -36,14 +39,17 @@ public class PlayerCaster : MonoBehaviour
 
         if (_castAction.WasPressedThisFrame() && _cooldownTimer <= 0f)
         {
-            Cast();
+            // Csak a mozdulat indul el; a tűzgolyót a clip Animation Eventje hozza létre.
+            _animator.SetTrigger("Cast");
             _cooldownTimer = _cooldown;
         }
     }
 
-    // Létrehoz egy tűzgolyót a hős előtt. Itt nem kell FixedUpdate: nem testet mozgatunk,
-    // hanem új objektumot hozunk létre; a tűzgolyó a saját Start metódusában indul el.
-    private void Cast()
+    /// <summary>
+    /// Létrehoz egy tűzgolyót a hős előtt. Nem a kód hívja, hanem a Player_Cast clip Animation Eventje,
+    /// azon a képkockán, amelyiken a varázslat elhagyja a hős kezét.
+    /// </summary>
+    public void ReleaseFirebolt()
     {
         Vector3 position = transform.position;
         position.y += _castOffset.y;

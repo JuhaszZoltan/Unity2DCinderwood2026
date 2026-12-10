@@ -4,6 +4,8 @@ A [Unity 2D játékfejlesztés](https://github.com/JuhaszZoltan/Unity2DGameDev20
 
 **Unity:** 6.7 LTS (6000.7.0f1), Universal 2D
 
+**A játék terve (GDD):** [docs/cinderwood-gdd.pdf](docs/cinderwood-gdd.pdf)
+
 ## A projekt fejezetről fejezetre
 
 A `main` ág története a jegyzet fejezeteit követi: minden fejezet végén egy commit rögzíti a projekt aktuális állapotát, és ez a commit címkét is kap (`v0.N` az N. fejezet vége). Ha elakadsz, vagy csak egy későbbi fejezettől szeretnél bekapcsolódni, a megfelelő állapotból indulhatsz.

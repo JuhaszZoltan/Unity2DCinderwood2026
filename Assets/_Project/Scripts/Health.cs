@@ -3,9 +3,10 @@ using UnityEngine;
 
 /// <summary>
 /// Életerő: számon tartja az életpontokat, fogadja a sebzést, és eseménnyel jelzi,
-/// ha a GameObject megsérült vagy meghalt. A hősre, a ládára és az ellenségekre egyaránt való.
+/// ha az életerő megváltozott, illetve ha a GameObject megsérült vagy meghalt. A hősre, a ládára és az ellenségekre egyaránt való.
 /// Hogy sérüléskor vagy halálkor mi történjen (villogás, visszalökés, újraindítás),
 /// azt nem ez a script dönti el, hanem azok, akik feliratkoztak az eseményeire.
+/// Az életcsík is ilyen feliratkozó: a HealthChanged eseményre rajzolja újra magát.
 /// </summary>
 public class Health : MonoBehaviour, IDamageable
 {
@@ -22,6 +23,9 @@ public class Health : MonoBehaviour, IDamageable
 
     // A játék órája (Time.time) szerinti időpont, ameddig a védett idő tart.
     private float _invulnerableUntil;
+
+    /// <summary>Minden változás után szól, a halálos találat után is. Az új értéket a CurrentHealth adja.</summary>
+    public event Action HealthChanged;
 
     /// <summary>Nem halálos sebzés után szól. A paramétere a sebzés forrásának helye.</summary>
     public event Action<Vector2> Damaged;
@@ -48,6 +52,7 @@ public class Health : MonoBehaviour, IDamageable
         }
 
         _currentHealth = Mathf.Max(_currentHealth - amount, 0);
+        OnHealthChanged();
 
         if (IsDead)
         {
@@ -70,6 +75,7 @@ public class Health : MonoBehaviour, IDamageable
         }
 
         _currentHealth = 0;
+        OnHealthChanged();
         Die();
     }
 
@@ -84,6 +90,11 @@ public class Health : MonoBehaviour, IDamageable
     }
 
     // Az eseményt kiváltó metódusok. A ?. miatt akkor sincs hiba, ha senki nem iratkozott fel.
+    private void OnHealthChanged()
+    {
+        HealthChanged?.Invoke();
+    }
+
     private void OnDamaged(Vector2 sourcePosition)
     {
         Damaged?.Invoke(sourcePosition);

@@ -52,7 +52,7 @@ public class Goblin : MonoBehaviour
     [Tooltip("A figyelő pontok körének sugara.")]
     [SerializeField] private float _checkRadius = 0.1f;
 
-    [Tooltip("Ezt a layert tekinti talajnak és falnak (Ground).")]
+    [Tooltip("Amit talajnak és falnak tekint: a Ground mellett a Default (láda) és az Enemy (a másik ellenség) is, hogy azoknál is megforduljon.")]
     [SerializeField] private LayerMask _groundLayer;
 
     [Header("Sérülés és halál")]
@@ -221,7 +221,10 @@ public class Goblin : MonoBehaviour
     // Igaz, ha a megadott irányban nem lehet továbbmenni: fal van ott, vagy elfogy a talaj.
     private bool IsBlocked(float direction)
     {
-        Vector2 position = transform.position;
+        // A test valódi helyéből számolunk, nem a transform.position értékéből. Az Interpolate miatt
+        // a kirajzolt hely gyors mozgásnál lemarad a collider mögött, és a falat figyelő pont
+        // a goblin saját colliderébe lógna (a maszkban az Enemy layer is benne van).
+        Vector2 position = _body.position;
         Vector2 feetPoint = position + new Vector2(0f, _ledgeCheckOffset.y);
         Vector2 ledgePoint = position + new Vector2(direction * _ledgeCheckOffset.x, _ledgeCheckOffset.y);
         Vector2 wallPoint = position + new Vector2(direction * _wallCheckOffset.x, _wallCheckOffset.y);

@@ -6,6 +6,7 @@ using UnityEngine.UI;
 /// <summary>
 /// Szünet: a Pause akcióra megállítja, majd újra elindítja a játék óráját (Time.timeScale),
 /// és megmutatja, illetve elrejti a szünet paneljét. A panel gombjai a Resume és a RestartLevel metódust hívják.
+/// A szünet be- és kikapcsolásakor hangot ad.
 /// Szünet alatt a Player akciócsoport ki van kapcsolva, hogy a hős ne reagáljon a billentyűkre;
 /// maga a Pause akció bekapcsolva marad, különben nem lehetne folytatni.
 /// Jelenetenként egy GameObjectre való (GameManager).
@@ -17,6 +18,15 @@ public class PauseController : MonoBehaviour
 
     [Tooltip("Szünetkor ez a gomb kapja a kijelölést, hogy a panel billentyűzettel és kontrollerrel is kezelhető legyen.")]
     [SerializeField] private Button _firstButton;
+
+    [Tooltip("A felület hangjait megszólaltató AudioSource (a HUD vásznon van).")]
+    [SerializeField] private AudioSource _uiSource;
+
+    [Tooltip("A szünet bekapcsolásakor szól.")]
+    [SerializeField] private AudioClip _pauseSound;
+
+    [Tooltip("A játék folytatásakor szól.")]
+    [SerializeField] private AudioClip _resumeSound;
 
     private InputActionMap _playerMap;
     private InputAction _pauseAction;
@@ -70,12 +80,25 @@ public class PauseController : MonoBehaviour
             _playerMap.Disable();
             _pauseAction.Enable();
             _firstButton.Select();
+            PlaySound(_pauseSound);
         }
         else
         {
             Time.timeScale = 1f;
             _playerMap.Enable();
+            PlaySound(_resumeSound);
         }
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (_uiSource == null || clip == null)
+        {
+            return;
+        }
+
+        // A hang lejátszása nem függ a Time.timeScale értékétől: álló játékidő mellett is megszólal.
+        _uiSource.PlayOneShot(clip);
     }
 
     // Az időskála és az akciók állapota nem a jelenethez tartozik: jelenetváltáskor is megmarad.

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8224356609086861105}
   - component: {fileID: 7412415897042152617}
   - component: {fileID: 5867165901898238671}
+  - component: {fileID: 7616228816957783137}
   m_Layer: 0
   m_Name: Crate
   m_TagString: Breakable
@@ -155,3 +156,18 @@ MonoBehaviour:
   _maxHealth: 6
   _invulnerableTime: 0
   _destroyOnDeath: 1
+--- !u!114 &7616228816957783137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277286091622810914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a11a97877d6177244a6e35d41b2435de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthSounds
+  _hurt: {fileID: 8300000, guid: 71374f487d7afe44496272dd366d4c70, type: 3}
+  _death: {fileID: 8300000, guid: 06bc6d22989651344a02a3666c10116e, type: 3}
+  _soundPrefab: {fileID: 153989815298740381, guid: 5b1c7e0a94d24f6e8a3f2c16d0e97b41, type: 3}

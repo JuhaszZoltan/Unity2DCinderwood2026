@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
@@ -6,6 +7,7 @@ using UnityEngine.InputSystem;
 /// a Jump akcióra felfelé löki a hőst (csak talajról), a hőst a haladás irányába fordítja,
 /// és átadja az Animatornak, amit az a mozdulat kiválasztásához tudni akar (Speed, IsGrounded, VelocityY).
 /// A Knockback metódussal kívülről rövid időre elvehető tőle az irányítás (sérülés).
+/// Eseménnyel jelzi az elrugaszkodást és a földet érést (például a hangoknak).
 /// Arra a GameObjectre való, amelyen a Rigidbody 2D, a Sprite Renderer és az Animator van;
 /// a sprite pivotja a talpnál legyen, mert a talajt a script a transform.position körül keresi.
 /// A projektszintű Input System-akciókra (InputSystem_Actions) támaszkodik.
@@ -57,6 +59,12 @@ public class PlayerMovement : MonoBehaviour
 
     // Amíg pozitív (másodperc), a játékos nem irányít: a hőst a visszalökés viszi.
     private float _controlLockTimer;
+
+    /// <summary>Akkor szól, amikor a hős elrugaszkodik.</summary>
+    public event Action Jumped;
+
+    /// <summary>Akkor szól, amikor a hős a levegőből talajra ér.</summary>
+    public event Action Landed;
 
     private void Awake()
     {
@@ -132,7 +140,14 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         // Van-e Ground layerű collider a talp körüli téglalapban? (A pivot a talpnál van.)
+        bool wasGrounded = _isGrounded;
         _isGrounded = Physics2D.OverlapBox(transform.position, _groundCheckSize, 0f, _groundLayer) != null;
+
+        // Földet érés: az előző lépésben még a levegőben volt, most talajon áll.
+        if (_isGrounded && !wasGrounded)
+        {
+            OnLanded();
+        }
 
         // Coyote time: a talajon a számláló mindig feltöltődik, a levegőben fogy.
         if (_isGrounded)
@@ -164,6 +179,8 @@ public class PlayerMovement : MonoBehaviour
             // Mindkét számlálót lenullázzuk, különben a következő lépésben a hős újra ugrana.
             _jumpBufferTimer = 0f;
             _coyoteTimer = 0f;
+
+            OnJumped();
         }
 
         if (_jumpCutRequested)
@@ -176,6 +193,17 @@ public class PlayerMovement : MonoBehaviour
 
             _jumpCutRequested = false;
         }
+    }
+
+    // Az eseményt kiváltó metódusok. A ?. miatt akkor sincs hiba, ha senki nem iratkozott fel.
+    private void OnJumped()
+    {
+        Jumped?.Invoke();
+    }
+
+    private void OnLanded()
+    {
+        Landed?.Invoke();
     }
 
     // A Scene nézetben megrajzolja a talajérzékelő téglalapot, ha a hős ki van jelölve.

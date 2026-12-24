@@ -14,4 +14,5 @@
 | Sideview Trees Platformer (Tree Set #1), unmodified | hernandack | https://opengameart.org/content/sideview-trees-platformer | CC BY 3.0 |
 | Teleport stone, goblin hut | own work | – | – |
 | Ability icons (staff strike, firebolt, ember burst), ember | own work | – | – |
+| Item icons (health potion, mana potion, iron key), coin, gate | own work | – | – |
 | Liberation Sans (font, part of TextMesh Pro Essentials) | Red Hat, Inc.; Google Corporation | imported with Unity's TextMesh Pro; licence text in `Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt` | SIL Open Font License 1.1 |

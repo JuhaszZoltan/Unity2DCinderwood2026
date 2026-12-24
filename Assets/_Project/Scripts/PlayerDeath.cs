@@ -16,6 +16,8 @@ public class PlayerDeath : MonoBehaviour
     private PlayerCaster _caster;
     private PlayerMelee _melee;
     private PlayerBurst _burst;
+    private PlayerItems _items;
+    private PlayerInteract _interact;
     private Rigidbody2D _rigidbody;
     private Animator _animator;
 
@@ -26,6 +28,8 @@ public class PlayerDeath : MonoBehaviour
         _caster = GetComponent<PlayerCaster>();
         _melee = GetComponent<PlayerMelee>();
         _burst = GetComponent<PlayerBurst>();
+        _items = GetComponent<PlayerItems>();
+        _interact = GetComponent<PlayerInteract>();
         _rigidbody = GetComponent<Rigidbody2D>();
         _animator = GetComponent<Animator>();
     }
@@ -42,11 +46,14 @@ public class PlayerDeath : MonoBehaviour
 
     private void Health_Died()
     {
-        // A halott hős nem fut, nem varázsol, nem üt és nem robbant: a négy scriptet kikapcsoljuk.
+        // A halott hős nem fut, nem varázsol, nem üt, nem robbant, nem iszik bájitalt és nem nyit kaput:
+        // a hat scriptet kikapcsoljuk.
         _movement.enabled = false;
         _caster.enabled = false;
         _melee.enabled = false;
         _burst.enabled = false;
+        _items.enabled = false;
+        _interact.enabled = false;
 
         // Vízszintesen megáll, függőlegesen a gravitáció viszi tovább.
         _rigidbody.linearVelocityX = 0f;

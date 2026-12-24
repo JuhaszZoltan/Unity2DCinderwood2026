@@ -55,6 +55,21 @@ public class Mana : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// Megpróbál visszaadni ennyi manát (a maximum fölé nem megy). Ha a mana teli van, semmi nem változik, és hamisat ad vissza.
+    /// </summary>
+    public bool TryRestore(int amount)
+    {
+        if (_currentMana >= _maxMana)
+        {
+            return false;
+        }
+
+        _currentMana = Mathf.Min(_currentMana + amount, _maxMana);
+        OnManaChanged();
+        return true;
+    }
+
     private void OnManaChanged()
     {
         ManaChanged?.Invoke();

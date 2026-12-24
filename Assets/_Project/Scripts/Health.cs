@@ -65,6 +65,22 @@ public class Health : MonoBehaviour, IDamageable
     }
 
     /// <summary>
+    /// Megpróbál visszaadni ennyi életpontot (a maximum fölé nem megy). Ha az életerő teli van,
+    /// vagy a GameObject már halott, semmi nem változik, és hamisat ad vissza.
+    /// </summary>
+    public bool TryHeal(int amount)
+    {
+        if (IsDead || _currentHealth >= _maxHealth)
+        {
+            return false;
+        }
+
+        _currentHealth = Mathf.Min(_currentHealth + amount, _maxHealth);
+        OnHealthChanged();
+        return true;
+    }
+
+    /// <summary>
     /// Azonnali halál, a védett időtől függetlenül (például a pálya alatti KillZone hívja).
     /// </summary>
     public void Kill()

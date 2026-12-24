@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7616228816957783137}
   - component: {fileID: -8174469613929581835}
   - component: {fileID: 6291334167183940008}
+  - component: {fileID: 4987181769539374385}
   m_Layer: 0
   m_Name: Crate
   m_TagString: Breakable
@@ -216,3 +217,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 5
+--- !u!114 &4987181769539374385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277286091622810914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ae7529b1914fde47a938ba9aa8ba090, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootDrop
+  _chance: 0.6
+  _drops:
+  - {fileID: 1408285909329489610, guid: bbe72caef999e66448af25790deb16f3, type: 3}
+  - {fileID: 1408285909329489610, guid: bbe72caef999e66448af25790deb16f3, type: 3}
+  - {fileID: 6296813911755871240, guid: b92551f0caad6304496678edc9b70886, type: 3}
+  - {fileID: 2364631588875663826, guid: 21590f1f661dd6345be351862230cf76, type: 3}
+  _offset: {x: 0, y: 0.5}

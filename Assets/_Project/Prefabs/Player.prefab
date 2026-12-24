@@ -166,6 +166,10 @@ GameObject:
   - component: {fileID: 8252547555899955394}
   - component: {fileID: 2224240657051062582}
   - component: {fileID: 1676262553785312395}
+  - component: {fileID: 1441420521307319563}
+  - component: {fileID: 3186241772412075933}
+  - component: {fileID: 2778763880025445802}
+  - component: {fileID: 3301098416559883446}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -616,3 +620,59 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 513
   _effectPrefab: {fileID: 3997798764876856435, guid: ec51e9785ec0b8c448db3e5bb848610c, type: 3}
+--- !u!114 &1441420521307319563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8169554772404381063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 394eb9812495253478b7242a707b47ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  _size: 8
+--- !u!114 &3186241772412075933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8169554772404381063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c12430c53e9b817439d2f8cc50e8247b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wallet
+--- !u!114 &2778763880025445802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8169554772404381063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd505a7284b45164ca7bb605a8c2853a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerItems
+  _quickSlots: 4
+  _useSound: {fileID: 8300000, guid: 1c4a0817e44856940977cea5bfc06a0b, type: 3}
+--- !u!114 &3301098416559883446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8169554772404381063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd84de390db9d84dabed6beb74d96bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteract
+  _centerOffset: {x: 0, y: 1}
+  _radius: 1.2
+  _layers:
+    serializedVersion: 2
+    m_Bits: 1

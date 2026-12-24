@@ -58,6 +58,15 @@ public class Embers : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// A töltetek számát a megadott értékre állítja (pályaváltás után, a megőrzött adatokból). A maximumnál több itt sem lehet.
+    /// </summary>
+    public void Set(int embers)
+    {
+        _currentEmbers = Mathf.Clamp(embers, 0, _maxEmbers);
+        OnEmbersChanged();
+    }
+
     private void OnEmbersChanged()
     {
         EmbersChanged?.Invoke();

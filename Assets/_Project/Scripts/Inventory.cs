@@ -105,6 +105,59 @@ public class Inventory : MonoBehaviour
         OnChanged();
     }
 
+    /// <summary>Hány darab van a táskában a megadott tárgyból, az összes rekeszt együtt számolva.</summary>
+    public int CountOf(ItemData item)
+    {
+        int count = 0;
+
+        for (int i = 0; i < _slots.Length; i++)
+        {
+            if (_slots[i] != null && _slots[i].Item == item)
+            {
+                count += _slots[i].Count;
+            }
+        }
+
+        return count;
+    }
+
+    /// <summary>
+    /// Másolatot ad a rekeszekről: új tömböt, benne új kötegekkel. Aki megkapja, annál a tartalom akkor sem változik,
+    /// ha a táskába később bekerül vagy kikerül belőle valami.
+    /// </summary>
+    public ItemStack[] CopySlots()
+    {
+        ItemStack[] copy = new ItemStack[_slots.Length];
+
+        for (int i = 0; i < _slots.Length; i++)
+        {
+            if (_slots[i] != null)
+            {
+                copy[i] = new ItemStack(_slots[i].Item, _slots[i].Count);
+            }
+        }
+
+        return copy;
+    }
+
+    /// <summary>
+    /// A táska tartalmát a megadott rekeszekre cseréli. Itt is másolat készül: a kapott tömb kötegeihez a táska nem nyúl.
+    /// </summary>
+    public void Restore(ItemStack[] saved)
+    {
+        for (int i = 0; i < _slots.Length; i++)
+        {
+            _slots[i] = null;
+
+            if (i < saved.Length && saved[i] != null)
+            {
+                _slots[i] = new ItemStack(saved[i].Item, saved[i].Count);
+            }
+        }
+
+        OnChanged();
+    }
+
     private void OnChanged()
     {
         Changed?.Invoke();

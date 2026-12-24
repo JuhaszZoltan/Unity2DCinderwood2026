@@ -20,6 +20,13 @@ public class Wallet : MonoBehaviour
         OnCoinsChanged();
     }
 
+    /// <summary>Az érmék számát a megadott értékre állítja (pályaváltás után, a megőrzött adatokból).</summary>
+    public void Set(int coins)
+    {
+        _coins = coins;
+        OnCoinsChanged();
+    }
+
     private void OnCoinsChanged()
     {
         CoinsChanged?.Invoke();

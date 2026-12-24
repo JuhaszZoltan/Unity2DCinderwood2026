@@ -19,8 +19,8 @@ public class PlayerMelee : MonoBehaviour
     [Tooltip("Ennyi életpontot vesz le egy ütés (a GDD szerint 2).")]
     [SerializeField] private int _damage = 2;
 
-    [Tooltip("Várakozási idő két ütés között, másodpercben (a GDD szerint 0.4).")]
-    [SerializeField] private float _cooldown = 0.4f;
+    [Tooltip("A képesség ára és üteme (a StaffStrikeAbility gyerekobjektum).")]
+    [SerializeField] private Ability _ability;
 
     [Tooltip("Mely layerek objektumait találhatja el az ütés. A hős saját layere (Player) ne legyen köztük.")]
     [SerializeField] private LayerMask _hitLayers;
@@ -28,9 +28,6 @@ public class PlayerMelee : MonoBehaviour
     private SpriteRenderer _spriteRenderer;
     private Animator _animator;
     private InputAction _attackAction;
-
-    // Visszaszámláló másodpercben; amíg pozitív, nem lehet újra ütni.
-    private float _cooldownTimer;
 
     private void Awake()
     {
@@ -41,14 +38,18 @@ public class PlayerMelee : MonoBehaviour
 
     private void Update()
     {
-        _cooldownTimer -= Time.deltaTime;
-
-        if (_attackAction.WasPressedThisFrame() && _cooldownTimer <= 0f)
+        if (_attackAction.WasPressedThisFrame() && IsFree() && _ability.TryUse())
         {
             // Itt még senki nem sérül: csak a mozdulat indul el. A találat a Strike dolga.
             _animator.SetTrigger("Attack");
-            _cooldownTimer = _cooldown;
         }
+    }
+
+    // Igaz, ha a hős éppen szabad: nem üt, nem varázsol, és nem most kapott találatot.
+    // Ezt az Animator Actions rétege tudja (a sorszáma 1, a Base Layer a 0.): ilyenkor az Empty állapotban áll.
+    private bool IsFree()
+    {
+        return _animator.GetCurrentAnimatorStateInfo(1).IsName("Empty") && !_animator.IsInTransition(1);
     }
 
     /// <summary>

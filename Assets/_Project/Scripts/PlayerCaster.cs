@@ -4,7 +4,8 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// A hős varázslata: a Cast akcióra elindítja a varázslás animációját; a tűzgolyót a Player_Cast clip
 /// Animation Eventje hozza létre (ReleaseFirebolt), amikor a mozdulat odaér. A tűzgolyó a hős előtt jelenik meg,
-/// arra fordítva, amerre a hős néz. Két varázslat között várakozási idő (cooldown) telik el.
+/// arra fordítva, amerre a hős néz. Hogy szabad-e varázsolni (letelt-e a várakozás, van-e elég mana),
+/// azt nem ez a script dönti el, hanem a hozzá kötött Ability.
 /// Arra a GameObjectre való, amelyen a hős Animatora és Sprite Renderere van (az irányt a flipX mutatja).
 /// A projektszintű Input System-akciókra (InputSystem_Actions) támaszkodik.
 /// </summary>
@@ -16,15 +17,12 @@ public class PlayerCaster : MonoBehaviour
     [Tooltip("Hol jelenik meg a tűzgolyó a hős talpához képest, ha a hős jobbra néz (unit). Balra nézve az X tükröződik.")]
     [SerializeField] private Vector2 _castOffset = new Vector2(1.2f, 1.3f);
 
-    [Tooltip("Várakozási idő két varázslat között, másodpercben (a GDD szerint 0.5).")]
-    [SerializeField] private float _cooldown = 0.5f;
+    [Tooltip("A képesség ára és üteme (a FireboltAbility gyerekobjektum).")]
+    [SerializeField] private Ability _ability;
 
     private SpriteRenderer _spriteRenderer;
     private Animator _animator;
     private InputAction _castAction;
-
-    // Visszaszámláló másodpercben; amíg pozitív, nem lehet újra varázsolni.
-    private float _cooldownTimer;
 
     private void Awake()
     {
@@ -35,14 +33,20 @@ public class PlayerCaster : MonoBehaviour
 
     private void Update()
     {
-        _cooldownTimer -= Time.deltaTime;
-
-        if (_castAction.WasPressedThisFrame() && _cooldownTimer <= 0f)
+        // A TryUse csak akkor fut le, ha a gombot megnyomták: a && a második feltételt
+        // meg sem nézi, ha az első hamis. Így a mana csak valódi varázslatért fogy.
+        if (_castAction.WasPressedThisFrame() && IsFree() && _ability.TryUse())
         {
             // Csak a mozdulat indul el; a tűzgolyót a clip Animation Eventje hozza létre.
             _animator.SetTrigger("Cast");
-            _cooldownTimer = _cooldown;
         }
+    }
+
+    // Igaz, ha a hős éppen szabad: nem üt, nem varázsol, és nem most kapott találatot.
+    // Ezt az Animator Actions rétege tudja (a sorszáma 1, a Base Layer a 0.): ilyenkor az Empty állapotban áll.
+    private bool IsFree()
+    {
+        return _animator.GetCurrentAnimatorStateInfo(1).IsName("Empty") && !_animator.IsInTransition(1);
     }
 
     /// <summary>

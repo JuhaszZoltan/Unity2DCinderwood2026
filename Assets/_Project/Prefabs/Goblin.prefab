@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 7665044348578024645}
   - component: {fileID: 1884128897093855106}
   - component: {fileID: 2151555423027140568}
+  - component: {fileID: 3284289731204490025}
   m_Layer: 9
   m_Name: Goblin
   m_TagString: Untagged
@@ -339,6 +340,20 @@ MonoBehaviour:
   _hurt: {fileID: 8300000, guid: d76f5f5df35105d419a106fb21578aaf, type: 3}
   _death: {fileID: 8300000, guid: 7c8a50b3d1f4c6143a1f83ea73743f3a, type: 3}
   _soundPrefab: {fileID: 153989815298740381, guid: 5b1c7e0a94d24f6e8a3f2c16d0e97b41, type: 3}
+--- !u!114 &3284289731204490025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2836018257030293365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b75132ac479d154ba817fef84652ed8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmberReward
+  _amount: 1
+  _chance: 0.5
 --- !u!1001 &4769064077169168277
 PrefabInstance:
   m_ObjectHideFlags: 0

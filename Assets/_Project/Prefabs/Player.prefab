@@ -1,5 +1,146 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4224771892347423461
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8150713295838988762}
+  - component: {fileID: 6423434041193782681}
+  m_Layer: 6
+  m_Name: StaffStrikeAbility
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8150713295838988762
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4224771892347423461}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8371628074147755318}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6423434041193782681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4224771892347423461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f62ddab0efd4ef42855436549f330ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ability
+  _cooldown: 0.4
+  _manaCost: 0
+  _emberCost: 0
+--- !u!1 &6895198710948822788
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 69087586736474713}
+  - component: {fileID: 1436301869496476758}
+  m_Layer: 6
+  m_Name: FireboltAbility
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &69087586736474713
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6895198710948822788}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8371628074147755318}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1436301869496476758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6895198710948822788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f62ddab0efd4ef42855436549f330ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ability
+  _cooldown: 0.5
+  _manaCost: 10
+  _emberCost: 0
+--- !u!1 &7663285457909397845
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5636151038509354886}
+  - component: {fileID: 2853073828290720688}
+  m_Layer: 6
+  m_Name: EmberBurstAbility
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5636151038509354886
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7663285457909397845}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8371628074147755318}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2853073828290720688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7663285457909397845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f62ddab0efd4ef42855436549f330ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ability
+  _cooldown: 1
+  _manaCost: 0
+  _emberCost: 1
 --- !u!1 &8169554772404381063
 GameObject:
   m_ObjectHideFlags: 0
@@ -22,6 +163,9 @@ GameObject:
   - component: {fileID: 7978019862953854420}
   - component: {fileID: 6657830961149470902}
   - component: {fileID: 2293858932152490166}
+  - component: {fileID: 8252547555899955394}
+  - component: {fileID: 2224240657051062582}
+  - component: {fileID: 1676262553785312395}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -41,7 +185,10 @@ Transform:
   m_LocalPosition: {x: -6, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8150713295838988762}
+  - {fileID: 69087586736474713}
+  - {fileID: 5636151038509354886}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2189919574371719318
@@ -225,7 +372,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCaster
   _fireboltPrefab: {fileID: 6796591381936967479, guid: 82abbad27a36eda40a7563035a6d6b42, type: 3}
   _castOffset: {x: 1.2, y: 1.1}
-  _cooldown: 0.5
+  _ability: {fileID: 1436301869496476758}
 --- !u!114 &8022701812169565019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284,7 +431,7 @@ MonoBehaviour:
   _attackOffset: {x: 1.1, y: 1}
   _attackRadius: 0.7
   _damage: 2
-  _cooldown: 0.4
+  _ability: {fileID: 6423434041193782681}
   _hitLayers:
     serializedVersion: 2
     m_Bits: 513
@@ -421,3 +568,51 @@ MonoBehaviour:
   _hurt: {fileID: 8300000, guid: 3a0bb4ce245f2874081759c09c90474c, type: 3}
   _death: {fileID: 8300000, guid: 52be5d7426b9a6545ba99aeb33027462, type: 3}
   _soundPrefab: {fileID: 153989815298740381, guid: 5b1c7e0a94d24f6e8a3f2c16d0e97b41, type: 3}
+--- !u!114 &8252547555899955394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8169554772404381063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f51314cb349d9e84fa56465858d37c40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mana
+  _maxMana: 50
+  _regenPerSecond: 5
+--- !u!114 &2224240657051062582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8169554772404381063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7c81af760d933448cec72d2afcedc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Embers
+  _maxEmbers: 3
+  _startEmbers: 0
+--- !u!114 &1676262553785312395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8169554772404381063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5425ee2c0792724b913184a5413630e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBurst
+  _ability: {fileID: 2853073828290720688}
+  _centerOffset: {x: 0, y: 1}
+  _radius: 2.5
+  _damage: 5
+  _hitLayers:
+    serializedVersion: 2
+    m_Bits: 513
+  _effectPrefab: {fileID: 3997798764876856435, guid: ec51e9785ec0b8c448db3e5bb848610c, type: 3}

@@ -1,16 +1,12 @@
 ﻿using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>
-/// A hős halála: elveszi az irányítást, elindítja a halál animációját,
-/// majd rövid szünet után újraindítja a pályát. A Health Died eseményére iratkozik fel.
+/// A hős halála: elveszi az irányítást, és elindítja a halál animációját.
+/// A Health Died eseményére iratkozik fel. Hogy a halál után mi történik a játékkal, arról a GameFlow dönt.
 /// A hős GameObjectjére való.
 /// </summary>
 public class PlayerDeath : MonoBehaviour
 {
-    [Tooltip("Ennyi másodperc telik el a halál és a pálya újraindulása között.")]
-    [SerializeField] private float _restartDelay = 1f;
-
     private Health _health;
     private PlayerMovement _movement;
     private PlayerCaster _caster;
@@ -60,14 +56,5 @@ public class PlayerDeath : MonoBehaviour
 
         // A halál mozdulata az Actions rétegen fut, és az utolsó képkockáján megáll (a clip nem ismétlődik).
         _animator.SetTrigger("Die");
-
-        Invoke(nameof(RestartLevel), _restartDelay);
-    }
-
-    private void RestartLevel()
-    {
-        // Az éppen futó jelenetet töltjük be újra: minden objektuma a mentett állapotából indul.
-        Scene current = SceneManager.GetActiveScene();
-        SceneManager.LoadScene(current.buildIndex);
     }
 }

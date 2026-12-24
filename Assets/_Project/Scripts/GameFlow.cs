@@ -1,0 +1,195 @@
+﻿using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+/// <summary>A játék lehetséges állapotai egy pályán.</summary>
+public enum GameState
+{
+    Playing,
+    Paused,
+    GameOver
+}
+
+/// <summary>
+/// A játék állapotának gazdája egy pályán: egyedül ő állítja a játék óráját (Time.timeScale),
+/// ő kapcsolja a Player akciócsoportot, és ő mutatja meg a szünet és a vereség paneljét.
+/// A Pause akcióra szünetet tart, a hős halála után megmutatja a vereség paneljét.
+/// A panelek gombjai a Resume, a RestartLevel és a QuitToMenu metódust hívják.
+/// Jelenetenként egy GameObjectre való (GameManager).
+/// </summary>
+public class GameFlow : MonoBehaviour
+{
+    [Header("Szünet")]
+    [Tooltip("A szünet panelje a HUD-on; csak szünet alatt látszik.")]
+    [SerializeField] private GameObject _pausePanel;
+
+    [Tooltip("Szünetkor ez a gomb kapja a kijelölést, hogy a panel billentyűzettel és kontrollerrel is kezelhető legyen.")]
+    [SerializeField] private Button _firstButton;
+
+    [Header("Vereség")]
+    [Tooltip("A hős élete: a Died eseménye indítja a vereséget.")]
+    [SerializeField] private Health _playerHealth;
+
+    [Tooltip("A vereség panelje a HUD-on; csak a hős halála után látszik.")]
+    [SerializeField] private GameObject _gameOverPanel;
+
+    [Tooltip("A vereség paneljén ez a gomb kapja a kijelölést.")]
+    [SerializeField] private Button _gameOverFirstButton;
+
+    [Tooltip("Ennyi másodperc telik el a hős halála és a vereség panelje között (ennyi ideig látszik a halál mozdulata).")]
+    [SerializeField] private float _gameOverDelay = 1f;
+
+    [Header("Jelenetek")]
+    [Tooltip("A főmenü jelenetének neve, pontosan úgy, ahogy a Scene Listben szerepel.")]
+    [SerializeField] private string _menuScene = "MainMenu";
+
+    [Header("Hangok")]
+    [Tooltip("A felület hangjait megszólaltató AudioSource (a HUD vásznon van).")]
+    [SerializeField] private AudioSource _uiSource;
+
+    [Tooltip("A szünet bekapcsolásakor szól.")]
+    [SerializeField] private AudioClip _pauseSound;
+
+    [Tooltip("A játék folytatásakor szól.")]
+    [SerializeField] private AudioClip _resumeSound;
+
+    private InputActionMap _playerMap;
+    private InputAction _pauseAction;
+    private GameState _state = GameState.Playing;
+
+    public GameState State => _state;
+
+    private void Awake()
+    {
+        _playerMap = InputSystem.actions.FindActionMap("Player");
+        _pauseAction = InputSystem.actions.FindAction("Pause");
+    }
+
+    private void OnEnable()
+    {
+        _playerHealth.Died += PlayerHealth_Died;
+    }
+
+    private void OnDisable()
+    {
+        _playerHealth.Died -= PlayerHealth_Died;
+    }
+
+    private void Start()
+    {
+        _pausePanel.SetActive(false);
+        _gameOverPanel.SetActive(false);
+    }
+
+    private void Update()
+    {
+        if (_state == GameState.Playing)
+        {
+            // Szünet és vereség alatt a Time.deltaTime 0, de így a szándék is látszik: csak a játék ideje számít.
+            GameSession.AddPlayTime(Time.deltaTime);
+        }
+
+        if (_pauseAction.WasPressedThisFrame())
+        {
+            if (_state == GameState.Playing)
+            {
+                SetState(GameState.Paused);
+            }
+            else if (_state == GameState.Paused)
+            {
+                SetState(GameState.Playing);
+            }
+
+            // Vereség után a Pause akció nem csinál semmit: onnan csak a panel gombjai visznek tovább.
+        }
+    }
+
+    /// <summary>A szünetpanel Resume gombja hívja: folytatja a játékot.</summary>
+    public void Resume()
+    {
+        if (_state == GameState.Paused)
+        {
+            SetState(GameState.Playing);
+        }
+    }
+
+    /// <summary>A Restart és a Retry gomb hívja: újratölti a pályát.</summary>
+    public void RestartLevel()
+    {
+        // Az időt és az akciókat nem itt állítjuk vissza: újratöltéskor ez az objektum megszűnik,
+        // és az OnDestroy elvégzi.
+        Scene current = SceneManager.GetActiveScene();
+        SceneManager.LoadScene(current.buildIndex);
+    }
+
+    /// <summary>A Main Menu gombok hívják: vissza a főmenübe.</summary>
+    public void QuitToMenu()
+    {
+        SceneManager.LoadScene(_menuScene);
+    }
+
+    private void PlayerHealth_Died()
+    {
+        // Előbb lefut a halál mozdulata, csak utána áll meg a játék.
+        Invoke(nameof(ShowGameOver), _gameOverDelay);
+    }
+
+    private void ShowGameOver()
+    {
+        SetState(GameState.GameOver);
+    }
+
+    private void SetState(GameState state)
+    {
+        _state = state;
+
+        _pausePanel.SetActive(_state == GameState.Paused);
+        _gameOverPanel.SetActive(_state == GameState.GameOver);
+
+        if (_state == GameState.Playing)
+        {
+            Time.timeScale = 1f;
+            _playerMap.Enable();
+            PlaySound(_resumeSound);
+        }
+        else
+        {
+            // 0-s időskálánál a fizika és az animáció áll, a Time.deltaTime értéke 0.
+            Time.timeScale = 0f;
+            _playerMap.Disable();
+
+            // A Pause akció a Player csoport tagja: külön visszakapcsoljuk, különben nem lehetne folytatni.
+            _pauseAction.Enable();
+        }
+
+        if (_state == GameState.Paused)
+        {
+            _firstButton.Select();
+            PlaySound(_pauseSound);
+        }
+        else if (_state == GameState.GameOver)
+        {
+            _gameOverFirstButton.Select();
+        }
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (_uiSource == null || clip == null)
+        {
+            return;
+        }
+
+        // A hang lejátszása nem függ a Time.timeScale értékétől: álló játékidő mellett is megszólal.
+        _uiSource.PlayOneShot(clip);
+    }
+
+    // Az időskála és az akciók állapota nem a jelenethez tartozik: jelenetváltáskor is megmarad.
+    // Ha ez az objektum megszűnik (újratöltjük a pályát, vagy kilépünk a menübe), mindent visszaállítunk.
+    private void OnDestroy()
+    {
+        Time.timeScale = 1f;
+        _playerMap.Enable();
+    }
+}

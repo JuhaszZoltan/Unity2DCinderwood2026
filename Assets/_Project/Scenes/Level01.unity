@@ -368,7 +368,7 @@ MonoBehaviour:
   m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_DeselectOnBackgroundClick: 1
+  m_DeselectOnBackgroundClick: 0
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
@@ -27705,9 +27705,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fd2d2bb4aad9be80359961e56c3583b4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PauseController
+  m_EditorClassIdentifier: Assembly-CSharp::GameFlow
   _pausePanel: {fileID: 97478737}
   _firstButton: {fileID: 455544569}
+  _playerHealth: {fileID: 4766505400738423139}
+  _gameOverPanel: {fileID: 3153358936732732407}
+  _gameOverFirstButton: {fileID: 3153358936732732406}
+  _gameOverDelay: 1
+  _menuScene: MainMenu
   _uiSource: {fileID: 3153358936732732405}
   _pauseSound: {fileID: 8300000, guid: a108e6e7ef8f55d45826ca19c08c9ab7, type: 3}
   _resumeSound: {fileID: 8300000, guid: 9bc88dd23c4dc6e45bcb6dea6ba3a761, type: 3}
@@ -30196,6 +30201,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1657921092}
+    - target: {fileID: 3190905956298161444, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1657921092}
     - target: {fileID: 3393339113487757745, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4293317068
@@ -30236,6 +30245,10 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4293317068
       objectReference: {fileID: 0}
+    - target: {fileID: 6519284703275472995, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1657921092}
     - target: {fileID: 6839663992162809500, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4293317068
@@ -30244,6 +30257,10 @@ PrefabInstance:
       propertyPath: _ability
       value: 
       objectReference: {fileID: 4766505400738423141}
+    - target: {fileID: 8523159894352919973, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1657921092}
     - target: {fileID: 8773626795133489381, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
       propertyPath: _inventory
       value: 
@@ -30256,6 +30273,22 @@ PrefabInstance:
 --- !u!82 &3153358936732732405 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 5653465538091443556, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+  m_PrefabInstance: {fileID: 3153358936732732404}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3153358936732732406 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3190905956298161444, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+  m_PrefabInstance: {fileID: 3153358936732732404}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &3153358936732732407 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3979338608364127902, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
   m_PrefabInstance: {fileID: 3153358936732732404}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3649985424889430181

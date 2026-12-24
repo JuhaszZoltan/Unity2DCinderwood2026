@@ -1,7 +1,7 @@
 ﻿using Unity.Scripting.LifecycleManagement;
 
 /// <summary>
-/// A játékmenet megőrzött adatai: amit a hős az egyik pályáról a másikra visz (érmék, töltetek, a táska tartalma).
+/// A játékmenet megőrzött adatai: amit a hős az egyik pályáról a másikra visz (érmék, töltetek, a táska tartalma), és a játékidő.
 /// Statikus osztály: nincs GameObjectje, nem tartozik egyik jelenethez sem, ezért a jelenet cseréje nem törli.
 /// A pálya végén a PlayerSession tölti fel, a következő pálya elején ugyanő olvassa ki.
 /// </summary>
@@ -20,6 +20,9 @@ public static partial class GameSession
 
     public static ItemStack[] Slots { get; private set; }
 
+    /// <summary>A játékkal töltött idő másodpercben, a szünetek nélkül. A GameFlow növeli.</summary>
+    public static float PlayTime { get; private set; }
+
     public static void Save(int coins, int embers, ItemStack[] slots)
     {
         Coins = coins;
@@ -28,11 +31,17 @@ public static partial class GameSession
         HasData = true;
     }
 
+    public static void AddPlayTime(float seconds)
+    {
+        PlayTime += seconds;
+    }
+
     public static void Clear()
     {
         Coins = 0;
         Embers = 0;
         Slots = null;
+        PlayTime = 0f;
         HasData = false;
     }
 }

@@ -420,7 +420,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8977660de3c742845a7bfffd507a2236, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
-  _restartDelay: 1.5
 --- !u!114 &3915820467713052946
 MonoBehaviour:
   m_ObjectHideFlags: 0

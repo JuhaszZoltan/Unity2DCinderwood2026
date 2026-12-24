@@ -1,9 +1,9 @@
 ﻿using UnityEngine;
 
 /// <summary>
-/// Zsákmány: amikor a GameObject életereje elfogy, a megadott eséllyel a listából véletlenül választott prefabot
-/// (felvehető tárgyat vagy érmét) hagy maga után. Ládára és ellenségre egyaránt való.
-/// A Health Died eseményére iratkozik fel.
+/// Zsákmány: amikor a GameObject életereje elfogy, a megadott eséllyel a listából véletlenül választott prefabokat
+/// (felvehető tárgyat vagy érmét) hagy maga után. Ládára és ellenségre egyaránt való; egy GameObjecten több is
+/// lehet belőle, mindegyik külön dönt. A Health Died eseményére iratkozik fel.
 /// </summary>
 [RequireComponent(typeof(Health))]
 public class LootDrop : MonoBehaviour
@@ -12,11 +12,20 @@ public class LootDrop : MonoBehaviour
     [Range(0f, 1f)]
     [SerializeField] private float _chance = 0.5f;
 
-    [Tooltip("Ezek közül választ véletlenül egyet. Ami többször szerepel a listában, az gyakrabban esik.")]
+    [Tooltip("Ezek közül választ véletlenül. Ami többször szerepel a listában, az gyakrabban esik.")]
     [SerializeField] private GameObject[] _drops;
+
+    [Tooltip("Legalább ennyi darabot ad, ha ad.")]
+    [SerializeField] private int _minCount = 1;
+
+    [Tooltip("Legfeljebb ennyi darabot ad.")]
+    [SerializeField] private int _maxCount = 1;
 
     [Tooltip("A zsákmány helye a GameObject pozíciójához képest.")]
     [SerializeField] private Vector2 _offset = new Vector2(0f, 0.5f);
+
+    [Tooltip("Ha több darab esik, ekkora távolságra kerülnek egymástól egy sorban, hogy ne takarják egymást.")]
+    [SerializeField] private float _spacing = 0.5f;
 
     private Health _health;
 
@@ -37,15 +46,26 @@ public class LootDrop : MonoBehaviour
 
     private void Health_Died()
     {
-        if (_drops.Length == 0 || Random.value >= _chance)
+        // A Random.value a 0-t és az 1-et is adhatja. A > miatt az 1-es esély valóban mindig ad:
+        // 1-nél nagyobb számot nem kaphatunk.
+        if (_drops.Length == 0 || Random.value > _chance)
         {
             return;
         }
 
-        // Egész számoknál a Random.Range felső határa már nem esik bele: 0-tól Length - 1-ig ad számot.
-        GameObject prefab = _drops[Random.Range(0, _drops.Length)];
-        Vector2 position = (Vector2)transform.position + _offset;
+        // Egész számoknál a Random.Range felső határa már nem esik bele, ezért a + 1.
+        int count = Random.Range(_minCount, _maxCount + 1);
 
-        Instantiate(prefab, position, Quaternion.identity);
+        for (int i = 0; i < count; i++)
+        {
+            GameObject prefab = _drops[Random.Range(0, _drops.Length)];
+
+            // A darabok egy sorban állnak, a sor közepe a megadott hely: három darabnál a szorzó -1, 0 és 1,
+            // kettőnél -0.5 és 0.5, egynél 0. A 2f fontos: egész osztással a két darab egymásra kerülne.
+            float x = (i - (count - 1) / 2f) * _spacing;
+            Vector2 position = (Vector2)transform.position + _offset + new Vector2(x, 0f);
+
+            Instantiate(prefab, position, Quaternion.identity);
+        }
     }
 }

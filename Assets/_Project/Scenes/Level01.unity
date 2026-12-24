@@ -3725,22 +3725,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 690003613}
     m_Modifications:
+    - target: {fileID: 408634708298431081, guid: 430a78665e12e3c79cb095dbf600084f, type: 3}
+      propertyPath: _chance
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 408634708298431081, guid: 430a78665e12e3c79cb095dbf600084f, type: 3}
+      propertyPath: _drops.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 408634708298431081, guid: 430a78665e12e3c79cb095dbf600084f, type: 3}
+      propertyPath: '_drops.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6945823634555111684, guid: d7be1be7e991b644da2079360f16f5cf, type: 3}
     - target: {fileID: 2836018257030293365, guid: 430a78665e12e3c79cb095dbf600084f, type: 3}
       propertyPath: m_Name
       value: Goblin_A
       objectReference: {fileID: 0}
-    - target: {fileID: 3810684034527143424, guid: 430a78665e12e3c79cb095dbf600084f, type: 3}
-      propertyPath: _chance
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3810684034527143424, guid: 430a78665e12e3c79cb095dbf600084f, type: 3}
-      propertyPath: _drops.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3810684034527143424, guid: 430a78665e12e3c79cb095dbf600084f, type: 3}
-      propertyPath: '_drops.Array.data[0]'
-      value: 
-      objectReference: {fileID: 6945823634555111684, guid: d7be1be7e991b644da2079360f16f5cf, type: 3}
     - target: {fileID: 4883563977911596893, guid: 430a78665e12e3c79cb095dbf600084f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 26
@@ -6483,6 +6483,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 690003613}
     m_Modifications:
+    - target: {fileID: 828924577062170731, guid: a377f70ce6fcc580a28b31cc888a4b35, type: 3}
+      propertyPath: _offset.y
+      value: -2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3141987884233281955, guid: a377f70ce6fcc580a28b31cc888a4b35, type: 3}
+      propertyPath: _offset.y
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 5487776016053305907, guid: a377f70ce6fcc580a28b31cc888a4b35, type: 3}
       propertyPath: m_Name
       value: SporeMushroom

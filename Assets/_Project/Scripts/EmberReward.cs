@@ -33,8 +33,9 @@ public class EmberReward : MonoBehaviour
 
     private void Health_Died()
     {
-        // A Random.value 0 és 1 közötti véletlen szám: 0.5-ös esélynél az esetek felében kisebb nála.
-        if (Random.value >= _chance)
+        // A Random.value 0 és 1 közötti véletlen szám (a 0-t és az 1-et is adhatja): 0.5-ös esélynél
+        // az esetek felében nagyobb nála. A > miatt az 1-es esély valóban mindig ad.
+        if (Random.value > _chance)
         {
             return;
         }

@@ -235,4 +235,7 @@ MonoBehaviour:
   - {fileID: 1408285909329489610, guid: bbe72caef999e66448af25790deb16f3, type: 3}
   - {fileID: 6296813911755871240, guid: b92551f0caad6304496678edc9b70886, type: 3}
   - {fileID: 2364631588875663826, guid: 21590f1f661dd6345be351862230cf76, type: 3}
+  _minCount: 1
+  _maxCount: 1
   _offset: {x: 0, y: 0.5}
+  _spacing: 0.5

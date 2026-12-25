@@ -4,7 +4,7 @@ A [Unity 2D játékfejlesztés](https://github.com/JuhaszZoltan/Unity2DGameDev20
 
 **Unity:** 6.7 LTS (6000.7.0f1), Universal 2D
 
-**A játék terve (GDD):** [docs/cinderwood-gdd.pdf](docs/cinderwood-gdd.pdf)
+**A játék terve (GDD):** [docs/cinderwood-gdd.pdf](docs/cinderwood-gdd.pdf) (a forrása: [cinderwood-gdd.md](docs/cinderwood-gdd.md))
 
 ## A projekt fejezetről fejezetre
 
@@ -124,7 +124,7 @@ A projekt mások szabadon felhasználható munkáira épül: a legtöbb CC0, a f
 |---|---|---|
 | Minden saját munka: a scriptek, a jelenetek, a prefabok, a beállítások és a `CREDITS.md` fájlban *own work* jelölésű rajzok | [MIT](LICENSE) | Szabadon használhatod, átírhatod és a saját játékodba is beépítheted, akár üzleti célra. A licenc szövegének és a szerző nevének a kód mellett kell maradnia. |
 | `Assets/ThirdParty`, `Assets/TextMesh Pro` | a szerzők saját licence | A [CREDITS.md](CREDITS.md) sorolja fel. A CC BY képek szerzőjét a te játékodban is meg kell nevezned. |
-| A játék terve (`docs/cinderwood-gdd.pdf`) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu) | Ugyanaz, mint a jegyzeté: nem üzleti célra, a szerző megnevezésével, ugyanilyen licenccel átdolgozható. |
+| A játék terve (`docs` mappa) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu) | Ugyanaz, mint a jegyzeté: nem üzleti célra, a szerző megnevezésével, ugyanilyen licenccel átdolgozható. |
 
 ## Közreműködők
 

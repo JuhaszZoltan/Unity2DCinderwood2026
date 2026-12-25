@@ -157,6 +157,15 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         }
     }
 
+    // A telefon a háttérbe tette a játékot (hívás, értesítés, képernyőzár): a játékost a szünet panelje várja.
+    private void OnApplicationPause(bool isPaused)
+    {
+        if (isPaused && _state == GameState.Playing)
+        {
+            SetState(GameState.Paused);
+        }
+    }
+
     /// <summary>
     /// Bezárja a nyitott panelt, és folytatja a játékot. A szünetpanel Resume és a táskapanel Close gombja hívja,
     /// és így ér véget a beszélgetés is (az utolsó válasszal vagy az Esc billentyűvel).

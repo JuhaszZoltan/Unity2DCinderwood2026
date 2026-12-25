@@ -51,6 +51,7 @@ A teljes történet egyben: [a `main` ág commitjai](https://github.com/JuhaszZo
 | 33. | [v0.33](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.33) · [változások](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/compare/v0.32...v0.33) | Nehézségi szintek: `DifficultyData` adatlap három szorzóval (*Easy*, *Normal*, *Hard*), `DifficultyCatalog`, `DifficultyPicker` a hősválasztó panelen, a szint a mentés része; a menü gombjai között kézi lépkedés |
 | 34. | [v0.34](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.34) · [változások](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/compare/v0.33...v0.34) | Játékérzet: képernyőrázkódás Cinemachine Impulse componentekkel (`ScreenShake`, kapcsoló a beállításokban), megállított pillanat a `GameFlow` scriptben, vörös keret kevés életerőnél (`DamageFlash`), vereségdallam (Music Jingles) |
 | 35. | [v0.35](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.35) · [változások](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/compare/v0.34...v0.35) | Build: két build profil (`Assets/Settings/Build Profiles`: Windows, Web), saját weboldal-sablon (`Assets/WebGLTemplates/Cinderwood`), a játék ikonja, a `Pause` akció második billentyűje (P), a teljes közreműködői lista a **Credits** képernyőn |
+| 36. | [v0.36](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.36) · [változások](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/compare/v0.35...v0.36) | Android: képernyőgombok (`TouchControls` a `HUD` prefabban, saját rajzok), `PlatformSwitch` és `SafeArea` script, szünet, ha a játék a háttérbe kerül, Android build profil |
 
 ## Csatlakozás egy fejezetnél
 
@@ -93,6 +94,7 @@ Ha a jegyzet egy későbbi fejezeténél kezdenéd, abból az állapotból indul
 | 34. | [v0.33](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.33) | `git clone --branch v0.33 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.33.zip) |
 | 35. | [v0.34](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.34) | `git clone --branch v0.34 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.34.zip) |
 | 36. | [v0.35](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.35) | `git clone --branch v0.35 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.35.zip) |
+| 37. | [v0.36](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.36) | `git clone --branch v0.36 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.36.zip) |
 
 A klón a címke állapotán áll, ág nélkül („detached HEAD”). Ha innen saját munkát kezdesz, előbb hozz létre egy ágat: `git switch -c sajat-munka`. A zip csak a fájlokat tartalmazza, történet nélkül.
 

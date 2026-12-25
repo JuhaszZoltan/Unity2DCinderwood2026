@@ -165,7 +165,7 @@ MonoBehaviour:
   m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_DeselectOnBackgroundClick: 0
-  m_PointerBehavior: 0
+  m_PointerBehavior: 2
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
 --- !u!114 &54533254
@@ -300,6 +300,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsLoader
   _mixer: {fileID: 24100000, guid: fc10403eabc0a99428e28808f7a7e779, type: 2}
+  _mobileFrameRate: 60
 --- !u!114 &1998364114 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 505918008703771074, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}

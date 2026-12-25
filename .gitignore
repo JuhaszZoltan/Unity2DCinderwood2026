@@ -74,6 +74,8 @@ tmpinst-dir.stamp
 /*_BackUpThisFolder_ButDontShipItWithYourGame/
 /*_BurstDebugInformation_DoNotShip/
 *.apk
+*.keystore
+*.jks
 *.aab
 *.obb
 *.unitypackage

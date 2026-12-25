@@ -1876,6 +1876,7 @@ GameObject:
   - component: {fileID: 7378816110215693627}
   - component: {fileID: 6374106961629784988}
   - component: {fileID: 5219352214802888388}
+  - component: {fileID: 6070280082733257435}
   m_Layer: 5
   m_Name: OptionsPanel
   m_TagString: Untagged
@@ -1964,6 +1965,24 @@ MonoBehaviour:
   - {fileID: 3586866314472058124}
   - {fileID: 7937024091200940682}
   - {fileID: 3218810497120275113}
+--- !u!114 &6070280082733257435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7075652318831744410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a09dc55a738067f4dac15feccdc696f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlatformSwitch
+  _mobileOnly: []
+  _desktopOnly:
+  - {fileID: 4762773252230266037}
+  - {fileID: 6972231864364210778}
+  - {fileID: 6123088199403705360}
+  - {fileID: 4621266119852855013}
 --- !u!1 &7106186589371584737
 GameObject:
   m_ObjectHideFlags: 0
@@ -3403,6 +3422,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7662148c05c70ce4d93d7df1e65b7b9a, type: 3}
+--- !u!1 &4621266119852855013 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1167437267371177882, guid: 7662148c05c70ce4d93d7df1e65b7b9a, type: 3}
+  m_PrefabInstance: {fileID: 5769563087662659967}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &7122422630217697055 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3658742220120587872, guid: 7662148c05c70ce4d93d7df1e65b7b9a, type: 3}

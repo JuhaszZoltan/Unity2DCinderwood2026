@@ -1143,7 +1143,7 @@ MonoBehaviour:
   m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_DeselectOnBackgroundClick: 0
-  m_PointerBehavior: 0
+  m_PointerBehavior: 2
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
 --- !u!114 &438758284
@@ -1621,7 +1621,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Cinderwood is the sample game of the course notes\n\"Unity 2D j\xE1t\xE9kfejleszt\xE9s\".\n\nART\nWoods Tileset and Background by karsiori (CC0)\nGothicVania Church Pack by ansimuz (CC0)\nWizard Pack, Fantasy Warrior, Monsters Creatures Fantasy, Evil Wizard 2, Evil Wizard 3 by LuizMelo (CC0)\nSideview Trees Platformer (Tree Set #1) by hernandack (CC BY 3.0)\nopengameart.org/content/sideview-trees-platformer\nEnviroment decorations by CDmir (CC0)\nWooded Crate by GrumpyDiamond (CC0)\nIcons, items, gates, portal, beacon, ranger, lanterns, goblin hut: own work\n\nAUDIO\nRPG Audio, Digital Audio, Interface Sounds, Impact Sounds, Music Jingles by Kenney (CC0)\nCalm Track by pmiller (CC0)\nCastle Cellar by Bobjt (CC0)\nBoss Battle Loop by Pro Sensory (CC0)\n\nFONT\nLiberation Sans (SIL Open Font License 1.1)\n\nSources and links: CREDITS.md in the project repository."
+  m_text: "Cinderwood is the sample game of the course notes\n\"Unity 2D j\xE1t\xE9kfejleszt\xE9s\".\n\nART\nWoods Tileset and Background by karsiori (CC0)\nGothicVania Church Pack by ansimuz (CC0)\nWizard Pack, Fantasy Warrior, Monsters Creatures Fantasy, Evil Wizard 2, Evil Wizard 3 by LuizMelo (CC0)\nSideview Trees Platformer (Tree Set #1) by hernandack (CC BY 3.0)\nopengameart.org/content/sideview-trees-platformer\ncreativecommons.org/licenses/by/3.0\nEnviroment decorations by CDmir (CC0)\nWooded Crate by GrumpyDiamond (CC0)\nIcons, items, gates, portal, beacon, ranger, lanterns, goblin hut: own work\n\nAUDIO\nRPG Audio, Digital Audio, Interface Sounds, Impact Sounds, Music Jingles by Kenney (CC0)\nCalm Track by pmiller (CC0)\nCastle Cellar by Bobjt (CC0)\nBoss Battle Loop by Pro Sensory (CC0)\n\nFONT\nLiberation Sans (SIL Open Font License 1.1)\n\nSources and links: CREDITS.md in the project repository."
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5094,6 +5094,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsLoader
   _mixer: {fileID: 24100000, guid: fc10403eabc0a99428e28808f7a7e779, type: 2}
+  _mobileFrameRate: 60
 --- !u!1 &2114860356
 GameObject:
   m_ObjectHideFlags: 0

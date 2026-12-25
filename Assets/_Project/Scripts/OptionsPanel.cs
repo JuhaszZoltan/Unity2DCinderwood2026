@@ -35,6 +35,15 @@ public class OptionsPanel : MonoBehaviour
         PlayerPrefs.Save();
     }
 
+    // Telefonon a játékot ki lehet söpörni a futók közül: a háttérbe kerülés az utolsó biztos alkalom a mentésre.
+    private void OnApplicationPause(bool isPaused)
+    {
+        if (isPaused)
+        {
+            PlayerPrefs.Save();
+        }
+    }
+
     /// <summary>A panel gazdája hívja (MainMenu, GameFlow), miután bekapcsolta.</summary>
     public void Open()
     {

@@ -30,5 +30,6 @@
 | Beacon, arena gate, two sounds of the boss | own work | – | – |
 | Vignette (red frame of the screen) | own work | – | – |
 | Game icon, page template of the Web build | own work | – | – |
+| Touch buttons (stick, jump, use, bag, pause, plate) | own work | – | – |
 | Liberation Sans (font, part of TextMesh Pro Essentials) | Red Hat, Inc.; Google Corporation | imported with Unity's TextMesh Pro; licence text in `Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt` | SIL Open Font License 1.1 |
 | TextMesh Pro Essentials (shaders and settings in `Assets/TextMesh Pro`) | Unity Technologies | imported with Unity's TextMesh Pro | Unity Companion License |

@@ -1,10 +1,11 @@
 ﻿using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Application = UnityEngine.Device.Application;
 
 /// <summary>
 /// Gombjelzés: ha a hős olyan dolog mellett áll, amellyel kezdhet valamit (IInteractable), kiírja a feje fölé,
-/// mit tehet, és melyik gombbal. A gomb neve ahhoz az eszközhöz igazodik, amelyet a játékos utoljára használt.
+/// mit tehet, és számítógépen azt is, melyik gombbal. A gomb neve a játékos utoljára használt eszközéhez igazodik.
 /// A HUD InteractPrompt objektumára való.
 /// </summary>
 // A kamera a LateUpdate-ben áll a helyére, 100-as sorszámmal (9. fejezet): a feliratnak csak utána szabad igazodnia.
@@ -62,11 +63,22 @@ public class InteractPrompt : MonoBehaviour, IPlayerBindable
         }
 
         _panel.SetActive(true);
-        _label.text = $"[{GetButtonName()}]  {prompt}";
+        _label.text = GetText(prompt);
 
         // A HUD képpontokban mér, a pálya unitokban: a kamera számolja át az egyiket a másikra.
         Vector3 point = _interact.transform.position + (Vector3)_offset;
         _panel.transform.position = _camera.WorldToScreenPoint(point);
+    }
+
+    // Telefonon nincs gombnév: a használat gombja ott van a képernyőn, a kéz ikonjával.
+    private string GetText(string prompt)
+    {
+        if (Application.isMobilePlatform)
+        {
+            return prompt;
+        }
+
+        return $"[{GetButtonName()}]  {prompt}";
     }
 
     private string GetPrompt()

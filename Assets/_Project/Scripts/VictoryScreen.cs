@@ -23,12 +23,7 @@ public class VictoryScreen : MonoBehaviour
 
     private void Start()
     {
-        int totalSeconds = Mathf.FloorToInt(GameSession.PlayTime);
-        int minutes = totalSeconds / 60;
-        int seconds = totalSeconds % 60;
-
-        // A :00 formátum két számjegyre egészít ki: 3 perc 7 másodperc így 03:07.
-        _timeLabel.text = $"Time  {minutes:00}:{seconds:00}";
+        _timeLabel.text = $"Time  {GameSession.FormatTime(GameSession.PlayTime)}";
         _coinsLabel.text = $"Coins  {GameSession.Coins}";
 
         _firstButton.Select();

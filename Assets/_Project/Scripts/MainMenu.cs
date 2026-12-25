@@ -1,20 +1,19 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// A főmenü: új játékot indít, megmutatja a beállításokat és a közreműködők listáját, és kilép a játékból.
+/// A főmenü: megmutatja a mentéseket (onnan indul a játék), a beállításokat és a közreműködők listáját, és kilép a játékból.
 /// A gombok a Play, a ShowOptions, a ShowCredits, a ShowMain és a Quit metódust hívják.
 /// A MainMenu jelenet vásznára való.
 /// </summary>
 public class MainMenu : MonoBehaviour
 {
-    [Tooltip("Az első pálya jelenetének neve, pontosan úgy, ahogy a Scene Listben szerepel.")]
-    [SerializeField] private string _firstLevel = "Level01";
-
     [Tooltip("A főmenü gombjait tartó panel.")]
     [SerializeField] private GameObject _mainPanel;
+
+    [Tooltip("A mentések panelje (a SavesPanel objektum SavesPanel componente).")]
+    [SerializeField] private SavesPanel _savesPanel;
 
     [Tooltip("A beállítások panelje (az OptionsPanel objektum OptionsPanel componente).")]
     [SerializeField] private OptionsPanel _optionsPanel;
@@ -56,17 +55,18 @@ public class MainMenu : MonoBehaviour
         }
 
         // A Cancel akció (Esc, a kontrolleren a jobb oldali gomb) az alpanelekről visszavisz a főpanelre.
-        if (_creditsPanel.activeSelf || _optionsPanel.gameObject.activeSelf)
+        if (_savesPanel.gameObject.activeSelf || _creditsPanel.activeSelf || _optionsPanel.gameObject.activeSelf)
         {
             ShowMain();
         }
     }
 
-    /// <summary>A Play gomb hívja: tiszta lappal indítja az első pályát.</summary>
+    /// <summary>A Play gomb hívja: megmutatja a mentéseket. A játékot a SavesPanel indítja.</summary>
     public void Play()
     {
-        GameSession.Clear();
-        SceneManager.LoadScene(_firstLevel);
+        _mainPanel.SetActive(false);
+        _savesPanel.gameObject.SetActive(true);
+        _savesPanel.Open();
     }
 
     /// <summary>Az Options gomb hívja.</summary>
@@ -88,6 +88,7 @@ public class MainMenu : MonoBehaviour
     /// <summary>Az alpanelek Back gombja hívja; induláskor is ez állítja be a paneleket.</summary>
     public void ShowMain()
     {
+        _savesPanel.gameObject.SetActive(false);
         _optionsPanel.gameObject.SetActive(false);
         _creditsPanel.SetActive(false);
         _mainPanel.SetActive(true);

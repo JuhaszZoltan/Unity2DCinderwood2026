@@ -9,6 +9,9 @@
 [CreateAssetMenu(fileName = "NewItem", menuName = "Cinderwood/Item")]
 public class ItemData : ScriptableObject
 {
+    [Tooltip("Állandó azonosító: a mentett játék ezzel hivatkozik a tárgyra. Soha ne írd át, a régi mentések ezt keresik.")]
+    [SerializeField] private string _id;
+
     [Tooltip("A tárgy neve, ahogy a játékos látja.")]
     [SerializeField] private string _displayName;
 
@@ -31,6 +34,7 @@ public class ItemData : ScriptableObject
     [Tooltip("Elhasználva ennyi manát ad vissza. 0: nem ad manát.")]
     [SerializeField] private int _manaRestored;
 
+    public string Id => _id;
     public string DisplayName => _displayName;
     public string Description => _description;
     public Sprite Icon => _icon;

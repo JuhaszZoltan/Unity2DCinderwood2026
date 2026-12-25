@@ -1,9 +1,11 @@
 ﻿using Unity.Scripting.LifecycleManagement;
+using UnityEngine;
 
 /// <summary>
 /// A játékmenet megőrzött adatai: amit a hős az egyik pályáról a másikra visz (érmék, töltetek, a táska tartalma), és a játékidő.
 /// Statikus osztály: nincs GameObjectje, nem tartozik egyik jelenethez sem, ezért a jelenet cseréje nem törli.
 /// A pálya végén a PlayerSession tölti fel, a következő pálya elején ugyanő olvassa ki.
+/// Mentéskor ebből készül a dokumentum (SaveData), betöltéskor abból töltődik fel.
 /// </summary>
 // A statikus adat a Play mód leállítását is túlélné (a szerkesztő belépéskor alapértelmezés szerint nem tölti újra a kódot).
 // Az attribútum arra kéri a Unityt, hogy minden indításkor állítsa alaphelyzetbe az osztály statikus tagjait;
@@ -11,6 +13,12 @@
 [AutoStaticsCleanup]
 public static partial class GameSession
 {
+    /// <summary>Ez a szám jelenti, hogy a játékhoz nem tartozik mentés (a pályát közvetlenül indítottuk a szerkesztőben).</summary>
+    public const int NoSlot = 0;
+
+    /// <summary>Melyik mentésbe írunk (1, 2, 3), vagy NoSlot. A főmenü állítja be.</summary>
+    public static int SaveSlot { get; private set; }
+
     /// <summary>Igaz, ha van megőrzött adat. Az első pálya első indításakor még nincs.</summary>
     public static bool HasData { get; private set; }
 
@@ -31,6 +39,79 @@ public static partial class GameSession
         HasData = true;
     }
 
+    /// <summary>Tiszta lappal indul, és megjegyzi, melyik mentésbe írjon.</summary>
+    public static void StartNew(int saveSlot)
+    {
+        Clear();
+        SaveSlot = saveSlot;
+    }
+
+    /// <summary>Egy beolvasott mentésből tölti fel a munkamenetet.</summary>
+    public static void Load(int saveSlot, SaveData data, ItemCatalog catalog)
+    {
+        Clear();
+        SaveSlot = saveSlot;
+        PlayTime = data.PlayTime;
+
+        // Az első pálya elején készült mentésben még nincs megőrzött táska: a hős ugyanúgy indul, mint új játéknál.
+        if (data.Slots.Length == 0)
+        {
+            return;
+        }
+
+        ItemStack[] slots = new ItemStack[data.Slots.Length];
+
+        for (int i = 0; i < slots.Length; i++)
+        {
+            ItemData item = catalog.Find(data.Slots[i].ItemId);
+
+            // Az üres rekeszben nulla darab van; ismeretlen tárgyból is üres rekesz lesz.
+            if (item != null && data.Slots[i].Count > 0)
+            {
+                slots[i] = new ItemStack(item, data.Slots[i].Count);
+            }
+        }
+
+        Save(data.Coins, data.Embers, slots);
+    }
+
+    /// <summary>Dokumentumot készít a munkamenetből.</summary>
+    public static SaveData ToSaveData(string scene, string levelName)
+    {
+        SaveData data = new SaveData();
+        data.Scene = scene;
+        data.LevelName = levelName;
+        data.PlayTime = PlayTime;
+        data.Coins = Coins;
+        data.Embers = Embers;
+
+        // Új játék elején még nincs megőrzött táska.
+        if (Slots != null)
+        {
+            data.Slots = new SavedSlot[Slots.Length];
+
+            for (int i = 0; i < Slots.Length; i++)
+            {
+                data.Slots[i] = new SavedSlot();
+
+                if (Slots[i] != null)
+                {
+                    data.Slots[i].ItemId = Slots[i].Item.Id;
+                    data.Slots[i].Count = Slots[i].Count;
+                }
+            }
+        }
+
+        return data;
+    }
+
+    /// <summary>Percre és másodpercre bontva írja ki az időt: 3 perc 7 másodperc így 03:07.</summary>
+    public static string FormatTime(float time)
+    {
+        int totalSeconds = Mathf.FloorToInt(time);
+        return $"{totalSeconds / 60:00}:{totalSeconds % 60:00}";
+    }
+
     public static void AddPlayTime(float seconds)
     {
         PlayTime += seconds;
@@ -43,5 +124,6 @@ public static partial class GameSession
         Slots = null;
         PlayTime = 0f;
         HasData = false;
+        SaveSlot = NoSlot;
     }
 }

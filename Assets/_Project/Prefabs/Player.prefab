@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f62ddab0efd4ef42855436549f330ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ability
+  _icon: {fileID: 21300000, guid: 3f32750859d100341b40d8851ac628f0, type: 3}
   _cooldown: 0.4
   _manaCost: 0
   _emberCost: 0
@@ -91,6 +92,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f62ddab0efd4ef42855436549f330ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ability
+  _icon: {fileID: 21300000, guid: ceb8c334c17e9e6468788287be12eaad, type: 3}
   _cooldown: 0.5
   _manaCost: 10
   _emberCost: 0
@@ -138,6 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f62ddab0efd4ef42855436549f330ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ability
+  _icon: {fileID: 21300000, guid: d6d984ca89106224b806b877893d02e5, type: 3}
   _cooldown: 1
   _manaCost: 0
   _emberCost: 1
@@ -377,9 +380,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c83667e8c97b5a2409feae72b98dbb59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCaster
+  _ability: {fileID: 1436301869496476758}
   _fireboltPrefab: {fileID: 6796591381936967479, guid: 82abbad27a36eda40a7563035a6d6b42, type: 3}
   _castOffset: {x: 1.2, y: 1.1}
-  _ability: {fileID: 1436301869496476758}
 --- !u!114 &8022701812169565019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -434,10 +437,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e1c94a5d24f6e8c0a9d2f71e4b658, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMelee
+  _ability: {fileID: 6423434041193782681}
   _attackOffset: {x: 1.1, y: 1}
   _attackRadius: 0.7
-  _damage: 2
-  _ability: {fileID: 6423434041193782681}
+  _damages: 02000000i
   _hitLayers:
     serializedVersion: 2
     m_Bits: 513
@@ -588,6 +591,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mana
   _maxMana: 50
   _regenPerSecond: 5
+  _barColor: {r: 0.25, g: 0.5, b: 0.95, a: 1}
 --- !u!114 &2224240657051062582
 MonoBehaviour:
   m_ObjectHideFlags: 0

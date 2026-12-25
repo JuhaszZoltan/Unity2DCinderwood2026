@@ -49,6 +49,7 @@ public class AbilityIcon : MonoBehaviour, IPlayerBindable
         Ability[] abilities = player.GetComponentsInChildren<Ability>();
         _ability = abilities[_abilityIndex];
         _ability.Denied += Ability_Denied;
+        _icon.sprite = _ability.Icon;
     }
 
     private void OnDestroy()

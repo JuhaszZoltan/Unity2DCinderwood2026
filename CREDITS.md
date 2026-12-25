@@ -5,6 +5,7 @@
 | Woods Tileset and Background | karsiori | https://karsiori.itch.io/woods-tileset-and-background | CC0 |
 | Wizard Pack | LuizMelo | https://luizmelo.itch.io/wizard-pack | CC0 |
 | Monsters Creatures Fantasy | LuizMelo | https://luizmelo.itch.io/monsters-creatures-fantasy | CC0 |
+| Fantasy Warrior | LuizMelo | https://luizmelo.itch.io/fantasy-warrior | CC0 |
 | RPG Audio | Kenney | https://kenney.nl/assets/rpg-audio | CC0 |
 | Digital Audio | Kenney | https://kenney.nl/assets/digital-audio | CC0 |
 | Interface Sounds | Kenney | https://kenney.nl/assets/interface-sounds | CC0 |
@@ -13,7 +14,7 @@
 | Enviroment decorations | CDmir | https://opengameart.org/content/enviroment-decorations | CC0 |
 | Sideview Trees Platformer (Tree Set #1), unmodified | hernandack | https://opengameart.org/content/sideview-trees-platformer | CC BY 3.0 |
 | Teleport stone, goblin hut | own work | – | – |
-| Ability icons (staff strike, firebolt, ember burst), ember | own work | – | – |
+| Ability icons (staff strike, firebolt, ember burst, sword combo, dash, ground slam), ember | own work | – | – |
 | Item icons (health potion, mana potion, iron key), coin, gate | own work | – | – |
 | Rune shard, exit portal, portal glow | own work | – | – |
 | Bridge plank and post, trapdoor, moving platform, swinging log, bounce mushroom | own work | – | – |

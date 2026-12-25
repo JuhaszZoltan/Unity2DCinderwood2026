@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21b0a08c02b1f8b458d401b3dda43c8d, type: 3}
+  m_Name: Warrior
+  m_EditorClassIdentifier: Assembly-CSharp::HeroData
+  _id: warrior
+  _displayName: Warrior
+  _description: Three swings and a dash. No magic, no patience.
+  _portrait: {fileID: 4723107735738678597, guid: ac26863357330fc44890f55bc2dba50c, type: 3}
+  _prefab: {fileID: 7353925851419546050, guid: 73e9cb20d8f7420499d9db34f31a7dbb, type: 3}

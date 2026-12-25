@@ -2,13 +2,13 @@
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// A hős közelharci támadása, a botütés. Az Attack akcióra csak elindítja az ütés animációját;
-/// a sebzést nem a gombnyomás váltja ki, hanem a Player_Attack clip negyedik képkockájára tett
-/// Animation Event, amely a Strike metódust hívja: így a találat akkor történik, amikor a bot lecsap.
+/// A hős közelharci támadása: egy vagy több összefűzött ütés. Az Attack akció az első mozdulatot indítja;
+/// ha a játékos ütés közben újra megnyomja, a sorozat a következő mozdulattal folytatódik.
+/// A sebzést és a folytatás pillanatát nem a gomb váltja ki, hanem az ütések clipjeire tett Animation Eventek
+/// (Strike, OpenCombo). A varázsló sorozata egyetlen ütés, a harcosé három.
 /// Arra a GameObjectre való, amelyen a hős Animatora és Sprite Renderere van.
-/// A projektszintű Input System-akciókra (InputSystem_Actions) támaszkodik.
 /// </summary>
-public class PlayerMelee : MonoBehaviour
+public class PlayerMelee : HeroAction
 {
     [Tooltip("Az ütés középpontja a hős talpához képest, ha a hős jobbra néz (unit). Balra nézve az X tükröződik.")]
     [SerializeField] private Vector2 _attackOffset = new Vector2(1.1f, 1f);
@@ -16,57 +16,116 @@ public class PlayerMelee : MonoBehaviour
     [Tooltip("Az ütés hatósugara unitban: ami ebben a körben van, azt eltalálja.")]
     [SerializeField] private float _attackRadius = 0.7f;
 
-    [Tooltip("Ennyi életpontot vesz le egy ütés (a GDD szerint 2).")]
-    [SerializeField] private int _damage = 2;
-
-    [Tooltip("A képesség ára és üteme (a StaffStrikeAbility gyerekobjektum).")]
-    [SerializeField] private Ability _ability;
+    [Tooltip("A sorozat ütéseinek sebzése, sorban. Ahány szám, annyi ütés fűzhető össze.")]
+    [SerializeField] private int[] _damages = { 2 };
 
     [Tooltip("Mely layerek objektumait találhatja el az ütés. A hős saját layere (Player) ne legyen köztük.")]
     [SerializeField] private LayerMask _hitLayers;
 
-    private SpriteRenderer _spriteRenderer;
-    private Animator _animator;
     private InputAction _attackAction;
 
-    private void Awake()
+    // Hányadik ütésnél tart a sorozat (0: az első).
+    private int _step;
+
+    // Igaz, ha a játékos már megnyomta a gombot a következő ütéshez, de a mozdulat még nem ért oda.
+    private bool _isQueued;
+
+    // Igaz, ha a mozdulat már odaért: innentől a gomb azonnal folytatja a sorozatot.
+    private bool _isComboOpen;
+
+    protected override void Awake()
     {
-        _spriteRenderer = GetComponent<SpriteRenderer>();
-        _animator = GetComponent<Animator>();
+        base.Awake();
         _attackAction = InputSystem.actions.FindAction("Attack");
     }
 
     private void Update()
     {
-        if (_attackAction.WasPressedThisFrame() && IsFree() && _ability.TryUse())
+        if (!_attackAction.WasPressedThisFrame())
         {
-            // Itt még senki nem sérül: csak a mozdulat indul el. A találat a Strike dolga.
-            _animator.SetTrigger("Attack");
+            return;
+        }
+
+        if (IsFree())
+        {
+            StartCombo();
+        }
+        else if (GetActionState().IsTag("Attack"))
+        {
+            if (_isComboOpen)
+            {
+                ContinueCombo();
+            }
+            else
+            {
+                _isQueued = true;
+            }
         }
     }
 
-    // Igaz, ha a hős éppen szabad: nem üt, nem varázsol, és nem most kapott találatot.
-    // Ezt az Animator Actions rétege tudja (a sorszáma 1, a Base Layer a 0.): ilyenkor az Empty állapotban áll.
-    private bool IsFree()
+    private void StartCombo()
     {
-        return _animator.GetCurrentAnimatorStateInfo(1).IsName("Empty") && !_animator.IsInTransition(1);
+        if (!TryPay())
+        {
+            return;
+        }
+
+        _step = 0;
+        _isQueued = false;
+        _isComboOpen = false;
+
+        // Ha az előző sorozatot egy találat szakította félbe, a Combo trigger még a sorban állhat.
+        Animator.ResetTrigger("Combo");
+        Animator.SetTrigger("Attack");
+    }
+
+    private void ContinueCombo()
+    {
+        _isQueued = false;
+        _isComboOpen = false;
+
+        // Az utolsó ütés után nincs folytatás.
+        if (_step + 1 >= _damages.Length)
+        {
+            return;
+        }
+
+        _step++;
+        Animator.SetTrigger("Combo");
     }
 
     /// <summary>
-    /// A találat pillanata. Nem a kód hívja, hanem a Player_Attack clip Animation Eventje,
-    /// azon a képkockán, amelyiken a bot lecsap.
+    /// A találat pillanata. Nem a kód hívja, hanem az ütés clipjének Animation Eventje,
+    /// azon a képkockán, amelyiken a fegyver lecsap.
     /// </summary>
     public void Strike()
     {
+        Vector2 center = GetAttackPoint();
+
         // Minden collider, amely az ütés körébe lóg, és a megadott layerek egyikén van.
-        Collider2D[] hits = Physics2D.OverlapCircleAll(GetAttackPoint(), _attackRadius, _hitLayers);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(center, _attackRadius, _hitLayers);
 
         foreach (Collider2D hit in hits)
         {
             if (hit.TryGetComponent(out IDamageable target))
             {
-                target.TakeDamage(_damage, transform.position);
+                target.TakeDamage(_damages[_step], transform.position);
             }
+        }
+    }
+
+    /// <summary>
+    /// Innentől folytatható a sorozat. Ezt is Animation Event hívja, a találat utáni képkockán.
+    /// </summary>
+    public void OpenCombo()
+    {
+        if (_isQueued)
+        {
+            ContinueCombo();
+        }
+        else
+        {
+            _isComboOpen = true;
         }
     }
 
@@ -74,18 +133,8 @@ public class PlayerMelee : MonoBehaviour
     private Vector2 GetAttackPoint()
     {
         Vector2 point = transform.position;
+        point.x += Direction * _attackOffset.x;
         point.y += _attackOffset.y;
-
-        // A szerkesztőben (Play mód nélkül) az Awake még nem futott le, ott a hős jobbra néz.
-        if (_spriteRenderer != null && _spriteRenderer.flipX)
-        {
-            point.x -= _attackOffset.x;
-        }
-        else
-        {
-            point.x += _attackOffset.x;
-        }
-
         return point;
     }
 

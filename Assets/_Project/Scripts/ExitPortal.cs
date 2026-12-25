@@ -7,11 +7,8 @@ using UnityEngine.SceneManagement;
 /// A Portal prefab gyökerére való (trigger collider, Pickup layer).
 /// </summary>
 [RequireComponent(typeof(AudioSource))]
-public class ExitPortal : MonoBehaviour
+public class ExitPortal : MonoBehaviour, IPlayerBindable
 {
-    [Tooltip("A hős táskája: ebből látja a kapu, hány szilánk van meg.")]
-    [SerializeField] private Inventory _inventory;
-
     [Tooltip("A szilánk adatlapja (ItemData asset).")]
     [SerializeField] private ItemData _shard;
 
@@ -36,6 +33,7 @@ public class ExitPortal : MonoBehaviour
     [Tooltip("Akkor szól, amikor a hős zárt kapuba lép.")]
     [SerializeField] private AudioClip _closedSound;
 
+    private Inventory _inventory;
     private AudioSource _source;
     private bool _isReady;
 
@@ -44,19 +42,20 @@ public class ExitPortal : MonoBehaviour
         _source = GetComponent<AudioSource>();
     }
 
-    private void OnEnable()
+    /// <summary>A pálya PlayerBinder componente hívja, amikor a hős már a pályán van.</summary>
+    public void Bind(GameObject player)
     {
+        _inventory = player.GetComponent<Inventory>();
         _inventory.Changed += Inventory_Changed;
-    }
-
-    private void OnDisable()
-    {
-        _inventory.Changed -= Inventory_Changed;
-    }
-
-    private void Start()
-    {
         Refresh();
+    }
+
+    private void OnDestroy()
+    {
+        if (_inventory != null)
+        {
+            _inventory.Changed -= Inventory_Changed;
+        }
     }
 
     private void Inventory_Changed()

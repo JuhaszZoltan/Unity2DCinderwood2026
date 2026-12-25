@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -14,6 +14,9 @@ public class MainMenu : MonoBehaviour
 
     [Tooltip("A mentések panelje (a SavesPanel objektum SavesPanel componente).")]
     [SerializeField] private SavesPanel _savesPanel;
+
+    [Tooltip("A hősválasztó panel (a HeroPanel objektum).")]
+    [SerializeField] private GameObject _heroPanel;
 
     [Tooltip("A beállítások panelje (az OptionsPanel objektum OptionsPanel componente).")]
     [SerializeField] private OptionsPanel _optionsPanel;
@@ -55,7 +58,12 @@ public class MainMenu : MonoBehaviour
         }
 
         // A Cancel akció (Esc, a kontrolleren a jobb oldali gomb) az alpanelekről visszavisz a főpanelre.
-        if (_savesPanel.gameObject.activeSelf || _creditsPanel.activeSelf || _optionsPanel.gameObject.activeSelf)
+        if (_heroPanel.activeSelf)
+        {
+            // A hősválasztóból egyet lépünk vissza, nem a menü elejére.
+            Play();
+        }
+        else if (_savesPanel.gameObject.activeSelf || _creditsPanel.activeSelf || _optionsPanel.gameObject.activeSelf)
         {
             ShowMain();
         }
@@ -65,6 +73,7 @@ public class MainMenu : MonoBehaviour
     public void Play()
     {
         _mainPanel.SetActive(false);
+        _heroPanel.SetActive(false);
         _savesPanel.gameObject.SetActive(true);
         _savesPanel.Open();
     }
@@ -89,6 +98,7 @@ public class MainMenu : MonoBehaviour
     public void ShowMain()
     {
         _savesPanel.gameObject.SetActive(false);
+        _heroPanel.SetActive(false);
         _optionsPanel.gameObject.SetActive(false);
         _creditsPanel.SetActive(false);
         _mainPanel.SetActive(true);

@@ -2,7 +2,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Mana: a varázslatok ára. Magától töltődik vissza, és eseménnyel jelzi, ha az értéke megváltozott.
+/// Mana: a varázslatok ára (a harcosnál állóképesség: ugyanaz a script, más számokkal és színnel). Magától töltődik vissza, és eseménnyel jelzi, ha az értéke megváltozott.
 /// Ugyanaz a minta, mint a Health: a script csak számol, azt pedig, hogy a változás hol látszik
 /// (a HUD manacsíkján), a feliratkozók döntik el. A hős GameObjectjére való.
 /// </summary>
@@ -14,6 +14,9 @@ public class Mana : MonoBehaviour
     [Tooltip("Ennyi mana töltődik vissza másodpercenként (a GDD szerint 5).")]
     [SerializeField] private float _regenPerSecond = 5f;
 
+    [Tooltip("A HUD csíkjának színe ennél a hősnél.")]
+    [SerializeField] private Color _barColor = new Color(0.25f, 0.5f, 0.95f);
+
     // Tört szám, mert a visszatöltés képkockánként csak néhány század manát ad.
     private float _currentMana;
 
@@ -22,6 +25,7 @@ public class Mana : MonoBehaviour
 
     public float CurrentMana => _currentMana;
     public int MaxMana => _maxMana;
+    public Color BarColor => _barColor;
 
     private void Awake()
     {

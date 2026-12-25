@@ -21,6 +21,9 @@ public class PlayerHurt : MonoBehaviour
     private SpriteRenderer _spriteRenderer;
     private Animator _animator;
 
+    // Ennyi másodpercig villog még. A sérülés indítja, nem a védettség: a vetődő harcos is védett, de nem villog.
+    private float _flashTimer;
+
     private void Awake()
     {
         _health = GetComponent<Health>();
@@ -42,6 +45,8 @@ public class PlayerHurt : MonoBehaviour
 
     private void Health_Damaged(Vector2 sourcePosition)
     {
+        _flashTimer = _health.InvulnerableTime;
+
         // A sérülés mozdulata bármelyik másik mozdulatot megszakítja (Any State átmenet az Actions rétegen).
         _animator.SetTrigger("Hurt");
 
@@ -54,12 +59,14 @@ public class PlayerHurt : MonoBehaviour
         }
 
         Vector2 velocity = new Vector2(direction * _knockbackVelocity.x, _knockbackVelocity.y);
-        _movement.Knockback(velocity, _knockbackDuration);
+        _movement.Push(velocity, _knockbackDuration);
     }
 
     private void Update()
     {
-        if (_health.IsInvulnerable)
+        _flashTimer -= Time.deltaTime;
+
+        if (_flashTimer > 0f)
         {
             // Az idő páros és páratlan szakaszai váltják egymást: látszik, nem látszik, látszik…
             int phase = Mathf.FloorToInt(Time.time / _flashInterval);

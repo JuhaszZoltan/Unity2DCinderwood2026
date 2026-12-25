@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 /// A hős mozgása: futás és ugrás. A Move akció alapján beállítja a Rigidbody 2D vízszintes sebességét,
 /// a Jump akcióra felfelé löki a hőst (csak talajról), a hőst a haladás irányába fordítja,
 /// és átadja az Animatornak, amit az a mozdulat kiválasztásához tudni akar (Speed, IsGrounded, VelocityY).
-/// A Knockback metódussal kívülről rövid időre elvehető tőle az irányítás (sérülés).
+/// A Push metódussal kívülről rövid időre elvehető tőle az irányítás (sérülés, vetődés).
 /// Ha a talaj mozog alatta (mozgó platform, lengő rönk), a hős vele megy.
 /// Eseménnyel jelzi az elrugaszkodást és a földet érést (például a hangoknak).
 /// Arra a GameObjectre való, amelyen a Rigidbody 2D, a Sprite Renderer és az Animator van;
@@ -74,7 +74,7 @@ public class PlayerMovement : MonoBehaviour
     // Az Update jelzi, hogy a játékos felfelé menet elengedte a gombot; a FixedUpdate hajtja végre.
     private bool _jumpCutRequested;
 
-    // Amíg pozitív (másodperc), a játékos nem irányít: a hőst a visszalökés viszi.
+    // Amíg pozitív (másodperc), a játékos nem irányít: a hőst a lökés viszi.
     private float _controlLockTimer;
 
     /// <summary>Akkor szól, amikor a hős elrugaszkodik.</summary>
@@ -98,11 +98,12 @@ public class PlayerMovement : MonoBehaviour
     }
 
     /// <summary>
-    /// Visszalökés: a hős a megadott sebességgel elrepül, és rövid ideig nem irányítható.
+    /// Lökés: a hős a megadott sebességgel elindul, és rövid ideig nem irányítható.
+    /// Ez a sérülés visszalökése és a harcos vetődése is.
     /// </summary>
     /// <param name="velocity">A lökés sebessége unit/másodpercben.</param>
     /// <param name="duration">Ennyi másodpercig nem írja felül a futás a vízszintes sebességet.</param>
-    public void Knockback(Vector2 velocity, float duration)
+    public void Push(Vector2 velocity, float duration)
     {
         _rigidbody.linearVelocity = velocity;
         _controlLockTimer = duration;
@@ -196,7 +197,7 @@ public class PlayerMovement : MonoBehaviour
             _coyoteTimer -= Time.fixedDeltaTime;
         }
 
-        // Visszalökés alatt nem nyúlunk a sebességhez: különben a futás azonnal felülírná a lökést.
+        // Lökés alatt nem nyúlunk a sebességhez: különben a futás azonnal felülírná a lökést.
         if (_controlLockTimer > 0f)
         {
             _controlLockTimer -= Time.fixedDeltaTime;

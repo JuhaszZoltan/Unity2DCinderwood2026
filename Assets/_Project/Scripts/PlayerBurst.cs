@@ -6,11 +6,8 @@ using UnityEngine.InputSystem;
 /// Nincs felvezetése, a gombnyomás pillanatában hat; az ára egy töltet, amit az Ability von le.
 /// A hős GameObjectjére való. A projektszintű Input System-akciókra (InputSystem_Actions) támaszkodik.
 /// </summary>
-public class PlayerBurst : MonoBehaviour
+public class PlayerBurst : HeroAction
 {
-    [Tooltip("A képesség ára és üteme (az EmberBurstAbility gyerekobjektum).")]
-    [SerializeField] private Ability _ability;
-
     [Tooltip("A robbanás középpontja a hős talpához képest (unit).")]
     [SerializeField] private Vector2 _centerOffset = new Vector2(0f, 1f);
 
@@ -28,14 +25,15 @@ public class PlayerBurst : MonoBehaviour
 
     private InputAction _burstAction;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         _burstAction = InputSystem.actions.FindAction("Burst");
     }
 
     private void Update()
     {
-        if (_burstAction.WasPressedThisFrame() && _ability.TryUse())
+        if (_burstAction.WasPressedThisFrame() && TryPay())
         {
             Burst();
         }

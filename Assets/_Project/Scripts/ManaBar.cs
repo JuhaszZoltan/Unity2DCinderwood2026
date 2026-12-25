@@ -17,6 +17,7 @@ public class ManaBar : MonoBehaviour, IPlayerBindable
     {
         _mana = player.GetComponent<Mana>();
         _mana.ManaChanged += Mana_ManaChanged;
+        _fill.color = _mana.BarColor;
         Refresh();
     }
 

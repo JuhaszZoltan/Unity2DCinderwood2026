@@ -38,6 +38,9 @@ public class Health : MonoBehaviour, IDamageable
     public bool IsDead => _currentHealth <= 0;
     public bool IsInvulnerable => Time.time < _invulnerableUntil;
 
+    /// <summary>Ennyi másodpercig védett egy sérülés után.</summary>
+    public float InvulnerableTime => _invulnerableTime;
+
     private void Awake()
     {
         _currentHealth = _maxHealth;
@@ -60,7 +63,7 @@ public class Health : MonoBehaviour, IDamageable
             return;
         }
 
-        _invulnerableUntil = Time.time + _invulnerableTime;
+        Protect(_invulnerableTime);
         OnDamaged(sourcePosition);
     }
 
@@ -78,6 +81,14 @@ public class Health : MonoBehaviour, IDamageable
         _currentHealth = Mathf.Min(_currentHealth + amount, _maxHealth);
         OnHealthChanged();
         return true;
+    }
+
+    /// <summary>
+    /// Ennyi másodpercig nem sebezhető (például vetődés közben). A már futó, hosszabb védettséget nem rövidíti le.
+    /// </summary>
+    public void Protect(float duration)
+    {
+        _invulnerableUntil = Mathf.Max(_invulnerableUntil, Time.time + duration);
     }
 
     /// <summary>

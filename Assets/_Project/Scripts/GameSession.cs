@@ -22,6 +22,9 @@ public static partial class GameSession
     /// <summary>Igaz, ha van megőrzött adat. Az első pálya első indításakor még nincs.</summary>
     public static bool HasData { get; private set; }
 
+    /// <summary>A kiválasztott hős. Null, ha a pályát a menü nélkül indítottuk: ilyenkor a HeroSpawner dönt.</summary>
+    public static HeroData Hero { get; private set; }
+
     public static int Coins { get; private set; }
 
     public static int Embers { get; private set; }
@@ -39,19 +42,21 @@ public static partial class GameSession
         HasData = true;
     }
 
-    /// <summary>Tiszta lappal indul, és megjegyzi, melyik mentésbe írjon.</summary>
-    public static void StartNew(int saveSlot)
+    /// <summary>Tiszta lappal indul, és megjegyzi, melyik mentésbe írjon, és melyik hőssel játszunk.</summary>
+    public static void StartNew(int saveSlot, HeroData hero)
     {
         Clear();
         SaveSlot = saveSlot;
+        Hero = hero;
     }
 
     /// <summary>Egy beolvasott mentésből tölti fel a munkamenetet.</summary>
-    public static void Load(int saveSlot, SaveData data, ItemCatalog catalog)
+    public static void Load(int saveSlot, SaveData data, ItemCatalog catalog, HeroCatalog heroCatalog)
     {
         Clear();
         SaveSlot = saveSlot;
         PlayTime = data.PlayTime;
+        Hero = heroCatalog.Find(data.HeroId);
         LevelProgress.ReadFrom(data);
 
         // Az első pálya elején készült mentésben még nincs megőrzött táska: a hős ugyanúgy indul, mint új játéknál.
@@ -85,6 +90,11 @@ public static partial class GameSession
         data.PlayTime = PlayTime;
         data.Coins = Coins;
         data.Embers = Embers;
+
+        if (Hero != null)
+        {
+            data.HeroId = Hero.Id;
+        }
         LevelProgress.WriteTo(data);
 
         // Új játék elején még nincs megőrzött táska.
@@ -128,5 +138,6 @@ public static partial class GameSession
         HasData = false;
         SaveSlot = NoSlot;
         LevelProgress.Clear();
+        Hero = null;
     }
 }

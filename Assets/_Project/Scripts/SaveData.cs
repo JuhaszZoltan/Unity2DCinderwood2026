@@ -19,6 +19,9 @@ public class SaveData
     /// <summary>A pálya neve a játékosnak.</summary>
     public string LevelName;
 
+    /// <summary>A hős azonosítója. A régi mentésekben nincs benne: ilyenkor üres marad.</summary>
+    public string HeroId = "";
+
     public float PlayTime;
     public int Coins;
     public int Embers;

@@ -13,6 +13,12 @@ public class SavesPanel : MonoBehaviour
     [Tooltip("A játék tárgyainak listája: ebből keressük vissza a mentett tárgyakat.")]
     [SerializeField] private ItemCatalog _catalog;
 
+    [Tooltip("A választható hősök listája: ebből keressük vissza a mentett hőst.")]
+    [SerializeField] private HeroCatalog _heroCatalog;
+
+    [Tooltip("A hősválasztó panel: üres mentési helynél ez következik.")]
+    [SerializeField] private HeroPanel _heroPanel;
+
     [Tooltip("A panel sorai, fentről lefelé.")]
     [SerializeField] private SaveSlotRow[] _rows;
 
@@ -27,17 +33,25 @@ public class SavesPanel : MonoBehaviour
         _rows[0].Select();
     }
 
-    /// <summary>A sorok hívják: folytatja a mentett játékot, vagy újat kezd.</summary>
+    /// <summary>A sorok hívják: folytatja a mentett játékot, üres helynél a hősválasztót nyitja meg.</summary>
     public void StartGame(int slot)
     {
         if (SaveStore.TryLoad(slot, out SaveData data))
         {
-            GameSession.Load(slot, data, _catalog);
+            GameSession.Load(slot, data, _catalog, _heroCatalog);
             SceneManager.LoadScene(data.Scene);
             return;
         }
 
-        GameSession.StartNew(slot);
+        gameObject.SetActive(false);
+        _heroPanel.gameObject.SetActive(true);
+        _heroPanel.Open(slot);
+    }
+
+    /// <summary>A hősválasztó hívja: új játék ezen a mentési helyen, ezzel a hőssel.</summary>
+    public void StartNewGame(int slot, HeroData hero)
+    {
+        GameSession.StartNew(slot, hero);
         SceneManager.LoadScene(_firstLevel);
     }
 }

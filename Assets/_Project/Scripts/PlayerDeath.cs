@@ -9,9 +9,7 @@ public class PlayerDeath : MonoBehaviour
 {
     private Health _health;
     private PlayerMovement _movement;
-    private PlayerCaster _caster;
-    private PlayerMelee _melee;
-    private PlayerBurst _burst;
+    private HeroAction[] _actions;
     private PlayerItems _items;
     private PlayerInteract _interact;
     private Rigidbody2D _rigidbody;
@@ -21,9 +19,9 @@ public class PlayerDeath : MonoBehaviour
     {
         _health = GetComponent<Health>();
         _movement = GetComponent<PlayerMovement>();
-        _caster = GetComponent<PlayerCaster>();
-        _melee = GetComponent<PlayerMelee>();
-        _burst = GetComponent<PlayerBurst>();
+
+        // Minden képesség, akármelyik hősé: a közös alaposztály alapján mindet megtaláljuk.
+        _actions = GetComponents<HeroAction>();
         _items = GetComponent<PlayerItems>();
         _interact = GetComponent<PlayerInteract>();
         _rigidbody = GetComponent<Rigidbody2D>();
@@ -42,14 +40,15 @@ public class PlayerDeath : MonoBehaviour
 
     private void Health_Died()
     {
-        // A halott hős nem fut, nem varázsol, nem üt, nem robbant, nem iszik bájitalt és nem nyit kaput:
-        // a hat scriptet kikapcsoljuk.
+        // A halott hős nem fut, nem iszik bájitalt, nem nyit kaput, és egyetlen képességét sem használja.
         _movement.enabled = false;
-        _caster.enabled = false;
-        _melee.enabled = false;
-        _burst.enabled = false;
         _items.enabled = false;
         _interact.enabled = false;
+
+        foreach (HeroAction action in _actions)
+        {
+            action.enabled = false;
+        }
 
         // Vízszintesen megáll, függőlegesen a gravitáció viszi tovább.
         _rigidbody.linearVelocityX = 0f;

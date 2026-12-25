@@ -9,6 +9,9 @@ using UnityEngine;
 /// </summary>
 public class Ability : MonoBehaviour
 {
+    [Tooltip("A képességsáv ikonja ehhez a képességhez.")]
+    [SerializeField] private Sprite _icon;
+
     [Tooltip("Várakozási idő két használat között, másodpercben.")]
     [SerializeField] private float _cooldown = 0.5f;
 
@@ -27,6 +30,7 @@ public class Ability : MonoBehaviour
     /// <summary>Akkor szól, amikor a játékos használni próbálta, de nem tudta megfizetni.</summary>
     public event Action Denied;
 
+    public Sprite Icon => _icon;
     public bool IsOnCooldown => Time.time < _readyTime;
 
     /// <summary>

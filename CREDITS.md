@@ -10,6 +10,7 @@
 | RPG Audio | Kenney | https://kenney.nl/assets/rpg-audio | CC0 |
 | Digital Audio | Kenney | https://kenney.nl/assets/digital-audio | CC0 |
 | Interface Sounds | Kenney | https://kenney.nl/assets/interface-sounds | CC0 |
+| Impact Sounds | Kenney | https://kenney.nl/assets/impact-sounds | CC0 |
 | Calm Track | pmiller | https://opengameart.org/content/calm-track | CC0 |
 | Castle Cellar | Bobjt | https://opengameart.org/content/castle-cellar | CC0 |
 | Wooded Crate | GrumpyDiamond | https://opengameart.org/content/wooded-crate | CC0 |

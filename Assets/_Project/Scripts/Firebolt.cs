@@ -3,7 +3,7 @@
 /// <summary>
 /// A hős tűzgolyója. Amikor létrejön, elindul arra, amerre a saját jobb oldala (transform.right) néz,
 /// és egyenesen repül, amíg el nem talál valamit, vagy le nem jár az ideje.
-/// Találatkor megsebzi, amit eltalált (ha az sebezhető), a helyén létrehozza a lobbanás effektjét, és megszűnik.
+/// Találatkor megsebzi, amit eltalált (ha az sebezhető, és nem állítja meg pajzs), a helyén létrehozza a lobbanás effektjét, és megszűnik.
 /// Arra a GameObjectre való, amelyen Kinematic Rigidbody 2D és trigger módú collider van.
 /// Hogy mivel ütközhet, azt a layere (PlayerAttack) és a Layer Collision Matrix dönti el.
 /// </summary>
@@ -47,8 +47,11 @@ public class Firebolt : MonoBehaviour
 
         _hasHit = true;
 
-        // Ha az eltalált objektum sebezhető, megsebezzük. Hogy láda, ellenség vagy más, az itt nem számít.
-        if (other.TryGetComponent(out IDamageable target))
+        // Előbb megkérdezzük, megállít-e valami (pajzs). Ha nem, és a célpont sebezhető, megsebezzük.
+        // Hogy láda, ellenség vagy más, az itt nem számít.
+        bool isBlocked = other.TryGetComponent(out IProjectileBlocker blocker) && blocker.TryBlock(transform.position);
+
+        if (!isBlocked && other.TryGetComponent(out IDamageable target))
         {
             target.TakeDamage(_damage, transform.position);
         }

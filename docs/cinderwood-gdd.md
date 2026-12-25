@@ -4,7 +4,7 @@
 <!-- pdf-only
 <div class="gdd-cover-art"><img src="img/gdd-cover.jpg" alt="Cinderwood: the wizard's apprentice at the edge of the forest"></div>
 <p class="cover-title">Cinderwood</p>
-<p class="cover-sub">Game Design Document · version 0.20</p>
+<p class="cover-sub">Game Design Document · version 0.21</p>
 <p class="gdd-cover-line">A wizard's apprentice fights through a cursed forest with a staff, a firebolt and a handful of embers to relight the watchtower beacon.</p>
 -->
 
@@ -26,9 +26,9 @@ Licence: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 | | |
 |---|---|
 | Working title | Cinderwood |
-| Document version | 0.20 (draft for review) |
+| Document version | 0.21 |
 | Date | 2026-12-25 |
-| Status | Pre-production |
+| Status | Released: playable from start to finish; balancing continues in patches |
 | Engine | Unity 6.7 LTS (6000.7), Universal 2D |
 
 > This document describes the guided sample project of the Unity 2D course. It is also the example of what a design document looks like: the one-pager in section 1 is what a team writes first, the rest is what the team agrees on before production starts.
@@ -59,6 +59,7 @@ Licence: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 | 0.18 | 2026-12-25 | Touch controls as built (7.1, A.9), the game pauses when it goes to the background |
 | 0.19 | 2026-12-25 | The Huntress built (3.4, A.4): a charged bow instead of collected arrows and a dagger; pack chosen (14) |
 | 0.20 | 2026-12-25 | Crouch (3.1, 6.1, 7, A.1) and its two places in the levels (6.2, 6.3) |
+| 0.21 | 2026-12-25 | The document catches up with the released game: status, milestones (13.2), asset list (14), Web page (15.3) |
 
 ---
 
@@ -714,7 +715,8 @@ Assets/
 | M3 Systems | abilities, inventory, two levels, menus, options, saves | 18–24 |
 | M4 Content complete | traps, lights, checkpoints, second hero, dialogue, Level 2 finished, boss, difficulty, game feel | 25–34 |
 | M5 Release | Windows and Web builds, playtest fixes, published page | 35 |
-| M6 Android port (bonus) | touch controls, phone-sized HUD, Android build on a device | 36 |
+| M6 Android port (bonus) | touch controls, phone-sized HUD, Android build, tested on an emulator | 36 |
+| M7 Post-production | third hero (the Huntress), crouching, two new places in the levels | 38–39 |
 
 ### 13.3 Risks
 
@@ -751,8 +753,6 @@ Licences were checked on the source pages (2026-12-08, the additions on 2026-12-
 | Boss | Evil Wizard 2 | LuizMelo | luizmelo.itch.io/evil-wizard-2 | CC0 1.0 |
 | Bolt and teleport flash of the boss | Evil Wizard 3 | LuizMelo | luizmelo.itch.io/evil-wizard-3 | CC0 1.0 |
 | Forest tiles, backgrounds, props | Woods Tileset and Background | karsiori | karsiori.itch.io/woods-tileset-and-background | CC0 1.0 |
-| Items and icons (candidate, contents to be confirmed) | 16x16 DungeonTileset II | 0x72 | 0x72.itch.io/dungeontileset-ii | CC0 1.0 |
-| UI panels and buttons | Kenney asset packs | Kenney | kenney.nl/assets | CC0 1.0 |
 | Sound effects | RPG Audio, Digital Audio, Interface Sounds, Impact Sounds | Kenney | kenney.nl/assets | CC0 1.0 |
 | Music (Level 1) | Calm Track | pmiller | opengameart.org/content/calm-track | CC0 1.0 |
 | Crate (whole and broken) | Wooded Crate | GrumpyDiamond | opengameart.org/content/wooded-crate | CC0 1.0 |
@@ -763,7 +763,7 @@ Licences were checked on the source pages (2026-12-08, the additions on 2026-12-
 | Music (boss) | Boss Battle Loop | Pro Sensory | opengameart.org/content/boss-battle-loop | CC0 1.0 |
 | Win and lose jingles | Music Jingles | Kenney | kenney.nl/assets | CC0 1.0 |
 
-Made by the team: teleport stone, goblin hut, old ranger, lantern and its post, beacon, arena gate, two sounds of the boss. Still to be made: firebolt and spore sprites, ember icon, rune shard, portal, ability icons.
+Made by the team: all ability, item and hero icons, touch buttons; ember, coin, key, potions, rune shard; exit portal, teleport stone, brazier, beacon, gates; bridge, trapdoor, moving platform, swinging log, bounce mushroom, fallen trunk, low beam; goblin hut, old ranger, lantern and its post; the crouching frames of the heroes (rearranged from the packs); two sounds of the boss and two of the bow.
 
 ---
 
@@ -794,7 +794,7 @@ Made by the team: teleport stone, goblin hut, old ranger, lantern and its post, 
 |---|---|
 | Price | free; no ads, no in-app purchases |
 | Licence | non-commercial; the project and this document are published with the course |
-| Web build | a public game page (for example itch.io) or a static page next to the repository |
+| Web build | a static page: [juhaszzoltan.github.io/cinderwood](https://juhaszzoltan.github.io/cinderwood/) |
 | Windows build | a zip file attached to a release of the repository |
 | Android build (bonus) | an installable file for testing on a phone; not submitted to a store |
 | What a commercial version would add | a store page with a rating, a price or a demo, and the store's review and refund rules in the schedule |

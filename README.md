@@ -2,6 +2,8 @@
 
 A [Unity 2D játékfejlesztés](https://github.com/JuhaszZoltan/Unity2DGameDev2026) jegyzet mintaprojektje: egy 2D platformer, amely a jegyzet fejezeteit követve épül fel. Egy varázslótanonc átverekszi magát egy elátkozott erdőn, hogy újra meggyújtsa az őrtorony jelzőtüzét.
 
+**Játszd a böngészőben:** [juhaszzoltan.github.io/cinderwood](https://juhaszzoltan.github.io/cinderwood/)
+
 **Unity:** 6.7 LTS (6000.7.0f1), Universal 2D
 
 **A játék terve (GDD):** [docs/cinderwood-gdd.pdf](docs/cinderwood-gdd.pdf) (a forrása: [cinderwood-gdd.md](docs/cinderwood-gdd.md))

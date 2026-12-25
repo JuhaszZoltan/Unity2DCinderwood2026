@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: DarkBolt
+  m_Controller: {fileID: 9100000, guid: 96171fa83794ee1722896a7acffc53ff, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: f626e4e2c7a989d999b91ea73b39a16b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 1e74a18b48795d24da889efc126f9603, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 4553aee932a1e1227bf6f25a02e8fb46, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8c756a7b018bd614ebd6dbf7c9aad3a2, type: 2}

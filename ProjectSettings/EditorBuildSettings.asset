@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Level02.unity
     guid: 85a0a897090ca0d4984f22ce1975d19c
   - enabled: 1
+    path: Assets/_Project/Scenes/Boss.unity
+    guid: 6f410529fb46c874d91ab85757bbd571
+  - enabled: 1
     path: Assets/_Project/Scenes/Victory.unity
     guid: 789597d4eed4b2745b169854c18f3c89
   - enabled: 1

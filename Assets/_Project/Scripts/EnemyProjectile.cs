@@ -1,30 +1,31 @@
 ﻿using UnityEngine;
 
 /// <summary>
-/// A spóragomba lövedéke. Az irányát kívülről kapja: aki létrehozta, az hívja meg a Launch metódusát.
+/// Egy ellenség lövedéke (a gomba spórája, a gonosz varázsló sötét lövedéke). Az irányát kívülről kapja:
+/// aki létrehozta, az hívja meg a Launch metódusát.
 /// Egyenesen repül, amíg el nem talál valamit, vagy le nem jár az ideje.
 /// Találatkor megsebzi, amit eltalált (ha az sebezhető), megáll, lejátssza a szétpukkanását, és megszűnik.
 /// Arra a GameObjectre való, amelyen Kinematic Rigidbody 2D, trigger módú collider és Animator van.
 /// Hogy mivel ütközhet, azt a layere (EnemyAttack) és a Layer Collision Matrix dönti el.
 /// </summary>
-public class Spore : MonoBehaviour
+public class EnemyProjectile : MonoBehaviour
 {
-    [Tooltip("Repülési sebesség unit/másodpercben (a GDD szerint 6).")]
+    [Tooltip("Repülési sebesség unit/másodpercben (a GDD szerint a spóráé 6).")]
     [SerializeField] private float _speed = 6f;
 
     [Tooltip("Ennyi másodperc után magától megszűnik, ha addig semmit sem talált el.")]
     [SerializeField] private float _lifetime = 4f;
 
-    [Tooltip("Ennyi életpontot vesz le a találat (a GDD szerint 2).")]
+    [Tooltip("Ennyi életpontot vesz le a találat (a GDD szerint a spóráé 2).")]
     [SerializeField] private int _damage = 2;
 
-    [Tooltip("A szétpukkanás hossza másodpercben: a Spore_Burst clip hossza.")]
+    [Tooltip("A szétpukkanás hossza másodpercben: a prefab Burst clipjének hossza.")]
     [SerializeField] private float _burstTime = 0.33f;
 
     private Rigidbody2D _body;
     private Animator _animator;
 
-    // Igaz, ha a spóra már eltalált valamit: a szétpukkanó spóra nem sebez újra.
+    // Igaz, ha a lövedék már eltalált valamit: a szétpukkanó lövedék nem sebez újra.
     private bool _hasHit;
 
     // Awake, nem Start: a Launch hívásakor a Start még nem futott le, az Awake már igen.
@@ -35,7 +36,7 @@ public class Spore : MonoBehaviour
     }
 
     /// <summary>
-    /// Elindítja a spórát a megadott irányba. Az irányvektor hossza nem számít.
+    /// Elindítja a lövedéket a megadott irányba, és arra is fordítja. Az irányvektor hossza nem számít.
     /// </summary>
     public void Launch(Vector2 direction)
     {
@@ -43,7 +44,11 @@ public class Spore : MonoBehaviour
         // akár közel, akár messze van a célpont.
         _body.linearVelocity = direction.normalized * _speed;
 
-        // Időzített megszüntetés: ha a spóra semmit sem talál el, ne repüljön a végtelenbe.
+        // A képe jobbra néz: annyi fokkal fordítjuk el, amennyi a jobbra mutató vektor és az irány között van.
+        float angle = Vector2.SignedAngle(Vector2.right, direction);
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+
+        // Időzített megszüntetés: ha a lövedék semmit sem talál el, ne repüljön a végtelenbe.
         Destroy(gameObject, _lifetime);
     }
 

@@ -16,7 +16,7 @@ public class SporeMushroom : Enemy
 
     [Header("Lövés")]
     [Tooltip("A spóra prefabja (Spore).")]
-    [SerializeField] private Spore _sporePrefab;
+    [SerializeField] private EnemyProjectile _sporePrefab;
 
     [Tooltip("Innen indul a spóra, a gomba helyéhez képest: a kalap közepe.")]
     [SerializeField] private Vector2 _shootOffset = new Vector2(0f, 1.1f);
@@ -82,7 +82,7 @@ public class SporeMushroom : Enemy
         // a Launch egységnyire igazítja.
         Vector2 direction = (Vector2)_target.bounds.center - origin;
 
-        Spore spore = Instantiate(_sporePrefab, origin, Quaternion.identity);
+        EnemyProjectile spore = Instantiate(_sporePrefab, origin, Quaternion.identity);
         spore.Launch(direction);
     }
 

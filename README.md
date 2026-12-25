@@ -94,7 +94,9 @@ Ha a jegyzet egy későbbi fejezeténél kezdenéd, abból az állapotból indul
 | 34. | [v0.33](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.33) | `git clone --branch v0.33 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.33.zip) |
 | 35. | [v0.34](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.34) | `git clone --branch v0.34 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.34.zip) |
 | 36. | [v0.35](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.35) | `git clone --branch v0.35 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.35.zip) |
-| 37. | [v0.36](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.36) | `git clone --branch v0.36 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.36.zip) |
+| 38. | [v0.36](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.36) | `git clone --branch v0.36 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.36.zip) |
+
+A 37. fejezet a saját, csapatban készülő projektről szól: ahhoz nincs külön állapot.
 
 A klón a címke állapotán áll, ág nélkül („detached HEAD”). Ha innen saját munkát kezdesz, előbb hozz létre egy ágat: `git switch -c sajat-munka`. A zip csak a fájlokat tartalmazza, történet nélkül.
 

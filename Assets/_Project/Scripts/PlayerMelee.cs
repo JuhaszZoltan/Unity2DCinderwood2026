@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
@@ -32,6 +33,9 @@ public class PlayerMelee : HeroAction
 
     // Igaz, ha a mozdulat már odaért: innentől a gomb azonnal folytatja a sorozatot.
     private bool _isComboOpen;
+
+    /// <summary>Akkor szól, ha az ütés eltalált valami sebezhetőt. Egy ütésre legfeljebb egyszer.</summary>
+    public event Action HitLanded;
 
     protected override void Awake()
     {
@@ -105,12 +109,20 @@ public class PlayerMelee : HeroAction
         // Minden collider, amely az ütés körébe lóg, és a megadott layerek egyikén van.
         Collider2D[] hits = Physics2D.OverlapCircleAll(center, _attackRadius, _hitLayers);
 
+        bool hasLanded = false;
+
         foreach (Collider2D hit in hits)
         {
             if (hit.TryGetComponent(out IDamageable target))
             {
                 target.TakeDamage(_damages[_step], transform.position);
+                hasLanded = true;
             }
+        }
+
+        if (hasLanded)
+        {
+            OnHitLanded();
         }
     }
 
@@ -127,6 +139,11 @@ public class PlayerMelee : HeroAction
         {
             _isComboOpen = true;
         }
+    }
+
+    private void OnHitLanded()
+    {
+        HitLanded?.Invoke();
     }
 
     // Az ütés középpontja világkoordinátában: a hős előtt, arra, amerre néz.

@@ -250,6 +250,8 @@ MonoBehaviour:
   _gameOverPanel: {fileID: 3153358936732732407}
   _gameOverFirstButton: {fileID: 3153358936732732406}
   _gameOverDelay: 1
+  _hurtStop: 0.08
+  _hitStop: 0.04
   _inventoryPanel: {fileID: 3153358936732732408}
   _optionsPanel: {fileID: 3153358936732732409}
   _dialogue: {fileID: 1998364114}
@@ -257,6 +259,7 @@ MonoBehaviour:
   _uiSource: {fileID: 3153358936732732405}
   _pauseSound: {fileID: 8300000, guid: a108e6e7ef8f55d45826ca19c08c9ab7, type: 3}
   _resumeSound: {fileID: 8300000, guid: 9bc88dd23c4dc6e45bcb6dea6ba3a761, type: 3}
+  _gameOverSound: {fileID: 8300000, guid: 348d1ac21d0336a4ca9828cfe9c01a05, type: 3}
 --- !u!4 &1657921093
 Transform:
   m_ObjectHideFlags: 0

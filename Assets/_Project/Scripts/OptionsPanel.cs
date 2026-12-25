@@ -15,6 +15,9 @@ public class OptionsPanel : MonoBehaviour
     [Tooltip("A teljes képernyő kapcsolója.")]
     [SerializeField] private Toggle _fullscreenToggle;
 
+    [Tooltip("A képernyőrázkódás kapcsolója.")]
+    [SerializeField] private Toggle _shakeToggle;
+
     [Tooltip("Üzenet a játékosnak: billentyűre várunk, vagy a billentyű már foglalt.")]
     [SerializeField] private TMP_Text _messageLabel;
 
@@ -36,6 +39,7 @@ public class OptionsPanel : MonoBehaviour
     public void Open()
     {
         _fullscreenToggle.SetIsOnWithoutNotify(Screen.fullScreen);
+        _shakeToggle.SetIsOnWithoutNotify(GameSettings.IsShakeEnabled);
         _messageLabel.text = "";
         _firstSelected.Select();
     }
@@ -44,6 +48,12 @@ public class OptionsPanel : MonoBehaviour
     public void ChangeFullscreen(bool isFullscreen)
     {
         Screen.fullScreen = isFullscreen;
+    }
+
+    /// <summary>A rázkódás kapcsolójának On Value Changed eseménye hívja.</summary>
+    public void ChangeShake(bool isEnabled)
+    {
+        GameSettings.SetShake(isEnabled);
     }
 
     /// <summary>A Reset Keys gomb hívja.</summary>

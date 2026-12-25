@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -40,6 +41,13 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
     [Tooltip("Ennyi másodperc telik el a hős halála és a vereség panelje között (ennyi ideig látszik a halál mozdulata).")]
     [SerializeField] private float _gameOverDelay = 1f;
 
+    [Header("Megállított pillanat")]
+    [Tooltip("Amikor a hős megsérül, ennyi valódi másodpercre szinte megáll a játék.")]
+    [SerializeField] private float _hurtStop = 0.08f;
+
+    [Tooltip("Amikor a hős ütése talál, ennyi valódi másodpercre szinte megáll a játék.")]
+    [SerializeField] private float _hitStop = 0.04f;
+
     [Header("Táska")]
     [Tooltip("A táska panelje a HUD-on (az InventoryPanel objektum InventoryPanel componente).")]
     [SerializeField] private InventoryPanel _inventoryPanel;
@@ -66,11 +74,19 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
     [Tooltip("A játék folytatásakor szól.")]
     [SerializeField] private AudioClip _resumeSound;
 
+    [Tooltip("A vereség paneljével együtt szól: rövid, lefelé lépő dallam.")]
+    [SerializeField] private AudioClip _gameOverSound;
+
+    // A megállított pillanatban ilyen gyorsan jár a játék órája. Nem nulla: az a szünet jele.
+    private const float StopTimeScale = 0.05f;
+
     private InputActionMap _playerMap;
     private InputAction _pauseAction;
     private InputAction _inventoryAction;
     private Health _playerHealth;
     private PlayerTalk _playerTalk;
+    private PlayerMelee _playerMelee;
+    private Coroutine _stop;
     private GameState _state = GameState.Playing;
 
     public GameState State => _state;
@@ -86,6 +102,10 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
     {
         _playerHealth = player.GetComponent<Health>();
         _playerHealth.Died += PlayerHealth_Died;
+        _playerHealth.Damaged += PlayerHealth_Damaged;
+
+        _playerMelee = player.GetComponent<PlayerMelee>();
+        _playerMelee.HitLanded += PlayerMelee_HitLanded;
 
         _playerTalk = player.GetComponent<PlayerTalk>();
         _playerTalk.Started += PlayerTalk_Started;
@@ -194,6 +214,47 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         Resume();
     }
 
+    private void PlayerHealth_Damaged(Vector2 sourcePosition)
+    {
+        StopTime(_hurtStop);
+    }
+
+    private void PlayerMelee_HitLanded()
+    {
+        StopTime(_hitStop);
+    }
+
+    private void StopTime(float seconds)
+    {
+        if (_state != GameState.Playing)
+        {
+            return;
+        }
+
+        // Ha az előző még tart, az új váltja fel, nem adódnak össze.
+        if (_stop != null)
+        {
+            StopCoroutine(_stop);
+        }
+
+        _stop = StartCoroutine(HoldTime(seconds));
+    }
+
+    private IEnumerator HoldTime(float seconds)
+    {
+        Time.timeScale = StopTimeScale;
+
+        // Valódi időben várunk: a játék órája éppen most lassult a huszadára.
+        yield return new WaitForSecondsRealtime(seconds);
+        _stop = null;
+
+        // Ha közben szünet vagy vereség jött, az óra már nem a mi dolgunk: a SetState állította be.
+        if (_state == GameState.Playing)
+        {
+            Time.timeScale = 1f;
+        }
+    }
+
     private void PlayerHealth_Died()
     {
         // Előbb lefut a halál mozdulata, csak utána áll meg a játék.
@@ -247,6 +308,7 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         else if (_state == GameState.GameOver)
         {
             _gameOverFirstButton.Select();
+            PlaySound(_gameOverSound);
         }
         else if (_state == GameState.Inventory)
         {
@@ -280,11 +342,17 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         if (_playerHealth != null)
         {
             _playerHealth.Died -= PlayerHealth_Died;
+            _playerHealth.Damaged -= PlayerHealth_Damaged;
         }
 
         if (_playerTalk != null)
         {
             _playerTalk.Started -= PlayerTalk_Started;
+        }
+
+        if (_playerMelee != null)
+        {
+            _playerMelee.HitLanded -= PlayerMelee_HitLanded;
         }
     }
 }

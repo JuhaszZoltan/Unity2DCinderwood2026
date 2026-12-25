@@ -2,7 +2,7 @@
 
 /// <summary>
 /// A hős reakciója a sérülésre: elindul a sérülés animációja, a hős a sebzés forrásától elfelé lökődik,
-/// és villog, amíg a védett ideje tart.
+/// villog, amíg a védett ideje tart, és a kép megrázkódik.
 /// A Health Damaged eseményére iratkozik fel. A hős GameObjectjére való.
 /// </summary>
 public class PlayerHurt : MonoBehaviour
@@ -15,6 +15,9 @@ public class PlayerHurt : MonoBehaviour
 
     [Tooltip("A villogás üteme: ennyi másodpercenként vált a látható és a láthatatlan között.")]
     [SerializeField] private float _flashInterval = 0.1f;
+
+    [Tooltip("A képernyőrázkódás indítója (ugyanezen a GameObjecten).")]
+    [SerializeField] private ScreenShake _shake;
 
     private Health _health;
     private PlayerMovement _movement;
@@ -46,6 +49,7 @@ public class PlayerHurt : MonoBehaviour
     private void Health_Damaged(Vector2 sourcePosition)
     {
         _flashTimer = _health.InvulnerableTime;
+        _shake.Shake();
 
         // A sérülés mozdulata bármelyik másik mozdulatot megszakítja (Any State átmenet az Actions rétegen).
         _animator.SetTrigger("Hurt");
@@ -68,8 +72,10 @@ public class PlayerHurt : MonoBehaviour
 
         if (_flashTimer > 0f)
         {
-            // Az idő páros és páratlan szakaszai váltják egymást: látszik, nem látszik, látszik…
-            int phase = Mathf.FloorToInt(Time.time / _flashInterval);
+            // A találat óta eltelt idő páros és páratlan szakaszai váltják egymást: látszik, nem látszik, látszik…
+            // A találattól számoljuk, ezért a megállított pillanatban a hős biztosan látszik.
+            float elapsed = _health.InvulnerableTime - _flashTimer;
+            int phase = Mathf.FloorToInt(elapsed / _flashInterval);
             _spriteRenderer.enabled = phase % 2 == 0;
         }
         else

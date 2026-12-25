@@ -15,9 +15,26 @@ public static class GameSettings
     public const string SoundVolume = "SoundVolume";
 
     private const string BindingsKey = "Bindings";
+    private const string ShakeKey = "ScreenShake";
 
     // Ennél halkabbra nem megy a keverő: a 0.0001 éppen -80 dB.
     private const float SilentVolume = 0.0001f;
+
+    /// <summary>Igaz, ha a kép megrázkódhat. Amíg a játékos nem nyúl hozzá, igen.</summary>
+    // A PlayerPrefs nem ismeri az igaz-hamis értéket: 1 az igen, 0 a nem.
+    public static bool IsShakeEnabled => PlayerPrefs.GetInt(ShakeKey, 1) == 1;
+
+    public static void SetShake(bool isEnabled)
+    {
+        int value = 0;
+
+        if (isEnabled)
+        {
+            value = 1;
+        }
+
+        PlayerPrefs.SetInt(ShakeKey, value);
+    }
 
     /// <summary>Az elmentett hangerő 0 és 1 között. Ha még nincs mentve, 1: a játék úgy szól, ahogy megkeverted.</summary>
     public static float GetVolume(string parameter)

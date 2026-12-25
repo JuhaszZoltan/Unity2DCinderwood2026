@@ -10,7 +10,8 @@
 /// </summary>
 // A háttérnek a kamera UTÁN kell igazodnia. A kamerát a 9. fejezettől a Cinemachine mozgatja,
 // szintén a LateUpdate-ben; ez a sor mondja meg, hogy a mi LateUpdate-ünk később fusson az övénél.
-[DefaultExecutionOrder(100)]
+// A Cinemachine Brain sorszáma 100, a miénknek ennél nagyobbnak kell lennie.
+[DefaultExecutionOrder(200)]
 public class ParallaxLayer : MonoBehaviour
 {
     [Tooltip("A kamera, amelyet a réteg követ (MainCamera).")]

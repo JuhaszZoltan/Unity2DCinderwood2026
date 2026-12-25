@@ -89,9 +89,17 @@ Ha a Hub más szerkesztőverziót ajánl fel, válaszd a 6000.7-es sort: újabb 
 
 A `Library`, a `Temp`, a `Logs` és a `UserSettings` mappát a `.gitignore` kihagyja: ezeket a Unity minden gépen újra létrehozza.
 
-## Felhasznált grafika
+## Felhasznált kép, hang és betűkészlet
 
-A projekt mások szabadon felhasználható (CC0) munkáira épül; a szerzők és a források a [CREDITS.md](CREDITS.md) fájlban vannak.
+A projekt mások szabadon felhasználható munkáira épül: a legtöbb CC0, a fák képei CC BY 3.0, a betűkészlet SIL Open Font License alatt érhető el. A szerzők, a források és a licencek tételesen a [CREDITS.md](CREDITS.md) fájlban vannak.
+
+## Licenc
+
+| Mi? | Licenc | Mit jelent? |
+|---|---|---|
+| Minden saját munka: a scriptek, a jelenetek, a prefabok, a beállítások és a `CREDITS.md` fájlban *own work* jelölésű rajzok | [MIT](LICENSE) | Szabadon használhatod, átírhatod és a saját játékodba is beépítheted, akár üzleti célra. A licenc szövegének és a szerző nevének a kód mellett kell maradnia. |
+| `Assets/ThirdParty`, `Assets/TextMesh Pro` | a szerzők saját licence | A [CREDITS.md](CREDITS.md) sorolja fel. A CC BY képek szerzőjét a te játékodban is meg kell nevezned. |
+| A játék terve (`docs/cinderwood-gdd.pdf`) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu) | Ugyanaz, mint a jegyzeté: nem üzleti célra, a szerző megnevezésével, ugyanilyen licenccel átdolgozható. |
 
 ## Közreműködők
 

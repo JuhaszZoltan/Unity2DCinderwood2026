@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeroData
   _id: wizard
   _displayName: Wizard
-  _description: Slow and fragile, but hits from afar.
+  _description: Fragile, but hits from afar.
   _portrait: {fileID: 4723107735738678597, guid: c11342bb643009c4f8637fa5fbced178, type: 3}
   _prefab: {fileID: 8169554772404381063, guid: 6edf8d952f8e0a34cb3adb80f43ea355, type: 3}

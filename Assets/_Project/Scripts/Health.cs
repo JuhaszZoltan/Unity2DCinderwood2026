@@ -84,6 +84,17 @@ public class Health : MonoBehaviour, IDamageable
     }
 
     /// <summary>
+    /// Megszorozza a legnagyobb életerőt, és teletölti (nehézségi szint). A pálya elején kell hívni, az első sebzés előtt.
+    /// </summary>
+    public void ScaleMaxHealth(float scale)
+    {
+        // Egész életpontok vannak: kerekítünk, és nagyon kicsi szorzónál is marad legalább egy.
+        _maxHealth = Mathf.Max(Mathf.RoundToInt(_maxHealth * scale), 1);
+        _currentHealth = _maxHealth;
+        OnHealthChanged();
+    }
+
+    /// <summary>
     /// Ennyi másodpercig nem sebezhető (például vetődés közben). A már futó, hosszabb védettséget nem rövidíti le.
     /// </summary>
     public void Protect(float duration)

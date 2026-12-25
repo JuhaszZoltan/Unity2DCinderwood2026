@@ -120,7 +120,7 @@ public class Goblin : WalkingEnemy
         // A roham nem követi a hőst: amerre elindult, arra megy, amíg a hős a zónában van, és van előtte út.
         if (FindPlayer() == null || IsBlocked(Direction))
         {
-            ChangeState(State.Patrol, _restTime);
+            ChangeState(State.Patrol, ScaleRest(_restTime));
         }
     }
 

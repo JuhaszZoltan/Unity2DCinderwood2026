@@ -110,7 +110,7 @@ public class FlyingEye : Enemy
                 // A lebegés órája közben állt, ezért pontosan oda tér vissza, ahonnan elindult.
                 if (FlyTo(GetHoverPoint(), _returnSpeed))
                 {
-                    ChangeState(State.Hover, _restTime);
+                    ChangeState(State.Hover, ScaleRest(_restTime));
                 }
 
                 break;
@@ -138,7 +138,7 @@ public class FlyingEye : Enemy
         // Aki a felvezetés alatt kilépett alóla, azt nem üldözi.
         if (player == null)
         {
-            ChangeState(State.Hover, _restTime);
+            ChangeState(State.Hover, ScaleRest(_restTime));
             return;
         }
 

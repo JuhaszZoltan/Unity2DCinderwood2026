@@ -61,7 +61,7 @@ public class SporeMushroom : Enemy
         {
             // Itt csak a mozdulat indul el. A spóra akkor jön létre, amikor a clip a ReleaseSpore metódust hívja.
             _target = player;
-            _shootTimer = _shootInterval;
+            _shootTimer = ScaleRest(_shootInterval);
             Animator.SetTrigger("Attack");
         }
     }

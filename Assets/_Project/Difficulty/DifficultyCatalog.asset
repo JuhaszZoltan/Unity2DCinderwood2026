@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bc23bcdb3e18ab4fb5a7a5f1c921d94, type: 3}
+  m_Name: DifficultyCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::DifficultyCatalog
+  _difficulties:
+  - {fileID: 11400000, guid: 2040dc8cbfa2d964bb46ac0e914984fd, type: 2}
+  - {fileID: 11400000, guid: bd43e0eb091580748afd4768d20248ad, type: 2}
+  - {fileID: 11400000, guid: 4ab0ac71c2555b449a27322b4380bac7, type: 2}
+  _defaultIndex: 1

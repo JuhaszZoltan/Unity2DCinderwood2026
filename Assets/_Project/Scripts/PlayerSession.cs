@@ -8,22 +8,28 @@
 [RequireComponent(typeof(Inventory))]
 [RequireComponent(typeof(Wallet))]
 [RequireComponent(typeof(Embers))]
+[RequireComponent(typeof(Health))]
 public class PlayerSession : MonoBehaviour
 {
     private Inventory _inventory;
     private Wallet _wallet;
     private Embers _embers;
+    private Health _health;
 
     private void Awake()
     {
         _inventory = GetComponent<Inventory>();
         _wallet = GetComponent<Wallet>();
         _embers = GetComponent<Embers>();
+        _health = GetComponent<Health>();
     }
 
     // Start, és nem Awake: addigra a többi component Awake metódusa biztosan lefutott (a táska rekeszei már léteznek).
     private void Start()
     {
+        // A hős prefabján a normál játék élete áll; a választott nehézség ezt szorozza meg.
+        _health.ScaleMaxHealth(GameSession.Difficulty.HealthScale);
+
         // Új próbálkozás kezdődik: ami az utolsó ellenőrzőpont óta történt, az nem történt meg.
         LevelProgress.Rollback();
 

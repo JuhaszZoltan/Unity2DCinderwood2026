@@ -2,7 +2,7 @@
 using UnityEngine;
 
 /// <summary>
-/// A játékmenet megőrzött adatai: amit a hős az egyik pályáról a másikra visz (érmék, töltetek, a táska tartalma), és a játékidő.
+/// A játékmenet megőrzött adatai: amit a hős az egyik pályáról a másikra visz (érmék, töltetek, a táska tartalma), a hős, a nehézség és a játékidő.
 /// Statikus osztály: nincs GameObjectje, nem tartozik egyik jelenethez sem, ezért a jelenet cseréje nem törli.
 /// A pálya végén a PlayerSession tölti fel, a következő pálya elején ugyanő olvassa ki.
 /// Mentéskor ebből készül a dokumentum (SaveData), betöltéskor abból töltődik fel.
@@ -25,6 +25,25 @@ public static partial class GameSession
     /// <summary>A kiválasztott hős. Null, ha a pályát a menü nélkül indítottuk: ilyenkor a HeroSpawner dönt.</summary>
     public static HeroData Hero { get; private set; }
 
+    /// <summary>
+    /// A játék nehézsége. Soha nem null: ha a pályát a menü nélkül indítottuk, egy frissen létrehozott adatlap a válasz,
+    /// amelynek minden szorzója 1.
+    /// </summary>
+    public static DifficultyData Difficulty
+    {
+        get
+        {
+            if (_difficulty == null)
+            {
+                _difficulty = ScriptableObject.CreateInstance<DifficultyData>();
+            }
+
+            return _difficulty;
+        }
+    }
+
+    private static DifficultyData _difficulty;
+
     public static int Coins { get; private set; }
 
     public static int Embers { get; private set; }
@@ -42,21 +61,24 @@ public static partial class GameSession
         HasData = true;
     }
 
-    /// <summary>Tiszta lappal indul, és megjegyzi, melyik mentésbe írjon, és melyik hőssel játszunk.</summary>
-    public static void StartNew(int saveSlot, HeroData hero)
+    /// <summary>Tiszta lappal indul, és megjegyzi, melyik mentésbe írjon, melyik hőssel és milyen nehézségen játszunk.</summary>
+    public static void StartNew(int saveSlot, HeroData hero, DifficultyData difficulty)
     {
         Clear();
         SaveSlot = saveSlot;
         Hero = hero;
+        _difficulty = difficulty;
     }
 
     /// <summary>Egy beolvasott mentésből tölti fel a munkamenetet.</summary>
-    public static void Load(int saveSlot, SaveData data, ItemCatalog catalog, HeroCatalog heroCatalog)
+    public static void Load(int saveSlot, SaveData data, ItemCatalog catalog, HeroCatalog heroCatalog,
+        DifficultyCatalog difficultyCatalog)
     {
         Clear();
         SaveSlot = saveSlot;
         PlayTime = data.PlayTime;
         Hero = heroCatalog.Find(data.HeroId);
+        _difficulty = difficultyCatalog.Find(data.DifficultyId);
         LevelProgress.ReadFrom(data);
 
         // Az első pálya elején készült mentésben még nincs megőrzött táska: a hős ugyanúgy indul, mint új játéknál.
@@ -95,6 +117,8 @@ public static partial class GameSession
         {
             data.HeroId = Hero.Id;
         }
+
+        data.DifficultyId = Difficulty.Id;
         LevelProgress.WriteTo(data);
 
         // Új játék elején még nincs megőrzött táska.
@@ -139,5 +163,6 @@ public static partial class GameSession
         SaveSlot = NoSlot;
         LevelProgress.Clear();
         Hero = null;
+        _difficulty = null;
     }
 }

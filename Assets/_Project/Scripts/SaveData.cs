@@ -22,6 +22,9 @@ public class SaveData
     /// <summary>A hős azonosítója. A régi mentésekben nincs benne: ilyenkor üres marad.</summary>
     public string HeroId = "";
 
+    /// <summary>A nehézségi szint azonosítója. A régi mentésekben nincs benne: ilyenkor üres marad.</summary>
+    public string DifficultyId = "";
+
     public float PlayTime;
     public int Coins;
     public int Embers;

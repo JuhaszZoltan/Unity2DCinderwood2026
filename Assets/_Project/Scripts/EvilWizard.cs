@@ -102,7 +102,7 @@ public class EvilWizard : Enemy
             }
 
             yield return Teleport();
-            yield return new WaitForSeconds(phase.Pause);
+            yield return new WaitForSeconds(ScaleRest(phase.Pause));
 
             if (isSecondPhase && !_hasSummoned)
             {
@@ -110,7 +110,7 @@ public class EvilWizard : Enemy
             }
 
             yield return Cast(phase.BoltCount);
-            yield return new WaitForSeconds(phase.Rest);
+            yield return new WaitForSeconds(ScaleRest(phase.Rest));
         }
     }
 

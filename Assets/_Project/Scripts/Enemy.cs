@@ -4,7 +4,7 @@
 /// Az ellenségek közös alapja: ismeri a saját életerejét és mozdulatait, tudja, hol keresse a hőst,
 /// és mindenkinél ugyanúgy jelzi a sérülést (szín) és a halált (Die trigger, eltűnés).
 /// Hogy az ellenség mit tesz még, amikor eltalálják, és hogyan áll meg holtan, azt a leszármazottak írják le
-/// (Goblin, SporeMushroom, FlyingEye, Skeleton). Önmagában nem tehető objektumra.
+/// (Goblin, SporeMushroom, FlyingEye, Skeleton, EvilWizard). Önmagában nem tehető objektumra.
 /// </summary>
 [RequireComponent(typeof(Health))]
 [RequireComponent(typeof(Animator))]
@@ -52,6 +52,15 @@ public abstract class Enemy : MonoBehaviour
     {
         _health.Damaged -= Health_Damaged;
         _health.Died -= Health_Died;
+    }
+
+    /// <summary>
+    /// Két támadás közti szünet hossza a választott nehézségen. A leszármazottak a pihenőiket ezen át kérdezik;
+    /// a figyelmeztető mozdulat (felvezetés) hosszát nem.
+    /// </summary>
+    protected float ScaleRest(float seconds)
+    {
+        return seconds * GameSession.Difficulty.RestScale;
     }
 
     /// <summary>

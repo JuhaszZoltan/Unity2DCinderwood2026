@@ -61,7 +61,7 @@ public class LootDrop : MonoBehaviour
 
         // A Random.value a 0-t és az 1-et is adhatja. A > miatt az 1-es esély valóban mindig ad:
         // 1-nél nagyobb számot nem kaphatunk.
-        if (_drops.Length == 0 || Random.value > _chance)
+        if (_drops.Length == 0 || Random.value > GameSession.Difficulty.ScaleChance(_chance))
         {
             return;
         }

@@ -16,6 +16,9 @@ public class SavesPanel : MonoBehaviour
     [Tooltip("A választható hősök listája: ebből keressük vissza a mentett hőst.")]
     [SerializeField] private HeroCatalog _heroCatalog;
 
+    [Tooltip("A nehézségi szintek listája: ebből keressük vissza a mentett szintet.")]
+    [SerializeField] private DifficultyCatalog _difficultyCatalog;
+
     [Tooltip("A hősválasztó panel: üres mentési helynél ez következik.")]
     [SerializeField] private HeroPanel _heroPanel;
 
@@ -38,7 +41,7 @@ public class SavesPanel : MonoBehaviour
     {
         if (SaveStore.TryLoad(slot, out SaveData data))
         {
-            GameSession.Load(slot, data, _catalog, _heroCatalog);
+            GameSession.Load(slot, data, _catalog, _heroCatalog, _difficultyCatalog);
             SceneManager.LoadScene(data.Scene);
             return;
         }
@@ -48,10 +51,10 @@ public class SavesPanel : MonoBehaviour
         _heroPanel.Open(slot);
     }
 
-    /// <summary>A hősválasztó hívja: új játék ezen a mentési helyen, ezzel a hőssel.</summary>
-    public void StartNewGame(int slot, HeroData hero)
+    /// <summary>A hősválasztó hívja: új játék ezen a mentési helyen, ezzel a hőssel és nehézséggel.</summary>
+    public void StartNewGame(int slot, HeroData hero, DifficultyData difficulty)
     {
-        GameSession.StartNew(slot, hero);
+        GameSession.StartNew(slot, hero, difficulty);
         SceneManager.LoadScene(_firstLevel);
     }
 }

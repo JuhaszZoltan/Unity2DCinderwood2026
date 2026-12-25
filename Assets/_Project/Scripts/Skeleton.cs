@@ -137,7 +137,7 @@ public class Skeleton : WalkingEnemy, IProjectileBlocker
 
         if (distance <= _attackDistance && _attackTimer <= 0f)
         {
-            _attackTimer = _attackInterval;
+            _attackTimer = ScaleRest(_attackInterval);
             Animator.SetTrigger("Attack");
             ChangeState(State.Attack, _attackTime);
         }

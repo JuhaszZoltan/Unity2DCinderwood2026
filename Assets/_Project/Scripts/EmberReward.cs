@@ -2,7 +2,8 @@
 
 /// <summary>
 /// Töltetet ad a hősnek, amikor ez a GameObject meghal: a Health Died eseményére iratkozik fel.
-/// Az ellenségekre való. A töltet nem jár minden győzelemért: az esélyét az Inspectorban lehet állítani.
+/// Az ellenségekre való. A töltet nem jár minden győzelemért: az esélyét az Inspectorban lehet állítani,
+/// és a nehézségi szint szorozza.
 /// </summary>
 [RequireComponent(typeof(Health))]
 public class EmberReward : MonoBehaviour
@@ -35,7 +36,7 @@ public class EmberReward : MonoBehaviour
     {
         // A Random.value 0 és 1 közötti véletlen szám (a 0-t és az 1-et is adhatja): 0.5-ös esélynél
         // az esetek felében nagyobb nála. A > miatt az 1-es esély valóban mindig ad.
-        if (Random.value > _chance)
+        if (Random.value > GameSession.Difficulty.ScaleChance(_chance))
         {
             return;
         }

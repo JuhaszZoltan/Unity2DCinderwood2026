@@ -3,7 +3,7 @@
 /// <summary>
 /// A hősök képességeinek közös alapja: ismeri az Animatort, tudja, merre néz a hős, szabad-e éppen,
 /// és ki tudja fizetni a képesség árát. Hogy a képesség mit csinál, azt a leszármazottak írják le
-/// (PlayerMelee, PlayerCaster, PlayerBurst, PlayerDash). Önmagában nem tehető objektumra.
+/// (PlayerMelee, PlayerCaster, PlayerBurst, PlayerDash, PlayerBow, PlayerVolley). Önmagában nem tehető objektumra.
 /// </summary>
 public abstract class HeroAction : MonoBehaviour
 {
@@ -45,6 +45,15 @@ public abstract class HeroAction : MonoBehaviour
     protected bool IsFree()
     {
         return GetActionState().IsName("Empty") && !_animator.IsInTransition(ActionsLayer);
+    }
+
+    // Egy pont a hős előtt, világkoordinátában: az eltolás a talpához képest értendő, és arra tükröződik, amerre néz.
+    protected Vector2 GetFrontPoint(Vector2 offset)
+    {
+        Vector2 point = transform.position;
+        point.x += Direction * offset.x;
+        point.y += offset.y;
+        return point;
     }
 
     // Az Actions réteg mostani állapota.

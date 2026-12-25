@@ -77,6 +77,12 @@ public class PlayerMovement : MonoBehaviour
     // Amíg pozitív (másodperc), a játékos nem irányít: a hőst a lökés viszi.
     private float _controlLockTimer;
 
+    /// <summary>
+    /// A futás sebességének szorzója a talajon: 1 a teljes sebesség, 0-nál a hős áll (például amíg felhúzza az íját).
+    /// A levegőben nem hat: aki ugrás közben céloz, megtartja a lendületét.
+    /// </summary>
+    public float GroundSpeedFactor { get; set; } = 1f;
+
     /// <summary>Akkor szól, amikor a hős elrugaszkodik.</summary>
     public event Action Jumped;
 
@@ -208,7 +214,14 @@ public class PlayerMovement : MonoBehaviour
         // Csak a vízszintes sebességet írjuk; a függőleges a gravitációé és az ugrásé.
         // Sebességet adunk meg (unit/másodperc), ezért itt nincs szorzás az eltelt idővel.
         // A futás a talajhoz képest értendő, ezért hozzáadjuk a talaj sebességét: a mozgó platform így viszi magával a hőst.
-        _rigidbody.linearVelocityX = _moveInput * _moveSpeed + _groundVelocity.x;
+        float speed = _moveSpeed;
+
+        if (_isGrounded)
+        {
+            speed *= GroundSpeedFactor;
+        }
+
+        _rigidbody.linearVelocityX = _moveInput * speed + _groundVelocity.x;
 
         // Ugrás: ha nemrég nyomták le a gombot, ÉS a hős talajon áll (vagy csak most lépett le róla).
         if (_jumpBufferTimer > 0f && _coyoteTimer > 0f)

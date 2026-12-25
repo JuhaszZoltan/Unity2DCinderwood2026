@@ -52,6 +52,7 @@ A teljes történet egyben: [a `main` ág commitjai](https://github.com/JuhaszZo
 | 34. | [v0.34](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.34) · [változások](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/compare/v0.33...v0.34) | Játékérzet: képernyőrázkódás Cinemachine Impulse componentekkel (`ScreenShake`, kapcsoló a beállításokban), megállított pillanat a `GameFlow` scriptben, vörös keret kevés életerőnél (`DamageFlash`), vereségdallam (Music Jingles) |
 | 35. | [v0.35](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.35) · [változások](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/compare/v0.34...v0.35) | Build: két build profil (`Assets/Settings/Build Profiles`: Windows, Web), saját weboldal-sablon (`Assets/WebGLTemplates/Cinderwood`), a játék ikonja, a `Pause` akció második billentyűje (P), a teljes közreműködői lista a **Credits** képernyőn |
 | 36. | [v0.36](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.36) · [változások](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/compare/v0.35...v0.36) | Android: képernyőgombok (`TouchControls` a `HUD` prefabban, saját rajzok), `PlatformSwitch` és `SafeArea` script, szünet, ha a játék a háttérbe kerül, Android build profil |
+| 38. | [v0.38](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.38) · [változások](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/compare/v0.36...v0.38) | Az íjász: `PlayerHuntress` prefab változat, `PlayerBow` (nyomva tartással erősödő lövés), `Arrow` (ívben repül, beleáll a falba), `PlayerVolley`; a hátraugrás a `PlayerDash` negatív sebességgel; két új Animator-állapot, harmadik kártya a hősválasztón; az ellenséges lövedék átmegy az egyirányú platformon (`EnemyProjectile`) (Huntress 2 csomag) |
 
 ## Csatlakozás egy fejezetnél
 
@@ -95,6 +96,7 @@ Ha a jegyzet egy későbbi fejezeténél kezdenéd, abból az állapotból indul
 | 35. | [v0.34](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.34) | `git clone --branch v0.34 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.34.zip) |
 | 36. | [v0.35](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.35) | `git clone --branch v0.35 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.35.zip) |
 | 38. | [v0.36](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.36) | `git clone --branch v0.36 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.36.zip) |
+| 39. | [v0.38](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/tree/v0.38) | `git clone --branch v0.38 https://github.com/JuhaszZoltan/Unity2DCinderwood2026.git` | [zip](https://github.com/JuhaszZoltan/Unity2DCinderwood2026/archive/refs/tags/v0.38.zip) |
 
 A 37. fejezet a saját, csapatban készülő projektről szól: ahhoz nincs külön állapot.
 

@@ -104,8 +104,11 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         _playerHealth.Died += PlayerHealth_Died;
         _playerHealth.Damaged += PlayerHealth_Damaged;
 
-        _playerMelee = player.GetComponent<PlayerMelee>();
-        _playerMelee.HitLanded += PlayerMelee_HitLanded;
+        // Nem minden hős harcol közelről: az íjászon nincs PlayerMelee, a mező nála üres marad.
+        if (player.TryGetComponent(out _playerMelee))
+        {
+            _playerMelee.HitLanded += PlayerMelee_HitLanded;
+        }
 
         _playerTalk = player.GetComponent<PlayerTalk>();
         _playerTalk.Started += PlayerTalk_Started;

@@ -15,3 +15,4 @@ MonoBehaviour:
   _heroes:
   - {fileID: 11400000, guid: d0ee7eddf5177a847801b24acc1e4931, type: 2}
   - {fileID: 11400000, guid: 6c1e9527693a2684dab5a678d0d39b05, type: 2}
+  - {fileID: 11400000, guid: c57a961a4866a5a4890c00e892c6fbde, type: 2}

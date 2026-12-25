@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// Vetődés: a Cast akcióra a hős egy pillanat alatt előrelendül arra, amerre néz, és közben nem sebezhető.
+/// Negatív sebességgel hátrafelé visz: ez az íjász hátraugrása.
 /// A mozgást a PlayerMovement végzi, a védettséget a Health adja: ez a script csak összehangolja őket.
 /// A hős GameObjectjére való, a PlayerCaster helyett.
 /// </summary>
@@ -10,7 +11,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Health))]
 public class PlayerDash : HeroAction
 {
-    [Tooltip("A vetődés sebessége unit/másodpercben. A futás 6.5, ennél jóval több legyen.")]
+    [Tooltip("A vetődés sebessége unit/másodpercben, a futásnál jóval több. Negatív: a hős hátrafelé ugrik, és közben előrenéz.")]
     [SerializeField] private float _speed = 16f;
 
     [Tooltip("Ennyi másodpercig tart. A távolság a kettő szorzata: 16 × 0.2 = 3.2 unit.")]
@@ -32,7 +33,7 @@ public class PlayerDash : HeroAction
     {
         if (_castAction.WasPressedThisFrame() && IsFree() && TryPay())
         {
-            // A Cast trigger a harcosnál a vetődés mozdulatát indítja: a clipet az Override Controller cseréli.
+            // A Cast trigger itt a vetődés mozdulatát indítja: a clipet az Override Controller cseréli.
             Animator.SetTrigger("Cast");
 
             _movement.Push(new Vector2(Direction * _speed, 0f), _duration);

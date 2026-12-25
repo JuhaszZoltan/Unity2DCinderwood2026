@@ -59,6 +59,12 @@ public class EnemyProjectile : MonoBehaviour
             return;
         }
 
+        // Az egyirányú platform a hősnek átjárható, legyen az a lövedéknek is: így nem lehet mögé bújni.
+        if (other.usedByEffector)
+        {
+            return;
+        }
+
         _hasHit = true;
 
         if (other.TryGetComponent(out IDamageable target))

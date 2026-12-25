@@ -104,7 +104,7 @@ public class PlayerMelee : HeroAction
     /// </summary>
     public void Strike()
     {
-        Vector2 center = GetAttackPoint();
+        Vector2 center = GetFrontPoint(_attackOffset);
 
         // Minden collider, amely az ütés körébe lóg, és a megadott layerek egyikén van.
         Collider2D[] hits = Physics2D.OverlapCircleAll(center, _attackRadius, _hitLayers);
@@ -146,19 +146,10 @@ public class PlayerMelee : HeroAction
         HitLanded?.Invoke();
     }
 
-    // Az ütés középpontja világkoordinátában: a hős előtt, arra, amerre néz.
-    private Vector2 GetAttackPoint()
-    {
-        Vector2 point = transform.position;
-        point.x += Direction * _attackOffset.x;
-        point.y += _attackOffset.y;
-        return point;
-    }
-
     // A Scene nézetben megrajzolja az ütés körét, ha a hős ki van jelölve.
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(GetAttackPoint(), _attackRadius);
+        Gizmos.DrawWireSphere(GetFrontPoint(_attackOffset), _attackRadius);
     }
 }

@@ -42,10 +42,6 @@ public class PlayerCaster : HeroAction
     /// </summary>
     public void ReleaseFirebolt()
     {
-        Vector3 position = transform.position;
-        position.x += Direction * _castOffset.x;
-        position.y += _castOffset.y;
-
         // Jobbra néz: nincs elforgatás (identity). Balra néz: a tűzgolyó 180 fokkal elfordul.
         Quaternion rotation = Quaternion.identity;
 
@@ -54,13 +50,13 @@ public class PlayerCaster : HeroAction
             rotation = Quaternion.Euler(0f, 0f, 180f);
         }
 
-        Instantiate(_fireboltPrefab, position, rotation);
+        Instantiate(_fireboltPrefab, GetFrontPoint(_castOffset), rotation);
     }
 
-    // A szerkesztőben megmutatja, hol jelenik meg a tűzgolyó (jobbra néző hősnél).
+    // A szerkesztőben megmutatja, hol jelenik meg a tűzgolyó.
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position + new Vector3(_castOffset.x, _castOffset.y, 0f), 0.1f);
+        Gizmos.DrawWireSphere(GetFrontPoint(_castOffset), 0.1f);
     }
 }

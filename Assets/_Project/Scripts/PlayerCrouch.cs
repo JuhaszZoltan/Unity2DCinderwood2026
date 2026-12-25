@@ -17,6 +17,9 @@ public class PlayerCrouch : MonoBehaviour
     private const int CrouchLayer = 2;
     private const int CrouchActionsLayer = 3;
 
+    // A fej fölött vizsgált téglalap ennyivel keskenyebb a kapszulánál (unit), hogy a fal ne számítson mennyezetnek.
+    private const float WallGap = 0.1f;
+
     [Tooltip("A kapszula magassága guggolva (unit). Állva annyi, amennyi a Capsule Collider 2D-n be van állítva.")]
     [SerializeField] private float _height = 1.3f;
 
@@ -119,7 +122,7 @@ public class PlayerCrouch : MonoBehaviour
         float bottom = _collider.offset.y + _height / 2f;
         Vector2 center = transform.position;
         center.y += bottom + HeightLoss / 2f;
-        Vector2 size = new Vector2(_standingSize.x, HeightLoss);
+        Vector2 size = new Vector2(_standingSize.x - WallGap, HeightLoss);
 
         Physics2D.OverlapBox(center, size, 0f, _ceilingFilter, _ceilingHits);
 

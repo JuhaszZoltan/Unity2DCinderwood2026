@@ -18,6 +18,9 @@ public class Inventory : MonoBehaviour
     /// <summary>Minden változás után szól: felvételkor, használatkor, és amikor egy zár elkér egy kulcsot.</summary>
     public event Action Changed;
 
+    /// <summary>Akkor szól, amikor a táskába új tárgy kerül. A mentés visszatöltésekor nem.</summary>
+    public event Action<ItemData> ItemAdded;
+
     public int Size => _size;
 
     private void Awake()
@@ -50,6 +53,7 @@ public class Inventory : MonoBehaviour
             {
                 stack.Count++;
                 OnChanged();
+                OnItemAdded(item);
                 return true;
             }
         }
@@ -61,6 +65,7 @@ public class Inventory : MonoBehaviour
             {
                 _slots[i] = new ItemStack(item, 1);
                 OnChanged();
+                OnItemAdded(item);
                 return true;
             }
         }
@@ -170,5 +175,10 @@ public class Inventory : MonoBehaviour
     private void OnChanged()
     {
         Changed?.Invoke();
+    }
+
+    private void OnItemAdded(ItemData item)
+    {
+        ItemAdded?.Invoke(item);
     }
 }

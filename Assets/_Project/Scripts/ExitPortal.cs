@@ -2,7 +2,7 @@
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// A pálya kijárata: addig sötét, amíg a hős táskájában nincs meg az összes rúnaszilánk.
+/// A pálya kijárata: addig sötét, amíg a hős táskájában nincs meg az összes rúnaszilánk; az ívében látszik, hány hiányzik még.
 /// Ha megvan, felizzik, és a hős érintésére elveszi a szilánkokat, elmenteti a hős adatait, majd betölti a következő jelenetet.
 /// A Portal prefab gyökerére való (trigger collider, Pickup layer).
 /// </summary>
@@ -24,8 +24,17 @@ public class ExitPortal : MonoBehaviour
     [Tooltip("A kapu izzása: gyerekobjektum, amely csak nyitott kapunál látszik.")]
     [SerializeField] private GameObject _glow;
 
+    [Tooltip("A szilánkok helye a kapu ívében: annyi világít, ahány szilánk megvan. Nyitott kapunál nem látszanak.")]
+    [SerializeField] private SpriteRenderer[] _sockets;
+
+    [Tooltip("A hiányzó szilánk színe: a kép sötét árnyéka marad a helyén.")]
+    [SerializeField] private Color _emptyColor = new Color(0.25f, 0.25f, 0.3f, 0.9f);
+
     [Tooltip("Akkor szól, amikor a kapu kinyílik.")]
     [SerializeField] private AudioClip _readySound;
+
+    [Tooltip("Akkor szól, amikor a hős zárt kapuba lép.")]
+    [SerializeField] private AudioClip _closedSound;
 
     private AudioSource _source;
     private bool _isReady;
@@ -57,22 +66,38 @@ public class ExitPortal : MonoBehaviour
 
     private void Refresh()
     {
-        bool ready = _inventory.CountOf(_shard) >= _required;
+        int count = _inventory.CountOf(_shard);
+        bool ready = count >= _required;
 
         // A hang csak a változás pillanatában szól, nem minden frissítéskor.
-        if (ready && !_isReady && _readySound != null)
+        if (ready && !_isReady)
         {
-            _source.PlayOneShot(_readySound);
+            Play(_readySound);
         }
 
         _isReady = ready;
         _glow.SetActive(ready);
+
+        for (int i = 0; i < _sockets.Length; i++)
+        {
+            _sockets[i].enabled = !ready;
+
+            if (i < count)
+            {
+                _sockets[i].color = Color.white;
+            }
+            else
+            {
+                _sockets[i].color = _emptyColor;
+            }
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!_isReady)
         {
+            Play(_closedSound);
             return;
         }
 
@@ -95,5 +120,13 @@ public class ExitPortal : MonoBehaviour
 
         session.Save();
         SceneManager.LoadScene(_nextScene);
+    }
+
+    private void Play(AudioClip clip)
+    {
+        if (clip != null)
+        {
+            _source.PlayOneShot(clip);
+        }
     }
 }

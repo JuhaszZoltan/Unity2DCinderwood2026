@@ -67,6 +67,21 @@ public class LockedDoor : MonoBehaviour, IInteractable
         Play(_openSound);
     }
 
+    public string GetPrompt(GameObject actor)
+    {
+        if (_isOpen)
+        {
+            return "";
+        }
+
+        if (actor.TryGetComponent(out Inventory inventory) && inventory.CountOf(_key) > 0)
+        {
+            return "Unlock";
+        }
+
+        return $"Locked. Needs: {_key.DisplayName}";
+    }
+
     private void Play(AudioClip clip)
     {
         if (clip != null)

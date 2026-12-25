@@ -1,9 +1,11 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Az Interact gombra megkeresi a hős körül az első olyan dolgot, amellyel lehet valamit kezdeni (IInteractable),
-/// és szól neki. Hogy mi történik, azt a megszólított dönti el. A hős GameObjectjére való.
+/// Figyeli, van-e a hős közelében olyan dolog, amellyel lehet valamit kezdeni (IInteractable), és az Interact gombra szól neki.
+/// Hogy mi történik, azt a megszólított dönti el. A gombjelzés (InteractPrompt) is innen tudja meg, mi van a hős előtt.
+/// A hős GameObjectjére való.
 /// </summary>
 public class PlayerInteract : MonoBehaviour
 {
@@ -16,35 +18,53 @@ public class PlayerInteract : MonoBehaviour
     [Tooltip("Ezeken a layereken keres (Default).")]
     [SerializeField] private LayerMask _layers;
 
+    private readonly List<Collider2D> _hits = new List<Collider2D>();
+    private ContactFilter2D _filter;
     private InputAction _interactAction;
+    private IInteractable _target;
+
+    /// <summary>Amivel a hős most kezdhet valamit, vagy null, ha nincs ilyen a közelében.</summary>
+    public IInteractable Target => _target;
 
     private void Awake()
     {
         _interactAction = InputSystem.actions.FindAction("Interact");
+
+        // Itt a trigger is számít: a megszólítható dolognak nem kell szilárdnak lennie.
+        _filter.SetLayerMask(_layers);
+        _filter.useTriggers = true;
+    }
+
+    // A halott hős nem kezdhet semmivel semmit: a PlayerDeath kikapcsolja ezt a scriptet.
+    private void OnDisable()
+    {
+        _target = null;
     }
 
     private void Update()
     {
-        if (_interactAction.WasPressedThisFrame())
+        _target = FindTarget();
+
+        if (_target != null && _interactAction.WasPressedThisFrame())
         {
-            Interact();
+            _target.Interact(gameObject);
         }
     }
 
-    private void Interact()
+    // Az első megszólítható dolog a körben: egy gombnyomás egy dolgot szólít meg.
+    private IInteractable FindTarget()
     {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(GetCenter(), _radius, _layers);
+        Physics2D.OverlapCircle(GetCenter(), _radius, _filter, _hits);
 
-        foreach (Collider2D hit in hits)
+        foreach (Collider2D hit in _hits)
         {
             if (hit.TryGetComponent(out IInteractable target))
             {
-                target.Interact(gameObject);
-
-                // Egy gombnyomás egy dolgot szólít meg.
-                return;
+                return target;
             }
         }
+
+        return null;
     }
 
     private Vector2 GetCenter()

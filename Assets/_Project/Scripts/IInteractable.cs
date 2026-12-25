@@ -8,4 +8,7 @@ public interface IInteractable
 {
     /// <summary>A hős megnyomta előtte az Interact gombot. A paraméter az, aki megnyomta.</summary>
     void Interact(GameObject actor);
+
+    /// <summary>Mit tehet itt a hős? A gombjelzés írja ki. Ha most nincs mit tenni, üres szöveg.</summary>
+    string GetPrompt(GameObject actor);
 }

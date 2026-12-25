@@ -363,7 +363,7 @@ MonoBehaviour:
   _groundCheckSize: {x: 0.6, y: 0.1}
   _groundLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 9
   _maxRisingSpeed: 3
 --- !u!114 &5124378145313334487
 MonoBehaviour:

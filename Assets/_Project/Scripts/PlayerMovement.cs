@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,7 +8,7 @@ using UnityEngine.InputSystem;
 /// a Jump akcióra felfelé löki a hőst (csak talajról), a hőst a haladás irányába fordítja,
 /// és átadja az Animatornak, amit az a mozdulat kiválasztásához tudni akar (Speed, IsGrounded, VelocityY).
 /// A Knockback metódussal kívülről rövid időre elvehető tőle az irányítás (sérülés).
-/// Ha a talaj mozog alatta (mozgó platform), a hős vele megy.
+/// Ha a talaj mozog alatta (mozgó platform, lengő rönk), a hős vele megy.
 /// Eseménnyel jelzi az elrugaszkodást és a földet érést (például a hangoknak).
 /// Arra a GameObjectre való, amelyen a Rigidbody 2D, a Sprite Renderer és az Animator van;
 /// a sprite pivotja a talpnál legyen, mert a talajt a script a transform.position körül keresi.
@@ -36,7 +37,7 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("A talpnál vizsgált téglalap mérete unitban. Keskenyebb a kapszulánál, hogy a fal ne számítson talajnak.")]
     [SerializeField] private Vector2 _groundCheckSize = new Vector2(0.6f, 0.1f);
 
-    [Tooltip("Melyik layer számít talajnak (Ground).")]
+    [Tooltip("Mely layerek számítanak talajnak: a pálya (Ground) és a szilárd tárgyak (Default). A triggereket a script kihagyja.")]
     [SerializeField] private LayerMask _groundLayer;
 
     [Tooltip("Aki ennél gyorsabban (unit/másodperc) emelkedik a talajhoz képest, az nem áll rajta: éppen átugrik egy egyirányú platformon.")]
@@ -47,6 +48,12 @@ public class PlayerMovement : MonoBehaviour
     private Animator _animator;
     private InputAction _moveAction;
     private InputAction _jumpAction;
+
+    // Mi számít talajnak: a Ground Layer mező layerei, de közülük csak a szilárd colliderek.
+    private ContactFilter2D _groundFilter;
+
+    // Ide kerülnek a talp alatt talált colliderek. Egyetlen lista van, a keresés minden lépésben újratölti.
+    private readonly List<Collider2D> _groundHits = new List<Collider2D>();
 
     // A játékos szándéka: -1 (balra), 0 (áll) vagy 1 (jobbra). Az Update írja, a FixedUpdate olvassa.
     private float _moveInput;
@@ -84,6 +91,10 @@ public class PlayerMovement : MonoBehaviour
         _animator = GetComponent<Animator>();
         _moveAction = InputSystem.actions.FindAction("Move");
         _jumpAction = InputSystem.actions.FindAction("Jump");
+
+        // A tüske és az ugrasztó gomba is a Default layeren van, de triggerek: azokon nem lehet megállni.
+        _groundFilter.SetLayerMask(_groundLayer);
+        _groundFilter.useTriggers = false;
     }
 
     /// <summary>
@@ -144,7 +155,15 @@ public class PlayerMovement : MonoBehaviour
 
         // A tényleges sebességet adjuk át, nem a szándékot: a falnak feszülő hős így nem fut helyben.
         // A talajhoz képest számoljuk: aki csak áll a mozgó platformon, az nem fut.
-        _animator.SetFloat("Speed", Mathf.Abs(_rigidbody.linearVelocityX - _groundVelocity.x));
+        // A lengő rönkön ez a különbség sosem pontosan nulla, ezért aki nem nyom irányt, annál nem is mérjük.
+        float speed = 0f;
+
+        if (_moveInput != 0f)
+        {
+            speed = Mathf.Abs(_rigidbody.linearVelocityX - _groundVelocity.x);
+        }
+
+        _animator.SetFloat("Speed", speed);
         _animator.SetBool("IsGrounded", _isGrounded);
         _animator.SetFloat("VelocityY", _rigidbody.linearVelocityY);
     }
@@ -219,29 +238,30 @@ public class PlayerMovement : MonoBehaviour
     // Megnézi, talajon áll-e a hős, és ha igen, milyen gyorsan mozog alatta a talaj.
     private void CheckGround()
     {
-        // Van-e Ground layerű collider a talp körüli téglalapban? (A pivot a talpnál van.)
-        Collider2D ground = Physics2D.OverlapBox(transform.position, _groundCheckSize, 0f, _groundLayer);
+        _isGrounded = false;
 
-        if (ground == null)
+        // Milyen szilárd colliderek vannak a talp körüli téglalapban? (A pivot a talpnál van.)
+        Physics2D.OverlapBox(transform.position, _groundCheckSize, 0f, _groundFilter, _groundHits);
+
+        foreach (Collider2D ground in _groundHits)
         {
-            _isGrounded = false;
-            return;
-        }
+            Vector2 velocity = Vector2.zero;
 
-        Vector2 velocity = Vector2.zero;
+            if (ground.attachedRigidbody != null)
+            {
+                // A test sebessége a talp alatti pontban: a lengő rönk forog, ezért a két vége másképp mozog, mint a közepe.
+                velocity = ground.attachedRigidbody.GetPointVelocity(transform.position);
+            }
 
-        if (ground.attachedRigidbody != null)
-        {
-            velocity = ground.attachedRigidbody.linearVelocity;
-        }
+            // Aki alulról éppen átugrik egy egyirányú platformon, annak a talpa beleér a platformba, de nem áll rajta.
+            if (_rigidbody.linearVelocityY - velocity.y < _maxRisingSpeed)
+            {
+                _isGrounded = true;
 
-        // Aki alulról éppen átugrik egy egyirányú platformon, annak a talpa beleér a platformba, de nem áll rajta.
-        _isGrounded = _rigidbody.linearVelocityY - velocity.y < _maxRisingSpeed;
-
-        // A levegőben az utolsó érték marad érvényben: aki a platformról ugrik el, megtartja a lendületét.
-        if (_isGrounded)
-        {
-            _groundVelocity = velocity;
+                // A levegőben az utolsó érték marad érvényben: aki a platformról ugrik el, megtartja a lendületét.
+                _groundVelocity = velocity;
+                return;
+            }
         }
     }
 

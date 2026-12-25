@@ -795,8 +795,8 @@ Made by the team: all ability, item and hero icons, touch buttons; ember, coin, 
 | Price | free; no ads, no in-app purchases |
 | Licence | non-commercial; the project and this document are published with the course |
 | Web build | a static page: [juhaszzoltan.github.io/cinderwood](https://juhaszzoltan.github.io/cinderwood/) |
-| Windows build | a zip file attached to a release of the repository |
-| Android build (bonus) | an installable file for testing on a phone; not submitted to a store |
+| Windows build | built and measured, not published yet; planned as a zip file attached to a release |
+| Android build (bonus) | tested on an emulator, not published; planned as an installable file, not submitted to a store |
 | What a commercial version would add | a store page with a rating, a price or a demo, and the store's review and refund rules in the schedule |
 
 ### 15.4 Release plan

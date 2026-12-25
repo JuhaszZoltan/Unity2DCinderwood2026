@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 /// <summary>
-/// Olyan dolog a pályán, amellyel a hős az Interact gombbal csinálhat valamit (kapu, később láda vagy árus).
+/// Olyan dolog a pályán, amellyel a hős az Interact gombbal csinálhat valamit (kapu, beszélő szereplő).
 /// Ugyanaz az ötlet, mint az IDamageable: aki megnyomja a gombot, annak nem kell tudnia, mi áll előtte.
 /// </summary>
 public interface IInteractable

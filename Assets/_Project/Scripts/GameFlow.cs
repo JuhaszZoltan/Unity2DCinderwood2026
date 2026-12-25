@@ -10,12 +10,13 @@ public enum GameState
     Paused,
     GameOver,
     Inventory,
-    Options
+    Options,
+    Dialogue
 }
 
 /// <summary>
 /// A játék állapotának gazdája: egyedül ő állítja a játék óráját (Time.timeScale), ő kapcsolja a Player akciócsoportot,
-/// és ő mutatja meg a szünet, a vereség, a táska és a beállítások paneljét.
+/// és ő mutatja meg a szünet, a vereség, a táska, a beállítások és a párbeszéd paneljét.
 /// A Pause akcióra szünetet tart, az Inventory akcióra kinyitja a táskát, a hős halála után megmutatja a vereség paneljét.
 /// A panelek gombjai a Resume, a RestartLevel, a ShowOptions, a CloseOptions és a QuitToMenu metódust hívják.
 /// A UI jelenet GameManager objektumára való; a hőst a PlayerBinder adja oda neki.
@@ -47,6 +48,10 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
     [Tooltip("A beállítások panelje a HUD-on (az OptionsPanel objektum OptionsPanel componente).")]
     [SerializeField] private OptionsPanel _optionsPanel;
 
+    [Header("Párbeszéd")]
+    [Tooltip("A párbeszéd panelje a HUD-on (a DialoguePanel objektum DialogueUI componente).")]
+    [SerializeField] private DialogueUI _dialogue;
+
     [Header("Jelenetek")]
     [Tooltip("A főmenü jelenetének neve, pontosan úgy, ahogy a Scene Listben szerepel.")]
     [SerializeField] private string _menuScene = "MainMenu";
@@ -65,6 +70,7 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
     private InputAction _pauseAction;
     private InputAction _inventoryAction;
     private Health _playerHealth;
+    private PlayerTalk _playerTalk;
     private GameState _state = GameState.Playing;
 
     public GameState State => _state;
@@ -80,6 +86,10 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
     {
         _playerHealth = player.GetComponent<Health>();
         _playerHealth.Died += PlayerHealth_Died;
+
+        _playerTalk = player.GetComponent<PlayerTalk>();
+        _playerTalk.Started += PlayerTalk_Started;
+        _dialogue.Finished += Dialogue_Finished;
     }
 
     private void Start()
@@ -88,6 +98,7 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         _gameOverPanel.SetActive(false);
         _inventoryPanel.gameObject.SetActive(false);
         _optionsPanel.gameObject.SetActive(false);
+        _dialogue.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -127,12 +138,13 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
     }
 
     /// <summary>
-    /// Bezárja a nyitott panelt, és folytatja a játékot. A szünetpanel Resume és a táskapanel Close gombja hívja.
+    /// Bezárja a nyitott panelt, és folytatja a játékot. A szünetpanel Resume és a táskapanel Close gombja hívja,
+    /// és így ér véget a beszélgetés is (az utolsó válasszal vagy az Esc billentyűvel).
     /// Vereség után nem csinál semmit: onnan csak a vereségpanel gombjai visznek tovább.
     /// </summary>
     public void Resume()
     {
-        if (_state == GameState.Paused || _state == GameState.Inventory)
+        if (_state == GameState.Paused || _state == GameState.Inventory || _state == GameState.Dialogue)
         {
             SetState(GameState.Playing);
         }
@@ -165,6 +177,23 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         SceneManager.LoadScene(_menuScene);
     }
 
+    private void PlayerTalk_Started(Npc npc)
+    {
+        // Beszélgetni csak játék közben lehet, és csak élő hőssel.
+        if (_state != GameState.Playing || _playerHealth.IsDead)
+        {
+            return;
+        }
+
+        SetState(GameState.Dialogue);
+        _dialogue.Show(npc, _playerTalk.gameObject);
+    }
+
+    private void Dialogue_Finished()
+    {
+        Resume();
+    }
+
     private void PlayerHealth_Died()
     {
         // Előbb lefut a halál mozdulata, csak utána áll meg a játék.
@@ -185,6 +214,7 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         _gameOverPanel.SetActive(_state == GameState.GameOver);
         _inventoryPanel.gameObject.SetActive(_state == GameState.Inventory);
         _optionsPanel.gameObject.SetActive(_state == GameState.Options);
+        _dialogue.gameObject.SetActive(_state == GameState.Dialogue);
 
         if (_state == GameState.Playing)
         {
@@ -250,6 +280,11 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         if (_playerHealth != null)
         {
             _playerHealth.Died -= PlayerHealth_Died;
+        }
+
+        if (_playerTalk != null)
+        {
+            _playerTalk.Started -= PlayerTalk_Started;
         }
     }
 }

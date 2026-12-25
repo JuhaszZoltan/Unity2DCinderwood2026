@@ -252,6 +252,7 @@ MonoBehaviour:
   _gameOverDelay: 1
   _inventoryPanel: {fileID: 3153358936732732408}
   _optionsPanel: {fileID: 3153358936732732409}
+  _dialogue: {fileID: 1998364114}
   _menuScene: MainMenu
   _uiSource: {fileID: 3153358936732732405}
   _pauseSound: {fileID: 8300000, guid: a108e6e7ef8f55d45826ca19c08c9ab7, type: 3}
@@ -296,6 +297,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsLoader
   _mixer: {fileID: 24100000, guid: fc10403eabc0a99428e28808f7a7e779, type: 2}
+--- !u!114 &1998364114 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 505918008703771074, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+  m_PrefabInstance: {fileID: 3153358936732732404}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e08aa175e5fbb824dad0ff4559febdf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueUI
 --- !u!1001 &3153358936732732404
 PrefabInstance:
   m_ObjectHideFlags: 0

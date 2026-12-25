@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 368d7f7c069d72b4cbf24c46ef4de390, type: 3}
+  m_Name: Ranger_Thanks
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
+  _speaker: Old Ranger
+  _text: My lantern! Come, stand in the light for a moment. And take these. I brewed them for bad days, but you will need them sooner than I do.
+  _choices:
+  - _label: Thank you.
+    _requiredItem: {fileID: 0}
+    _handsOver: 0
+    _next: {fileID: 0}

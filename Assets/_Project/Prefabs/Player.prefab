@@ -174,6 +174,7 @@ GameObject:
   - component: {fileID: 2778763880025445802}
   - component: {fileID: 3301098416559883446}
   - component: {fileID: 1052966552534702272}
+  - component: {fileID: 4826315148933857374}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -681,7 +682,7 @@ MonoBehaviour:
   _radius: 1.2
   _layers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 2049
 --- !u!114 &1052966552534702272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -694,6 +695,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dc7b15bd0feab044bbd87cccc5d9acc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSession
+--- !u!114 &4826315148933857374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8169554772404381063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dda5259656f3e1742bb7bdaceded8636, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerTalk
 --- !u!1 &8454688983164495163
 GameObject:
   m_ObjectHideFlags: 0

@@ -32,7 +32,10 @@
       productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
 
       // Enélkül a mentés az oldal újratöltésekor elvész.
-      autoSyncPersistentDataPath: true
+      autoSyncPersistentDataPath: true,
+
+      // A vászon a lap képpontjaival számol, nem a kijelzőével: nagyított, nagy felbontású kijelzőn ez a felénél is kevesebb képpont.
+      devicePixelRatio: 1
     };
 
     function showProgress(value) {

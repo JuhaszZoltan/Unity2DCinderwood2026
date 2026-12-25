@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 /// a Jump akcióra felfelé löki a hőst (csak talajról), a hőst a haladás irányába fordítja,
 /// és átadja az Animatornak, amit az a mozdulat kiválasztásához tudni akar (Speed, IsGrounded, VelocityY).
 /// A Knockback metódussal kívülről rövid időre elvehető tőle az irányítás (sérülés).
+/// Ha a talaj mozog alatta (mozgó platform), a hős vele megy.
 /// Eseménnyel jelzi az elrugaszkodást és a földet érést (például a hangoknak).
 /// Arra a GameObjectre való, amelyen a Rigidbody 2D, a Sprite Renderer és az Animator van;
 /// a sprite pivotja a talpnál legyen, mert a talajt a script a transform.position körül keresi.
@@ -38,6 +39,9 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Melyik layer számít talajnak (Ground).")]
     [SerializeField] private LayerMask _groundLayer;
 
+    [Tooltip("Aki ennél gyorsabban (unit/másodperc) emelkedik a talajhoz képest, az nem áll rajta: éppen átugrik egy egyirányú platformon.")]
+    [SerializeField] private float _maxRisingSpeed = 3f;
+
     private Rigidbody2D _rigidbody;
     private SpriteRenderer _spriteRenderer;
     private Animator _animator;
@@ -49,6 +53,12 @@ public class PlayerMovement : MonoBehaviour
 
     // A FixedUpdate frissíti a fizika állapotából.
     private bool _isGrounded;
+
+    // Annak a talajnak a sebessége, amelyen a hős áll vagy utoljára állt. Álló talajon nulla, mozgó platformon a platformé.
+    private Vector2 _groundVelocity;
+
+    // Igaz az elrugaszkodástól addig, amíg a hős felfelé tart. Csak ilyenkor lehet a gomb elengedésével rövidíteni az ugrást.
+    private bool _isJumping;
 
     // Visszaszámlálók másodpercben; amíg pozitívak, a hozzájuk tartozó feltétel teljesül.
     private float _coyoteTimer;
@@ -85,6 +95,7 @@ public class PlayerMovement : MonoBehaviour
     {
         _rigidbody.linearVelocity = velocity;
         _controlLockTimer = duration;
+        _isJumping = false;
     }
 
     // A bemenetet képkockánként olvassuk, hogy a játékos szándéka mindig friss legyen.
@@ -115,7 +126,8 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Változó magasságú ugrás: ha a gombot felfelé menet engedik el, az ugrás rövidebb lesz.
-        if (_jumpAction.WasReleasedThisFrame() && _rigidbody.linearVelocityY > 0f)
+        // Akit nem a saját ugrása visz felfelé (hanem például egy ugrasztó gomba), annál a gomb nem számít.
+        if (_jumpAction.WasReleasedThisFrame() && _isJumping)
         {
             _jumpCutRequested = true;
         }
@@ -131,7 +143,8 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // A tényleges sebességet adjuk át, nem a szándékot: a falnak feszülő hős így nem fut helyben.
-        _animator.SetFloat("Speed", Mathf.Abs(_rigidbody.linearVelocityX));
+        // A talajhoz képest számoljuk: aki csak áll a mozgó platformon, az nem fut.
+        _animator.SetFloat("Speed", Mathf.Abs(_rigidbody.linearVelocityX - _groundVelocity.x));
         _animator.SetBool("IsGrounded", _isGrounded);
         _animator.SetFloat("VelocityY", _rigidbody.linearVelocityY);
     }
@@ -139,9 +152,14 @@ public class PlayerMovement : MonoBehaviour
     // A Rigidbody 2D-t a fizika ütemében mozgatjuk.
     private void FixedUpdate()
     {
-        // Van-e Ground layerű collider a talp körüli téglalapban? (A pivot a talpnál van.)
         bool wasGrounded = _isGrounded;
-        _isGrounded = Physics2D.OverlapBox(transform.position, _groundCheckSize, 0f, _groundLayer) != null;
+        CheckGround();
+
+        // A felfelé tartó szakasz vége: innentől a hős esik, vagy talajon van.
+        if (_rigidbody.linearVelocityY <= 0f)
+        {
+            _isJumping = false;
+        }
 
         // Földet érés: az előző lépésben még a levegőben volt, most talajon áll.
         if (_isGrounded && !wasGrounded)
@@ -169,12 +187,14 @@ public class PlayerMovement : MonoBehaviour
 
         // Csak a vízszintes sebességet írjuk; a függőleges a gravitációé és az ugrásé.
         // Sebességet adunk meg (unit/másodperc), ezért itt nincs szorzás az eltelt idővel.
-        _rigidbody.linearVelocityX = _moveInput * _moveSpeed;
+        // A futás a talajhoz képest értendő, ezért hozzáadjuk a talaj sebességét: a mozgó platform így viszi magával a hőst.
+        _rigidbody.linearVelocityX = _moveInput * _moveSpeed + _groundVelocity.x;
 
         // Ugrás: ha nemrég nyomták le a gombot, ÉS a hős talajon áll (vagy csak most lépett le róla).
         if (_jumpBufferTimer > 0f && _coyoteTimer > 0f)
         {
             _rigidbody.linearVelocityY = _jumpVelocity;
+            _isJumping = true;
 
             // Mindkét számlálót lenullázzuk, különben a következő lépésben a hős újra ugrana.
             _jumpBufferTimer = 0f;
@@ -192,6 +212,36 @@ public class PlayerMovement : MonoBehaviour
             }
 
             _jumpCutRequested = false;
+            _isJumping = false;
+        }
+    }
+
+    // Megnézi, talajon áll-e a hős, és ha igen, milyen gyorsan mozog alatta a talaj.
+    private void CheckGround()
+    {
+        // Van-e Ground layerű collider a talp körüli téglalapban? (A pivot a talpnál van.)
+        Collider2D ground = Physics2D.OverlapBox(transform.position, _groundCheckSize, 0f, _groundLayer);
+
+        if (ground == null)
+        {
+            _isGrounded = false;
+            return;
+        }
+
+        Vector2 velocity = Vector2.zero;
+
+        if (ground.attachedRigidbody != null)
+        {
+            velocity = ground.attachedRigidbody.linearVelocity;
+        }
+
+        // Aki alulról éppen átugrik egy egyirányú platformon, annak a talpa beleér a platformba, de nem áll rajta.
+        _isGrounded = _rigidbody.linearVelocityY - velocity.y < _maxRisingSpeed;
+
+        // A levegőben az utolsó érték marad érvényben: aki a platformról ugrik el, megtartja a lendületét.
+        if (_isGrounded)
+        {
+            _groundVelocity = velocity;
         }
     }
 

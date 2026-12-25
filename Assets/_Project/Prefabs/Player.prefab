@@ -363,6 +363,7 @@ MonoBehaviour:
   _groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  _maxRisingSpeed: 3
 --- !u!114 &5124378145313334487
 MonoBehaviour:
   m_ObjectHideFlags: 0

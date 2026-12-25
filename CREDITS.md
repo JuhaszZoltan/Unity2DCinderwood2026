@@ -16,4 +16,5 @@
 | Ability icons (staff strike, firebolt, ember burst), ember | own work | – | – |
 | Item icons (health potion, mana potion, iron key), coin, gate | own work | – | – |
 | Rune shard, exit portal, portal glow | own work | – | – |
+| Bridge plank and post, trapdoor, moving platform, swinging log, bounce mushroom | own work | – | – |
 | Liberation Sans (font, part of TextMesh Pro Essentials) | Red Hat, Inc.; Google Corporation | imported with Unity's TextMesh Pro; licence text in `Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt` | SIL Open Font License 1.1 |

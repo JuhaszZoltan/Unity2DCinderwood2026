@@ -177,6 +177,7 @@ GameObject:
   - component: {fileID: 4826315148933857374}
   - component: {fileID: 1574712224148710164}
   - component: {fileID: 669703689268775201}
+  - component: {fileID: 3649965367257816520}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -777,6 +778,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScreenShake
   _force: 1
   _onStart: 0
+--- !u!114 &3649965367257816520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8169554772404381063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cee1181ce3b86c4fb23daba7114ca0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCrouch
+  _height: 1.3
+  _crouchSpeed: 0.4
+  _minDownInput: 0.6
+  _ceilingLayer:
+    serializedVersion: 2
+    m_Bits: 9
 --- !u!1 &8454688983164495163
 GameObject:
   m_ObjectHideFlags: 0

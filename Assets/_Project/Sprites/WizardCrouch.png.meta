@@ -1,0 +1,640 @@
+fileFormatVersion: 2
+guid: 2d26f93d4e99deb49bfa6a95daa69d94
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6287482372781992732
+    second: WizardCrouch_0
+  - first:
+      213: -7742437940834183150
+    second: WizardCrouch_1
+  - first:
+      213: 3555880457594627067
+    second: WizardCrouch_2
+  - first:
+      213: -7515031477496950497
+    second: WizardCrouch_3
+  - first:
+      213: 2031856650631939525
+    second: WizardCrouch_4
+  - first:
+      213: -1057294228546176325
+    second: WizardCrouch_5
+  - first:
+      213: -5688464153150648068
+    second: WizardCrouch_6
+  - first:
+      213: 1647545810696647163
+    second: WizardCrouch_7
+  - first:
+      213: 5348079666099368135
+    second: WizardCrouch_8
+  - first:
+      213: -2584864544721690093
+    second: WizardCrouch_9
+  - first:
+      213: 1730609902545883854
+    second: WizardCrouch_10
+  - first:
+      213: -5135572855881433540
+    second: WizardCrouch_11
+  - first:
+      213: -3997486064613523519
+    second: WizardCrouch_12
+  - first:
+      213: -819859534005694225
+    second: WizardCrouch_13
+  - first:
+      213: -4077444990458239313
+    second: WizardCrouch_14
+  - first:
+      213: 3260988997657907102
+    second: WizardCrouch_15
+  - first:
+      213: -5222834620550653646
+    second: WizardCrouch_16
+  - first:
+      213: -2901636339368465417
+    second: WizardCrouch_17
+  - first:
+      213: 5546938566833275537
+    second: WizardCrouch_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WizardCrouch_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 380
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78e01755271a7274182e7491567c858c
+      internalID: -6287482372781992732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_1
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 380
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c19d326100e99a4980c230d2175b02e
+      internalID: -7742437940834183150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_2
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 380
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39ec737f85f48cd4abc705c7ee6c846d
+      internalID: 3555880457594627067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_3
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 380
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1222ab9ed7a159b45ad7a4387e47c6f5
+      internalID: -7515031477496950497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_4
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 380
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c60afa0dad81f4469e738997e3a372b
+      internalID: 2031856650631939525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_5
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 380
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8f436514bcfd9c4fa1049ad4330221d
+      internalID: -1057294228546176325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_6
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 380
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed363ea065e0d6743ac3387cbe11dd71
+      internalID: -5688464153150648068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_7
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 380
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5143e60fb32133f4a963f46d2455fc6f
+      internalID: 1647545810696647163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 190
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a48adbdf58b7df24c8012991a69bbd8d
+      internalID: 5348079666099368135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_9
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 190
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d51d330080b4bd49a86da4c366b5405
+      internalID: -2584864544721690093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_10
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 190
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67450e3400ddba5439d0e7133b85f99f
+      internalID: 1730609902545883854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_11
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 190
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 893d81fd21ec7dd46ac909170cc3ae89
+      internalID: -5135572855881433540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_12
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 190
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4be57a2b34e7bb74b926c0ee892c88be
+      internalID: -3997486064613523519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_13
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 190
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9275a20dbec21d54fbd2052d35316321
+      internalID: -819859534005694225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_14
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 190
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8123e39a7ff95634e86db127cf968f6c
+      internalID: -4077444990458239313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_15
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 190
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 011c67e1bbea41442a4396e868543d27
+      internalID: 3260988997657907102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e819bf59cee2bf745ac80735e137dd31
+      internalID: -5222834620550653646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_17
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 0
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3f220ab3d0ba0a4791d1310bfd5a1b1
+      internalID: -2901636339368465417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WizardCrouch_18
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 0
+        width: 231
+        height: 190
+      alignment: 9
+      pivot: {x: 0.45887446, y: 0.25789472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e4018ec07bca4048ae5968b078f9bd3
+      internalID: 5546938566833275537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 109647b1376267d408f42cc0e14f1310
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WizardCrouch_0: -6287482372781992732
+      WizardCrouch_1: -7742437940834183150
+      WizardCrouch_10: 1730609902545883854
+      WizardCrouch_11: -5135572855881433540
+      WizardCrouch_12: -3997486064613523519
+      WizardCrouch_13: -819859534005694225
+      WizardCrouch_14: -4077444990458239313
+      WizardCrouch_15: 3260988997657907102
+      WizardCrouch_16: -5222834620550653646
+      WizardCrouch_17: -2901636339368465417
+      WizardCrouch_18: 5546938566833275537
+      WizardCrouch_2: 3555880457594627067
+      WizardCrouch_3: -7515031477496950497
+      WizardCrouch_4: 2031856650631939525
+      WizardCrouch_5: -1057294228546176325
+      WizardCrouch_6: -5688464153150648068
+      WizardCrouch_7: 1647545810696647163
+      WizardCrouch_8: 5348079666099368135
+      WizardCrouch_9: -2584864544721690093
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

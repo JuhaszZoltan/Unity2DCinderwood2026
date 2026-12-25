@@ -15,6 +15,7 @@ public abstract class HeroAction : MonoBehaviour
 
     private SpriteRenderer _spriteRenderer;
     private Animator _animator;
+    private PlayerCrouch _crouch;
 
     protected Animator Animator => _animator;
 
@@ -38,6 +39,7 @@ public abstract class HeroAction : MonoBehaviour
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
+        _crouch = GetComponent<PlayerCrouch>();
     }
 
     // Igaz, ha a hős éppen szabad: nem üt, nem varázsol, és nem most kapott találatot.
@@ -48,11 +50,19 @@ public abstract class HeroAction : MonoBehaviour
     }
 
     // Egy pont a hős előtt, világkoordinátában: az eltolás a talpához képest értendő, és arra tükröződik, amerre néz.
+    // Guggolva annyival van lejjebb, amennyivel a hős alacsonyabb: így minden támadás lejjebbről indul.
     protected Vector2 GetFrontPoint(Vector2 offset)
     {
         Vector2 point = transform.position;
         point.x += Direction * offset.x;
         point.y += offset.y;
+
+        // A szerkesztőben (Play mód nélkül) az Awake még nem futott le, ott a hős áll.
+        if (_crouch != null)
+        {
+            point.y -= _crouch.HeightLoss;
+        }
+
         return point;
     }
 

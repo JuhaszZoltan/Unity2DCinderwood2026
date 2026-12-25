@@ -8,12 +8,14 @@ using UnityEngine.InputSystem;
 /// a Jump akcióra felfelé löki a hőst (csak talajról), a hőst a haladás irányába fordítja,
 /// és átadja az Animatornak, amit az a mozdulat kiválasztásához tudni akar (Speed, IsGrounded, VelocityY).
 /// A Push metódussal kívülről rövid időre elvehető tőle az irányítás (sérülés, vetődés).
+/// A guggolásról a PlayerCrouch dönt: guggolva a hős lassabb, és csak onnan ugorhat el, ahol fel is tud állni.
 /// Ha a talaj mozog alatta (mozgó platform, lengő rönk), a hős vele megy.
 /// Eseménnyel jelzi az elrugaszkodást és a földet érést (például a hangoknak).
 /// Arra a GameObjectre való, amelyen a Rigidbody 2D, a Sprite Renderer és az Animator van;
 /// a sprite pivotja a talpnál legyen, mert a talajt a script a transform.position körül keresi.
 /// A projektszintű Input System-akciókra (InputSystem_Actions) támaszkodik.
 /// </summary>
+[RequireComponent(typeof(PlayerCrouch))]
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Futás")]
@@ -46,6 +48,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D _rigidbody;
     private SpriteRenderer _spriteRenderer;
     private Animator _animator;
+    private PlayerCrouch _crouch;
     private InputAction _moveAction;
     private InputAction _jumpAction;
 
@@ -95,6 +98,7 @@ public class PlayerMovement : MonoBehaviour
         _rigidbody = GetComponent<Rigidbody2D>();
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
+        _crouch = GetComponent<PlayerCrouch>();
         _moveAction = InputSystem.actions.FindAction("Move");
         _jumpAction = InputSystem.actions.FindAction("Jump");
 
@@ -180,6 +184,7 @@ public class PlayerMovement : MonoBehaviour
     {
         bool wasGrounded = _isGrounded;
         CheckGround();
+        _crouch.Refresh(_isGrounded);
 
         // A felfelé tartó szakasz vége: innentől a hős esik, vagy talajon van.
         if (_rigidbody.linearVelocityY <= 0f)
@@ -218,13 +223,15 @@ public class PlayerMovement : MonoBehaviour
 
         if (_isGrounded)
         {
-            speed *= GroundSpeedFactor;
+            // Két lassító van, és egyik sem tud a másikról: az íj és a guggolás. A szorzatukban mindkettő benne van.
+            speed *= GroundSpeedFactor * _crouch.SpeedFactor;
         }
 
         _rigidbody.linearVelocityX = _moveInput * speed + _groundVelocity.x;
 
-        // Ugrás: ha nemrég nyomták le a gombot, ÉS a hős talajon áll (vagy csak most lépett le róla).
-        if (_jumpBufferTimer > 0f && _coyoteTimer > 0f)
+        // Ugrás: ha nemrég nyomták le a gombot, ÉS a hős talajon áll (vagy csak most lépett le róla),
+        // ÉS van hely a feje fölött.
+        if (_jumpBufferTimer > 0f && _coyoteTimer > 0f && _crouch.CanStand())
         {
             _rigidbody.linearVelocityY = _jumpVelocity;
             _isJumping = true;

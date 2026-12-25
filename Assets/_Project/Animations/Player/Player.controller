@@ -366,6 +366,25 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!1107 &-2643425651935921812
+AnimatorStateMachine:
+  serializedVersion: 7
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Crouch Actions
+  m_ChildStates: []
+  m_ChildStateMachines: []
+  m_AnyStateTransitions: []
+  m_EntryTransitions: []
+  m_StateMachineTransitions: {}
+  m_StateMachineBehaviours: []
+  m_AnyStatePosition: {x: 50, y: 20, z: 0}
+  m_EntryPosition: {x: 50, y: 120, z: 0}
+  m_ExitPosition: {x: 800, y: 120, z: 0}
+  m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
+  m_DefaultState: {fileID: 0}
 --- !u!1102 &-2522669566307001372
 AnimatorState:
   serializedVersion: 6
@@ -421,6 +440,25 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
+--- !u!1107 &-1966054889993279201
+AnimatorStateMachine:
+  serializedVersion: 7
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Crouch
+  m_ChildStates: []
+  m_ChildStateMachines: []
+  m_AnyStateTransitions: []
+  m_EntryTransitions: []
+  m_StateMachineTransitions: {}
+  m_StateMachineBehaviours: []
+  m_AnyStatePosition: {x: 50, y: 20, z: 0}
+  m_EntryPosition: {x: 50, y: 120, z: 0}
+  m_ExitPosition: {x: 800, y: 120, z: 0}
+  m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
+  m_DefaultState: {fileID: 0}
 --- !u!1101 &-1236975782433772260
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -556,6 +594,60 @@ AnimatorController:
     m_BlendingMode: 0
     m_SyncedLayerIndex: -1
     m_DefaultWeight: 1
+    m_IKPass: 0
+    m_SyncedLayerAffectsTiming: 0
+    m_Controller: {fileID: 9100000}
+  - serializedVersion: 5
+    m_Name: Crouch
+    m_StateMachine: {fileID: -1966054889993279201}
+    m_Mask: {fileID: 0}
+    m_Motions:
+    - serializedVersion: 2
+      m_State: {fileID: 3169741280307471714}
+      m_Motion: {fileID: 7400000, guid: d5695878d29a6a24098350ae119bb2dd, type: 2}
+    - serializedVersion: 2
+      m_State: {fileID: 1800478828972916307}
+      m_Motion: {fileID: 7400000, guid: b68af5407bbf9a240af07b7e2a3905a7, type: 2}
+    m_Behaviours: []
+    m_BlendingMode: 0
+    m_SyncedLayerIndex: 0
+    m_DefaultWeight: 0
+    m_IKPass: 0
+    m_SyncedLayerAffectsTiming: 0
+    m_Controller: {fileID: 9100000}
+  - serializedVersion: 5
+    m_Name: Crouch Actions
+    m_StateMachine: {fileID: -2643425651935921812}
+    m_Mask: {fileID: 0}
+    m_Motions:
+    - serializedVersion: 2
+      m_State: {fileID: 7712883156464535991}
+      m_Motion: {fileID: 7400000, guid: 804918a1c80affa46b9e96fb71db7e9b, type: 2}
+    - serializedVersion: 2
+      m_State: {fileID: -2522669566307001372}
+      m_Motion: {fileID: 7400000, guid: 804918a1c80affa46b9e96fb71db7e9b, type: 2}
+    - serializedVersion: 2
+      m_State: {fileID: 1904354305585625978}
+      m_Motion: {fileID: 7400000, guid: 804918a1c80affa46b9e96fb71db7e9b, type: 2}
+    - serializedVersion: 2
+      m_State: {fileID: -6175495577408762301}
+      m_Motion: {fileID: 7400000, guid: 2712c28a9a8b0ba419fdf4a29f547951, type: 2}
+    - serializedVersion: 2
+      m_State: {fileID: -3500698205445132243}
+      m_Motion: {fileID: 7400000, guid: 2411943413e40e64193b1109d3868294, type: 2}
+    - serializedVersion: 2
+      m_State: {fileID: -4506865791129249133}
+      m_Motion: {fileID: 7400000, guid: 75e551a3d472b014daf9095d0782b019, type: 2}
+    - serializedVersion: 2
+      m_State: {fileID: -7852084989307253345}
+      m_Motion: {fileID: 7400000, guid: f6845a2bc0e7e8d419932ccd34244a9d, type: 2}
+    - serializedVersion: 2
+      m_State: {fileID: 4290509924689552115}
+      m_Motion: {fileID: 7400000, guid: fb3ced2a543a3a882418c08c8a8695e7, type: 2}
+    m_Behaviours: []
+    m_BlendingMode: 0
+    m_SyncedLayerIndex: 1
+    m_DefaultWeight: 0
     m_IKPass: 0
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}

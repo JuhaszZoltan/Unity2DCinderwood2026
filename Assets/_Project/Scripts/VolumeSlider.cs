@@ -12,7 +12,7 @@ public class VolumeSlider : MonoBehaviour
     [Tooltip("A játék hangkeverője (MainMixer).")]
     [SerializeField] private AudioMixer _mixer;
 
-    [Tooltip("A keverő felkínált paraméterének neve: MusicVolume vagy SoundVolume.")]
+    [Tooltip("A keverő kitett paraméterének neve: MusicVolume vagy SoundVolume.")]
     [SerializeField] private string _parameter = GameSettings.MusicVolume;
 
     [Tooltip("A sor csúszkája (0 és 1 között).")]

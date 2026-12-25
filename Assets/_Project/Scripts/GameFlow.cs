@@ -178,6 +178,7 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
 
     private void SetState(GameState state)
     {
+        GameState previous = _state;
         _state = state;
 
         _pausePanel.SetActive(_state == GameState.Paused);
@@ -206,7 +207,12 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         if (_state == GameState.Paused)
         {
             _firstButton.Select();
-            PlaySound(_pauseSound);
+
+            // A beállításokból visszalépve ne szóljon újra: a játék már eddig is állt.
+            if (previous == GameState.Playing)
+            {
+                PlaySound(_pauseSound);
+            }
         }
         else if (_state == GameState.GameOver)
         {

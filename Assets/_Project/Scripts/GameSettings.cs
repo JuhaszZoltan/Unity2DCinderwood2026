@@ -8,10 +8,10 @@ using UnityEngine.InputSystem;
 /// </summary>
 public static class GameSettings
 {
-    /// <summary>A keverő (MainMixer) felkínált paramétere, és egyben a mentés kulcsa.</summary>
+    /// <summary>A keverő (MainMixer) kitett paramétere, és egyben a mentés kulcsa.</summary>
     public const string MusicVolume = "MusicVolume";
 
-    /// <summary>A keverő (MainMixer) felkínált paramétere, és egyben a mentés kulcsa.</summary>
+    /// <summary>A keverő (MainMixer) kitett paramétere, és egyben a mentés kulcsa.</summary>
     public const string SoundVolume = "SoundVolume";
 
     private const string BindingsKey = "Bindings";

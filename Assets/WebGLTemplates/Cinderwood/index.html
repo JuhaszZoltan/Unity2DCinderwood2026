@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: #0b1416; color: #f5b342; font-family: sans-serif; }
+    body { display: flex; align-items: center; justify-content: center; }
+
+    /* A kép mindig 16 : 9, és akkora, amekkora elfér az ablakban. */
+    .game { width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); }
+
+    .loading { position: fixed; bottom: 15vh; width: 40vw; height: 8px; background: #24343a; }
+    .bar { width: 0; height: 100%; background: #f5b342; }
+  </style>
+</head>
+<body>
+  <canvas class="game" id="game" tabindex="-1"></canvas>
+  <div class="loading"><div class="bar"></div></div>
+
+  <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+  <script>
+    // A háromszoros kapcsos zárójelek helyére a Unity írja be a fájlok nevét és a Player Settings értékeit.
+    const config = {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "{{{ COMPANY_NAME }}}",
+      productName: "{{{ PRODUCT_NAME }}}",
+      productVersion: "{{{ PRODUCT_VERSION }}}",
+
+      // Enélkül a mentés az oldal újratöltésekor elvész.
+      autoSyncPersistentDataPath: true
+    };
+
+    function showProgress(value) {
+      document.querySelector(".bar").style.width = value * 100 + "%";
+    }
+
+    function hideLoading() {
+      document.querySelector(".loading").remove();
+    }
+
+    function showError(message) {
+      document.body.textContent = message;
+    }
+
+    createUnityInstance(document.getElementById("game"), config, showProgress)
+      .then(hideLoading)
+      .catch(showError);
+  </script>
+</body>
+</html>

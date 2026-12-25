@@ -1598,8 +1598,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 10}
-  m_SizeDelta: {x: 1500, y: 680}
+  m_AnchoredPosition: {x: 0, y: -10}
+  m_SizeDelta: {x: 1500, y: 760}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &578013390
 MonoBehaviour:
@@ -1621,7 +1621,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Cinderwood is the sample game of the course notes\n\"Unity 2D j\xE1t\xE9kfejleszt\xE9s\".\n\nART\nWoods Tileset and Background by karsiori (CC0)\nWizard Pack by LuizMelo (CC0)\nMonsters Creatures Fantasy by LuizMelo (CC0)\nSideview Trees Platformer (Tree Set #1) by hernandack (CC BY 3.0)\nopengameart.org/content/sideview-trees-platformer\nEnviroment decorations by CDmir (CC0)\nWooded Crate by GrumpyDiamond (CC0)\nIcons, items, gate, portal, teleport stone, goblin hut: own work\n\nAUDIO\nRPG Audio, Digital Audio, Interface Sounds by Kenney (CC0)\nCalm Track by pmiller (CC0)\n\nFONT\nLiberation Sans (SIL Open Font License 1.1)\n\nSources and links: CREDITS.md in the project repository."
+  m_text: "Cinderwood is the sample game of the course notes\n\"Unity 2D j\xE1t\xE9kfejleszt\xE9s\".\n\nART\nWoods Tileset and Background by karsiori (CC0)\nGothicVania Church Pack by ansimuz (CC0)\nWizard Pack, Fantasy Warrior, Monsters Creatures Fantasy, Evil Wizard 2, Evil Wizard 3 by LuizMelo (CC0)\nSideview Trees Platformer (Tree Set #1) by hernandack (CC BY 3.0)\nopengameart.org/content/sideview-trees-platformer\nEnviroment decorations by CDmir (CC0)\nWooded Crate by GrumpyDiamond (CC0)\nIcons, items, gates, portal, beacon, ranger, lanterns, goblin hut: own work\n\nAUDIO\nRPG Audio, Digital Audio, Interface Sounds, Impact Sounds, Music Jingles by Kenney (CC0)\nCalm Track by pmiller (CC0)\nCastle Cellar by Bobjt (CC0)\nBoss Battle Loop by Pro Sensory (CC0)\n\nFONT\nLiberation Sans (SIL Open Font License 1.1)\n\nSources and links: CREDITS.md in the project repository."
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1648,8 +1648,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28
-  m_fontSizeBase: 28
+  m_fontSize: 24
+  m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

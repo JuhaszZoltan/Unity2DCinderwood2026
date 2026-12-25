@@ -226,7 +226,8 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
 
     private void StopTime(float seconds)
     {
-        if (_state != GameState.Playing)
+        // A nulla: kikapcsolva. A várakozás nulla másodpercnél is kivárna egy képkockát, az pedig lassítva menne.
+        if (_state != GameState.Playing || seconds <= 0f)
         {
             return;
         }

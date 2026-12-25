@@ -1,0 +1,2304 @@
+fileFormatVersion: 2
+guid: 3140da12f57a0e34cbfdec366d04ab23
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -670587337042990656
+    second: TowerHall_0
+  - first:
+      213: -3867420529027873033
+    second: TowerHall_1
+  - first:
+      213: 422262320427439850
+    second: TowerHall_2
+  - first:
+      213: 4376839886720541134
+    second: TowerHall_3
+  - first:
+      213: 9002399136453142928
+    second: TowerHall_4
+  - first:
+      213: -607772521770038443
+    second: TowerHall_5
+  - first:
+      213: 2567701414851156996
+    second: TowerHall_6
+  - first:
+      213: -1430869164363140363
+    second: TowerHall_7
+  - first:
+      213: -834291525613988942
+    second: TowerHall_8
+  - first:
+      213: -7288250496262949728
+    second: TowerHall_9
+  - first:
+      213: -1251110681855805550
+    second: TowerHall_10
+  - first:
+      213: -3120800285705690254
+    second: TowerHall_11
+  - first:
+      213: -3976067269188832811
+    second: TowerHall_12
+  - first:
+      213: -8009765094573072186
+    second: TowerHall_13
+  - first:
+      213: 4727924306243733138
+    second: TowerHall_14
+  - first:
+      213: -804830945360775052
+    second: TowerHall_15
+  - first:
+      213: 4904683904813401713
+    second: TowerHall_16
+  - first:
+      213: -6416355188667896799
+    second: TowerHall_17
+  - first:
+      213: 8028969826663315423
+    second: TowerHall_18
+  - first:
+      213: 8811354158767912137
+    second: TowerHall_19
+  - first:
+      213: -738103211224734256
+    second: TowerHall_20
+  - first:
+      213: 4827476302702633915
+    second: TowerHall_21
+  - first:
+      213: 930044012470293106
+    second: TowerHall_22
+  - first:
+      213: 81786512181790230
+    second: TowerHall_23
+  - first:
+      213: -6395824614817274466
+    second: TowerHall_24
+  - first:
+      213: 8569747788686420088
+    second: TowerHall_25
+  - first:
+      213: -8405562966539840457
+    second: TowerHall_26
+  - first:
+      213: -2336067784591119678
+    second: TowerHall_27
+  - first:
+      213: 8815777707025542996
+    second: TowerHall_28
+  - first:
+      213: 5579923126437359609
+    second: TowerHall_29
+  - first:
+      213: -5579415175412506688
+    second: TowerHall_30
+  - first:
+      213: 8182858350832780986
+    second: TowerHall_31
+  - first:
+      213: 2118346041643328106
+    second: TowerHall_32
+  - first:
+      213: -1996900905131804648
+    second: TowerHall_33
+  - first:
+      213: -4596548195996716594
+    second: TowerHall_34
+  - first:
+      213: -4468394712945997963
+    second: TowerHall_35
+  - first:
+      213: 4221149000289090679
+    second: TowerHall_36
+  - first:
+      213: 8662754968270232940
+    second: TowerHall_37
+  - first:
+      213: 5979369759699010451
+    second: TowerHall_38
+  - first:
+      213: 3732920323384423456
+    second: TowerHall_39
+  - first:
+      213: -2077086713956310450
+    second: TowerHall_40
+  - first:
+      213: -6923943300058940015
+    second: TowerHall_41
+  - first:
+      213: 3082884771667074239
+    second: TowerHall_42
+  - first:
+      213: -7737180985096152134
+    second: TowerHall_43
+  - first:
+      213: 3864114879783436111
+    second: TowerHall_44
+  - first:
+      213: 5899805737115869188
+    second: TowerHall_45
+  - first:
+      213: -5001478002281000276
+    second: TowerHall_46
+  - first:
+      213: 5874194872492657129
+    second: TowerHall_47
+  - first:
+      213: 1543945384335662277
+    second: TowerHall_48
+  - first:
+      213: -5395035273956522722
+    second: TowerHall_49
+  - first:
+      213: -5870302779493476340
+    second: TowerHall_50
+  - first:
+      213: -7196244707113317729
+    second: TowerHall_51
+  - first:
+      213: 8045818818156522714
+    second: TowerHall_52
+  - first:
+      213: 3648582151184539205
+    second: TowerHall_53
+  - first:
+      213: 5691758874212296866
+    second: TowerHall_54
+  - first:
+      213: -2320997627628670683
+    second: TowerHall_55
+  - first:
+      213: -7414682755439304101
+    second: TowerHall_56
+  - first:
+      213: -7810529080211654209
+    second: TowerHall_57
+  - first:
+      213: -2542777582513510420
+    second: TowerHall_58
+  - first:
+      213: 4575578744554066359
+    second: TowerHall_59
+  - first:
+      213: 6431796715263321515
+    second: TowerHall_60
+  - first:
+      213: -1390276319093543611
+    second: TowerHall_61
+  - first:
+      213: -5133065116439978317
+    second: TowerHall_62
+  - first:
+      213: 5552505510066589265
+    second: TowerHall_63
+  - first:
+      213: 3512453404333356626
+    second: TowerHall_64
+  - first:
+      213: 2587449397495465579
+    second: TowerHall_65
+  - first:
+      213: 6310759081746250747
+    second: TowerHall_66
+  - first:
+      213: -7750752820111447181
+    second: TowerHall_67
+  - first:
+      213: 2524445461620568084
+    second: TowerHall_68
+  - first:
+      213: 738095820983632196
+    second: TowerHall_69
+  - first:
+      213: -2362980103488751882
+    second: TowerHall_70
+  - first:
+      213: -4429190072241967878
+    second: TowerHall_71
+  - first:
+      213: 4826018404659603728
+    second: TowerHall_72
+  - first:
+      213: 155132837956855069
+    second: TowerHall_73
+  - first:
+      213: -1949661105023293415
+    second: TowerHall_74
+  - first:
+      213: 2794666580662078803
+    second: TowerHall_75
+  - first:
+      213: -3526230464763335448
+    second: TowerHall_76
+  - first:
+      213: 5184851615563872031
+    second: TowerHall_77
+  - first:
+      213: -1980248396601311338
+    second: TowerHall_78
+  - first:
+      213: 7680904375369440875
+    second: TowerHall_79
+  - first:
+      213: 1093024713803093078
+    second: TowerHall_80
+  - first:
+      213: 7183554645948333146
+    second: TowerHall_81
+  - first:
+      213: -8211968472526317930
+    second: TowerHall_82
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TowerHall_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 42
+        width: 123
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c96da0be5891b6f0800000000000000
+      internalID: -670587337042990656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 102
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f68d32f489245ac0800000000000000
+      internalID: -3867420529027873033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_2
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 105
+        width: 25
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae61c1bd75d2cd500800000000000000
+      internalID: 422262320427439850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_3
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 114
+        width: 30
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec12dbeffa8adbc30800000000000000
+      internalID: 4376839886720541134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_4
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 105
+        width: 34
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099a29e5152feec70800000000000000
+      internalID: 9002399136453142928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_5
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 93
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55b47af8c12c097f0800000000000000
+      internalID: -607772521770038443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_6
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 92
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c987125de42a320800000000000000
+      internalID: 2567701414851156996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_7
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 90
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f2331a7318842ce0800000000000000
+      internalID: -1430869164363140363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_8
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 90
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b3d8a817400c64f0800000000000000
+      internalID: -834291525613988942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_9
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 94
+        width: 25
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4be28d9ceeada90800000000000000
+      internalID: -7288250496262949728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_10
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 61
+        width: 25
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297b949a67923aee0800000000000000
+      internalID: -1251110681855805550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_11
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 97
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2732393cca0b0b4d0800000000000000
+      internalID: -3120800285705690254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_12
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 94
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d131f082eb22d8c0800000000000000
+      internalID: -3976067269188832811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_13
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 94
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c026a3851997d090800000000000000
+      internalID: -8009765094573072186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_14
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 94
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 296c79e5b16fc9140800000000000000
+      internalID: 4727924306243733138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_15
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 79
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4787785f48aa4d4f0800000000000000
+      internalID: -804830945360775052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_16
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 79
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1768af97600f01440800000000000000
+      internalID: 4904683904813401713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_17
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 79
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c27b283f684f6a0800000000000000
+      internalID: -6416355188667896799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_18
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 78
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7b89e9481ac6f60800000000000000
+      internalID: 8028969826663315423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_19
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 79
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4b58f3ce7384a70800000000000000
+      internalID: 8811354158767912137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_20
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 79
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d5ef5f3a0bb1c5f0800000000000000
+      internalID: -738103211224734256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_21
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 11
+        width: 80
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb3e438ce14aef240800000000000000
+      internalID: 4827476302702633915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_22
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 83
+        width: 25
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27255cc0a1e28ec00800000000000000
+      internalID: 930044012470293106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_23
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 83
+        width: 28
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61683064660922100800000000000000
+      internalID: 81786512181790230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_24
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 73
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95ed1c36677d37a0800000000000000
+      internalID: -6395824614817274466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_25
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 72
+        width: 24
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 878e757953cdde670800000000000000
+      internalID: 8569747788686420088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_26
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 83
+        width: 24
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734d63a3401795b80800000000000000
+      internalID: -8405562966539840457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_27
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 74
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca66381abe949fd0800000000000000
+      internalID: -2336067784591119678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_28
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 54
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45fa016dd1fe75a70800000000000000
+      internalID: 8815777707025542996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_29
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 68
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff2941158edf6d40800000000000000
+      internalID: 5579923126437359609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_30
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 52
+        width: 37
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf1d1f757fe192b0800000000000000
+      internalID: -5579415175412506688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_31
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 55
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab60ab0c05a5f8170800000000000000
+      internalID: 8182858350832780986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_32
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 69
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a62618b5080e56d10800000000000000
+      internalID: 2118346041643328106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_33
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 57
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81876f1f4359944e0800000000000000
+      internalID: -1996900905131804648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_34
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 57
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec137a0f4c7c530c0800000000000000
+      internalID: -4596548195996716594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_35
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 68
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577ce92eea21df1c0800000000000000
+      internalID: -4468394712945997963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_36
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 66
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77cf932b6a8849a30800000000000000
+      internalID: 4221149000289090679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_37
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 66
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d5ff31fb9483870800000000000000
+      internalID: 8662754968270232940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_38
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 43
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 393829bcd1dfaf250800000000000000
+      internalID: 5979369759699010451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_39
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 44
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0243a2a914ffdc330800000000000000
+      internalID: 3732920323384423456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_40
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 44
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4263f673a4bc23e0800000000000000
+      internalID: -2077086713956310450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_41
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 58
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19d7a03d04639ef90800000000000000
+      internalID: -6923943300058940015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_42
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 31
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc5da2bd5b98ca20800000000000000
+      internalID: 3082884771667074239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_43
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 42
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abbdf6c23e200a490800000000000000
+      internalID: -7737180985096152134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_44
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 42
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4ffacc920810a530800000000000000
+      internalID: 3864114879783436111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_45
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 42
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4006a943f0250e150800000000000000
+      internalID: 5899805737115869188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_46
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 36
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca25c12814e279ab0800000000000000
+      internalID: -5001478002281000276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_47
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 35
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e9885c1d15558150800000000000000
+      internalID: 5874194872492657129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_48
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 15
+        width: 14
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc5ee995223d6510800000000000000
+      internalID: 1543945384335662277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_49
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 18
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e158e11a00cf025b0800000000000000
+      internalID: -5395035273956522722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_50
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 27
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c089d4869be788ea0800000000000000
+      internalID: -5870302779493476340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_51
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 30
+        width: 44
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ac9b3f09dc12c90800000000000000
+      internalID: -7196244707113317729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_52
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 44
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adc6f57269d78af60800000000000000
+      internalID: 8045818818156522714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_53
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 37
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e5f2fa22e52a230800000000000000
+      internalID: 3648582151184539205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_54
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 37
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a8e9943a803dfe40800000000000000
+      internalID: 5691758874212296866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_55
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 44
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5213ba074f82acfd0800000000000000
+      internalID: -2320997627628670683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_56
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 37
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5263df8151c91990800000000000000
+      internalID: -7414682755439304101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_57
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 38
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb9302afe2d6b9390800000000000000
+      internalID: -7810529080211654209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_58
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 29
+        width: 31
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce7a47bc24d36bcd0800000000000000
+      internalID: -2542777582513510420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_59
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 29
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b119fe20a8bf7f30800000000000000
+      internalID: 4575578744554066359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_60
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 14
+        width: 36
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba56bc01905524950800000000000000
+      internalID: 6431796715263321515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_61
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 29
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54daac4cd0fb4bce0800000000000000
+      internalID: -1390276319093543611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_62
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 29
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be55a50970b3c8b0800000000000000
+      internalID: -5133065116439978317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_63
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 23
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e0becc7567e0d40800000000000000
+      internalID: 5552505510066589265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_64
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 2
+        width: 23
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 256b66fe2cdbeb030800000000000000
+      internalID: 3512453404333356626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_65
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 18
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b660404a48778e320800000000000000
+      internalID: 2587449397495465579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_66
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 15
+        width: 26
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfb3e82f2f1549750800000000000000
+      internalID: 6310759081746250747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_67
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 33
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b6667106bcf6490800000000000000
+      internalID: -7750752820111447181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_68
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 27
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 410bdb2b5c1a80320800000000000000
+      internalID: 2524445461620568084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_69
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 27
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4410ee31d3e3e3a00800000000000000
+      internalID: 738095820983632196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_70
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 28
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f6bc309d12053fd0800000000000000
+      internalID: -2362980103488751882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_71
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 6
+        width: 63
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afca45d981b5882c0800000000000000
+      internalID: -4429190072241967878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_72
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 3
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 019ab317b2679f240800000000000000
+      internalID: 4826018404659603728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_73
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 3
+        width: 54
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d15aa638e74272200800000000000000
+      internalID: 155132837956855069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_74
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 5
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 918e0b20e8961f4e0800000000000000
+      internalID: -1949661105023293415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_75
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 11
+        width: 49
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35dc406c276a8c620800000000000000
+      internalID: 2794666580662078803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_76
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 17
+        width: 22
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ecee973310501fc0800000000000000
+      internalID: -3526230464763335448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_77
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 2
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f177bc6e21b44f740800000000000000
+      internalID: 5184851615563872031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_78
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 4
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69fba89339eb484e0800000000000000
+      internalID: -1980248396601311338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_79
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 0
+        width: 41
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6e93af85dd089a60800000000000000
+      internalID: 7680904375369440875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_80
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 0
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 654d4f4af243b2f00800000000000000
+      internalID: 1093024713803093078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_81
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 5
+        width: 31
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c7b50f3ec11b360800000000000000
+      internalID: 7183554645948333146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TowerHall_82
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 0
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6969c50ee2a390e80800000000000000
+      internalID: -8211968472526317930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TowerHall_0: -670587337042990656
+      TowerHall_1: -3867420529027873033
+      TowerHall_10: -1251110681855805550
+      TowerHall_11: -3120800285705690254
+      TowerHall_12: -3976067269188832811
+      TowerHall_13: -8009765094573072186
+      TowerHall_14: 4727924306243733138
+      TowerHall_15: -804830945360775052
+      TowerHall_16: 4904683904813401713
+      TowerHall_17: -6416355188667896799
+      TowerHall_18: 8028969826663315423
+      TowerHall_19: 8811354158767912137
+      TowerHall_2: 422262320427439850
+      TowerHall_20: -738103211224734256
+      TowerHall_21: 4827476302702633915
+      TowerHall_22: 930044012470293106
+      TowerHall_23: 81786512181790230
+      TowerHall_24: -6395824614817274466
+      TowerHall_25: 8569747788686420088
+      TowerHall_26: -8405562966539840457
+      TowerHall_27: -2336067784591119678
+      TowerHall_28: 8815777707025542996
+      TowerHall_29: 5579923126437359609
+      TowerHall_3: 4376839886720541134
+      TowerHall_30: -5579415175412506688
+      TowerHall_31: 8182858350832780986
+      TowerHall_32: 2118346041643328106
+      TowerHall_33: -1996900905131804648
+      TowerHall_34: -4596548195996716594
+      TowerHall_35: -4468394712945997963
+      TowerHall_36: 4221149000289090679
+      TowerHall_37: 8662754968270232940
+      TowerHall_38: 5979369759699010451
+      TowerHall_39: 3732920323384423456
+      TowerHall_4: 9002399136453142928
+      TowerHall_40: -2077086713956310450
+      TowerHall_41: -6923943300058940015
+      TowerHall_42: 3082884771667074239
+      TowerHall_43: -7737180985096152134
+      TowerHall_44: 3864114879783436111
+      TowerHall_45: 5899805737115869188
+      TowerHall_46: -5001478002281000276
+      TowerHall_47: 5874194872492657129
+      TowerHall_48: 1543945384335662277
+      TowerHall_49: -5395035273956522722
+      TowerHall_5: -607772521770038443
+      TowerHall_50: -5870302779493476340
+      TowerHall_51: -7196244707113317729
+      TowerHall_52: 8045818818156522714
+      TowerHall_53: 3648582151184539205
+      TowerHall_54: 5691758874212296866
+      TowerHall_55: -2320997627628670683
+      TowerHall_56: -7414682755439304101
+      TowerHall_57: -7810529080211654209
+      TowerHall_58: -2542777582513510420
+      TowerHall_59: 4575578744554066359
+      TowerHall_6: 2567701414851156996
+      TowerHall_60: 6431796715263321515
+      TowerHall_61: -1390276319093543611
+      TowerHall_62: -5133065116439978317
+      TowerHall_63: 5552505510066589265
+      TowerHall_64: 3512453404333356626
+      TowerHall_65: 2587449397495465579
+      TowerHall_66: 6310759081746250747
+      TowerHall_67: -7750752820111447181
+      TowerHall_68: 2524445461620568084
+      TowerHall_69: 738095820983632196
+      TowerHall_7: -1430869164363140363
+      TowerHall_70: -2362980103488751882
+      TowerHall_71: -4429190072241967878
+      TowerHall_72: 4826018404659603728
+      TowerHall_73: 155132837956855069
+      TowerHall_74: -1949661105023293415
+      TowerHall_75: 2794666580662078803
+      TowerHall_76: -3526230464763335448
+      TowerHall_77: 5184851615563872031
+      TowerHall_78: -1980248396601311338
+      TowerHall_79: 7680904375369440875
+      TowerHall_8: -834291525613988942
+      TowerHall_80: 1093024713803093078
+      TowerHall_81: 7183554645948333146
+      TowerHall_82: -8211968472526317930
+      TowerHall_9: -7288250496262949728
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

@@ -6,10 +6,12 @@
 | Wizard Pack | LuizMelo | https://luizmelo.itch.io/wizard-pack | CC0 |
 | Monsters Creatures Fantasy | LuizMelo | https://luizmelo.itch.io/monsters-creatures-fantasy | CC0 |
 | Fantasy Warrior | LuizMelo | https://luizmelo.itch.io/fantasy-warrior | CC0 |
+| GothicVania Church Pack (tiles and backgrounds rearranged) | ansimuz | https://opengameart.org/content/gothicvania-church-pack | CC0 |
 | RPG Audio | Kenney | https://kenney.nl/assets/rpg-audio | CC0 |
 | Digital Audio | Kenney | https://kenney.nl/assets/digital-audio | CC0 |
 | Interface Sounds | Kenney | https://kenney.nl/assets/interface-sounds | CC0 |
 | Calm Track | pmiller | https://opengameart.org/content/calm-track | CC0 |
+| Castle Cellar | Bobjt | https://opengameart.org/content/castle-cellar | CC0 |
 | Wooded Crate | GrumpyDiamond | https://opengameart.org/content/wooded-crate | CC0 |
 | Enviroment decorations | CDmir | https://opengameart.org/content/enviroment-decorations | CC0 |
 | Sideview Trees Platformer (Tree Set #1), unmodified | hernandack | https://opengameart.org/content/sideview-trees-platformer | CC BY 3.0 |

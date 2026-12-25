@@ -27,9 +27,9 @@
       frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
       codeUrl: "Build/{{{ CODE_FILENAME }}}",
       streamingAssetsUrl: "StreamingAssets",
-      companyName: "{{{ COMPANY_NAME }}}",
-      productName: "{{{ PRODUCT_NAME }}}",
-      productVersion: "{{{ PRODUCT_VERSION }}}",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
 
       // Enélkül a mentés az oldal újratöltésekor elvész.
       autoSyncPersistentDataPath: true

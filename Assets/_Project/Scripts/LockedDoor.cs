@@ -65,6 +65,11 @@ public class LockedDoor : MonoBehaviour, IInteractable
         // A nyíló kapu már nem állja az utat.
         _collider.enabled = false;
         Play(_openSound);
+
+        if (TryGetComponent(out LevelObject levelObject))
+        {
+            levelObject.MarkDone();
+        }
     }
 
     public string GetPrompt(GameObject actor)

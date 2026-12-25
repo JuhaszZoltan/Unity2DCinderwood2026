@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 743910515190313466}
   - component: {fileID: 6278702774007572662}
   - component: {fileID: 3711472159894387880}
+  - component: {fileID: 3492158025974061616}
   m_Layer: 11
   m_Name: HealthPotionPickup
   m_TagString: Untagged
@@ -145,3 +146,15 @@ MonoBehaviour:
   _item: {fileID: 11400000, guid: d801d1907fd0f0a498c4ed19f1f74f4b, type: 2}
   _pickupSound: {fileID: 8300000, guid: 470e00605f7425c4baf6b4d901f0730d, type: 3}
   _soundPrefab: {fileID: 153989815298740381, guid: 5b1c7e0a94d24f6e8a3f2c16d0e97b41, type: 3}
+--- !u!114 &3492158025974061616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6296813911755871240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cd802fd9ca9f1e418a551680cdb3efb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject

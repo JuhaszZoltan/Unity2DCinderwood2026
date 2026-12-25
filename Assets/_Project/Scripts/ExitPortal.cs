@@ -119,6 +119,9 @@ public class ExitPortal : MonoBehaviour
         }
 
         session.Save();
+
+        // Az ellenőrzőpont és a felvett tárgyak listája ehhez a pályához tartozott.
+        LevelProgress.Clear();
         SceneManager.LoadScene(_nextScene);
     }
 

@@ -1,8 +1,9 @@
 ﻿using System;
+using UnityEngine;
 
 /// <summary>
 /// Egy mentett játék dokumentuma: minden, ami a folytatáshoz kell, egyetlen objektumban.
-/// Csak adat: nincs benne művelet, és nem hivatkozik Unity-objektumra, ezért szöveggé alakítható.
+/// Csak adat: nincs benne művelet, és nem hivatkozik GameObjectre vagy assetre, ezért szöveggé alakítható.
 /// </summary>
 // A JsonUtility csak a [Serializable] osztályok mezőit látja, a tulajdonságokat nem:
 // ezért vannak itt kivételesen nyilvános mezők.
@@ -27,6 +28,14 @@ public class SaveData
     /// Ha a tömb üres, a játékos még az első pályán tart, és nincs mit visszatölteni.
     /// </summary>
     public SavedSlot[] Slots = new SavedSlot[0];
+
+    /// <summary>Igaz, ha a hős nem a pálya elejéről, hanem egy ellenőrzőponttól folytatja. A 2. formátum óta.</summary>
+    public bool HasCheckpoint;
+
+    public Vector2 CheckpointPosition;
+
+    /// <summary>Az ellenőrzőpontig felvett, összetört, kinyitott tárgyak azonosítói. A 2. formátum óta.</summary>
+    public string[] Done = new string[0];
 }
 
 /// <summary>Egy rekesz a mentésben: a tárgy azonosítója és a darabszám.</summary>

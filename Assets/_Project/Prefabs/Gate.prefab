@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4753688682950526300}
   - component: {fileID: 4082373093975660307}
   - component: {fileID: 1839509338009791734}
+  - component: {fileID: 9166481287602860007}
   m_Layer: 0
   m_Name: Gate
   m_TagString: Untagged
@@ -255,3 +256,15 @@ MonoBehaviour:
   _openSpeed: 4
   _openSound: {fileID: 8300000, guid: cee178faedb83f54cae615cb8a72ee6c, type: 3}
   _lockedSound: {fileID: 8300000, guid: 4c262aad91df17045960adb212e8ee1e, type: 3}
+--- !u!114 &9166481287602860007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1069404031321913011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cd802fd9ca9f1e418a551680cdb3efb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject

@@ -4,6 +4,7 @@
 /// Zsákmány: amikor a GameObject életereje elfogy, a megadott eséllyel a listából véletlenül választott prefabokat
 /// (felvehető tárgyat vagy érmét) hagy maga után. Ládára és ellenségre egyaránt való; egy GameObjecten több is
 /// lehet belőle, mindegyik külön dönt. A Health Died eseményére iratkozik fel.
+/// Az egyszeri zsákmányt (szilánk, kulcs) a pálya emlékezete tartja számon: amit a hős már megszerzett, az nem esik újra.
 /// </summary>
 [RequireComponent(typeof(Health))]
 public class LootDrop : MonoBehaviour
@@ -27,11 +28,18 @@ public class LootDrop : MonoBehaviour
     [Tooltip("Ha több darab esik, ekkora távolságra kerülnek egymástól egy sorban, hogy ne takarják egymást.")]
     [SerializeField] private float _spacing = 0.5f;
 
+    [Tooltip("Egyszeri zsákmány (szilánk, kulcs): ha a hős már megszerezte, nem esik újra. Egy objektumon legfeljebb egy ilyen legyen, egy darabbal.")]
+    [SerializeField] private bool _isUnique;
+
     private Health _health;
+    private string _id;
+
+    public bool IsUnique => _isUnique;
 
     private void Awake()
     {
         _health = GetComponent<Health>();
+        _id = LevelProgress.GetId(transform);
     }
 
     private void OnEnable()
@@ -46,6 +54,11 @@ public class LootDrop : MonoBehaviour
 
     private void Health_Died()
     {
+        if (_isUnique && LevelProgress.IsDone(_id))
+        {
+            return;
+        }
+
         // A Random.value a 0-t és az 1-et is adhatja. A > miatt az 1-es esély valóban mindig ad:
         // 1-nél nagyobb számot nem kaphatunk.
         if (_drops.Length == 0 || Random.value > _chance)
@@ -65,7 +78,13 @@ public class LootDrop : MonoBehaviour
             float x = (i - (count - 1) / 2f) * _spacing;
             Vector2 position = (Vector2)transform.position + _offset + new Vector2(x, 0f);
 
-            Instantiate(prefab, position, Quaternion.identity);
+            GameObject drop = Instantiate(prefab, position, Quaternion.identity);
+
+            // A zsákmány a hordozója azonosítóját kapja: így tudja a pálya, hogy ami itt volt, azt már elvitték.
+            if (_isUnique && drop.TryGetComponent(out LevelObject levelObject))
+            {
+                levelObject.Track(_id);
+            }
         }
     }
 }

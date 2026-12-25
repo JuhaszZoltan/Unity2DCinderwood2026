@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2712140897057529801}
   - component: {fileID: 7627636132306126326}
   - component: {fileID: 52295746735890301}
+  - component: {fileID: 649033893894600250}
   m_Layer: 11
   m_Name: ManaPotionPickup
   m_TagString: Untagged
@@ -145,3 +146,15 @@ MonoBehaviour:
   _item: {fileID: 11400000, guid: 7783128decd1fda4eb2b0ddec5e24c76, type: 2}
   _pickupSound: {fileID: 8300000, guid: 470e00605f7425c4baf6b4d901f0730d, type: 3}
   _soundPrefab: {fileID: 153989815298740381, guid: 5b1c7e0a94d24f6e8a3f2c16d0e97b41, type: 3}
+--- !u!114 &649033893894600250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2364631588875663826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cd802fd9ca9f1e418a551680cdb3efb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObject

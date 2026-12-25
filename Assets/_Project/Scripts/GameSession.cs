@@ -52,6 +52,7 @@ public static partial class GameSession
         Clear();
         SaveSlot = saveSlot;
         PlayTime = data.PlayTime;
+        LevelProgress.ReadFrom(data);
 
         // Az első pálya elején készült mentésben még nincs megőrzött táska: a hős ugyanúgy indul, mint új játéknál.
         if (data.Slots.Length == 0)
@@ -84,6 +85,7 @@ public static partial class GameSession
         data.PlayTime = PlayTime;
         data.Coins = Coins;
         data.Embers = Embers;
+        LevelProgress.WriteTo(data);
 
         // Új játék elején még nincs megőrzött táska.
         if (Slots != null)
@@ -125,5 +127,6 @@ public static partial class GameSession
         PlayTime = 0f;
         HasData = false;
         SaveSlot = NoSlot;
+        LevelProgress.Clear();
     }
 }

@@ -2,7 +2,8 @@
 
 /// <summary>
 /// Híd a hős és a megőrzött adatok (GameSession) között. A pálya elején visszatölti, amit a hős az előző pályáról hozott,
-/// a pálya végén (a kijárat kérésére) elmenti, amije éppen van. A hős GameObjectjére való.
+/// és ha van ellenőrzőpont, oda teszi a hőst. A pálya végén (a kijárat kérésére) és az ellenőrzőpontnál elmenti, amije éppen van.
+/// A hős GameObjectjére való.
 /// </summary>
 [RequireComponent(typeof(Inventory))]
 [RequireComponent(typeof(Wallet))]
@@ -23,6 +24,14 @@ public class PlayerSession : MonoBehaviour
     // Start, és nem Awake: addigra a többi component Awake metódusa biztosan lefutott (a táska rekeszei már léteznek).
     private void Start()
     {
+        // Új próbálkozás kezdődik: ami az utolsó ellenőrzőpont óta történt, az nem történt meg.
+        LevelProgress.Rollback();
+
+        if (LevelProgress.HasCheckpoint)
+        {
+            transform.position = LevelProgress.CheckpointPosition;
+        }
+
         if (!GameSession.HasData)
         {
             return;

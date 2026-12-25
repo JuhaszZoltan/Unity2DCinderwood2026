@@ -8,8 +8,8 @@ using UnityEngine;
 /// </summary>
 public static class SaveStore
 {
-    /// <summary>A dokumentum formátumának mostani száma.</summary>
-    public const int CurrentVersion = 1;
+    /// <summary>A dokumentum formátumának mostani száma. 2: ellenőrzőpont. A régi (1.) mentés is olvasható.</summary>
+    public const int CurrentVersion = 2;
 
     public static bool Exists(int slot)
     {

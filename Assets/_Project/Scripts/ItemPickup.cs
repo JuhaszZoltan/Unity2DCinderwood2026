@@ -47,6 +47,11 @@ public class ItemPickup : MonoBehaviour
             sound.Play(_pickupSound);
         }
 
+        if (TryGetComponent(out LevelObject levelObject))
+        {
+            levelObject.MarkDone();
+        }
+
         Destroy(gameObject);
     }
 }

@@ -19,7 +19,7 @@
 | Boss Battle Loop | Pro Sensory | https://opengameart.org/content/boss-battle-loop | CC0 |
 | Wooded Crate | GrumpyDiamond | https://opengameart.org/content/wooded-crate | CC0 |
 | Enviroment decorations | CDmir | https://opengameart.org/content/enviroment-decorations | CC0 |
-| Sideview Trees Platformer (Tree Set #1), unmodified | hernandack | https://opengameart.org/content/sideview-trees-platformer | CC BY 3.0 |
+| Sideview Trees Platformer (Tree Set #1), unmodified | hernandack | https://opengameart.org/content/sideview-trees-platformer | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) |
 | Teleport stone, goblin hut | own work | – | – |
 | Ability icons (staff strike, firebolt, ember burst, sword combo, dash, ground slam), ember | own work | – | – |
 | Item icons (health potion, mana potion, iron key), coin, gate | own work | – | – |

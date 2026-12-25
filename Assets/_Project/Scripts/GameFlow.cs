@@ -9,14 +9,15 @@ public enum GameState
     Playing,
     Paused,
     GameOver,
-    Inventory
+    Inventory,
+    Options
 }
 
 /// <summary>
 /// A játék állapotának gazdája: egyedül ő állítja a játék óráját (Time.timeScale), ő kapcsolja a Player akciócsoportot,
-/// és ő mutatja meg a szünet, a vereség és a táska paneljét.
+/// és ő mutatja meg a szünet, a vereség, a táska és a beállítások paneljét.
 /// A Pause akcióra szünetet tart, az Inventory akcióra kinyitja a táskát, a hős halála után megmutatja a vereség paneljét.
-/// A panelek gombjai a Resume, a RestartLevel és a QuitToMenu metódust hívják.
+/// A panelek gombjai a Resume, a RestartLevel, a ShowOptions, a CloseOptions és a QuitToMenu metódust hívják.
 /// A UI jelenet GameManager objektumára való; a hőst a PlayerBinder adja oda neki.
 /// </summary>
 public class GameFlow : MonoBehaviour, IPlayerBindable
@@ -41,6 +42,10 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
     [Header("Táska")]
     [Tooltip("A táska panelje a HUD-on (az InventoryPanel objektum InventoryPanel componente).")]
     [SerializeField] private InventoryPanel _inventoryPanel;
+
+    [Header("Beállítások")]
+    [Tooltip("A beállítások panelje a HUD-on (az OptionsPanel objektum OptionsPanel componente).")]
+    [SerializeField] private OptionsPanel _optionsPanel;
 
     [Header("Jelenetek")]
     [Tooltip("A főmenü jelenetének neve, pontosan úgy, ahogy a Scene Listben szerepel.")]
@@ -82,6 +87,7 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         _pausePanel.SetActive(false);
         _gameOverPanel.SetActive(false);
         _inventoryPanel.gameObject.SetActive(false);
+        _optionsPanel.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -97,6 +103,10 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
             if (_state == GameState.Playing)
             {
                 SetState(GameState.Paused);
+            }
+            else if (_state == GameState.Options)
+            {
+                CloseOptions();
             }
             else
             {
@@ -126,6 +136,18 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         {
             SetState(GameState.Playing);
         }
+    }
+
+    /// <summary>A szünetpanel Options gombja hívja.</summary>
+    public void ShowOptions()
+    {
+        SetState(GameState.Options);
+    }
+
+    /// <summary>A beállítások Back gombja hívja: vissza a szünethez.</summary>
+    public void CloseOptions()
+    {
+        SetState(GameState.Paused);
     }
 
     /// <summary>A Restart és a Retry gomb hívja: újratölti a pályát.</summary>
@@ -161,6 +183,7 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         _pausePanel.SetActive(_state == GameState.Paused);
         _gameOverPanel.SetActive(_state == GameState.GameOver);
         _inventoryPanel.gameObject.SetActive(_state == GameState.Inventory);
+        _optionsPanel.gameObject.SetActive(_state == GameState.Options);
 
         if (_state == GameState.Playing)
         {
@@ -193,6 +216,10 @@ public class GameFlow : MonoBehaviour, IPlayerBindable
         {
             _inventoryPanel.Open();
             PlaySound(_pauseSound);
+        }
+        else if (_state == GameState.Options)
+        {
+            _optionsPanel.Open();
         }
     }
 

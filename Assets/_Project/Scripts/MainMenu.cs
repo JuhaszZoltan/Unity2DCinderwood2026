@@ -4,8 +4,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// A főmenü: új játékot indít, megmutatja a közreműködők listáját, és kilép a játékból.
-/// A gombok a Play, a ShowCredits, a ShowMain és a Quit metódust hívják.
+/// A főmenü: új játékot indít, megmutatja a beállításokat és a közreműködők listáját, és kilép a játékból.
+/// A gombok a Play, a ShowOptions, a ShowCredits, a ShowMain és a Quit metódust hívják.
 /// A MainMenu jelenet vásznára való.
 /// </summary>
 public class MainMenu : MonoBehaviour
@@ -15,6 +15,9 @@ public class MainMenu : MonoBehaviour
 
     [Tooltip("A főmenü gombjait tartó panel.")]
     [SerializeField] private GameObject _mainPanel;
+
+    [Tooltip("A beállítások panelje (az OptionsPanel objektum OptionsPanel componente).")]
+    [SerializeField] private OptionsPanel _optionsPanel;
 
     [Tooltip("A közreműködők listáját tartó panel.")]
     [SerializeField] private GameObject _creditsPanel;
@@ -47,8 +50,13 @@ public class MainMenu : MonoBehaviour
 
     private void Update()
     {
-        // A Cancel akció (Esc, a kontrolleren a jobb oldali gomb) a Credits panelről visszavisz.
-        if (_creditsPanel.activeSelf && _cancelAction.WasPressedThisFrame())
+        if (!_cancelAction.WasPressedThisFrame())
+        {
+            return;
+        }
+
+        // A Cancel akció (Esc, a kontrolleren a jobb oldali gomb) az alpanelekről visszavisz a főpanelre.
+        if (_creditsPanel.activeSelf || _optionsPanel.gameObject.activeSelf)
         {
             ShowMain();
         }
@@ -61,6 +69,14 @@ public class MainMenu : MonoBehaviour
         SceneManager.LoadScene(_firstLevel);
     }
 
+    /// <summary>Az Options gomb hívja.</summary>
+    public void ShowOptions()
+    {
+        _mainPanel.SetActive(false);
+        _optionsPanel.gameObject.SetActive(true);
+        _optionsPanel.Open();
+    }
+
     /// <summary>A Credits gomb hívja.</summary>
     public void ShowCredits()
     {
@@ -69,9 +85,10 @@ public class MainMenu : MonoBehaviour
         _creditsBackButton.Select();
     }
 
-    /// <summary>A Credits panel Back gombja hívja; induláskor is ez állítja be a paneleket.</summary>
+    /// <summary>Az alpanelek Back gombja hívja; induláskor is ez állítja be a paneleket.</summary>
     public void ShowMain()
     {
+        _optionsPanel.gameObject.SetActive(false);
         _creditsPanel.SetActive(false);
         _mainPanel.SetActive(true);
         _firstButton.Select();

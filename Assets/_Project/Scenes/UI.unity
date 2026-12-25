@@ -225,6 +225,7 @@ GameObject:
   - component: {fileID: 1657921093}
   - component: {fileID: 1657921092}
   - component: {fileID: 1657921094}
+  - component: {fileID: 1657921095}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -250,6 +251,7 @@ MonoBehaviour:
   _gameOverFirstButton: {fileID: 3153358936732732406}
   _gameOverDelay: 1
   _inventoryPanel: {fileID: 3153358936732732408}
+  _optionsPanel: {fileID: 3153358936732732409}
   _menuScene: MainMenu
   _uiSource: {fileID: 3153358936732732405}
   _pauseSound: {fileID: 8300000, guid: a108e6e7ef8f55d45826ca19c08c9ab7, type: 3}
@@ -281,6 +283,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 575c02ad9c2422a4c8915481e189a7d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBinder
+--- !u!114 &1657921095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1657921091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a0522021ba3df34b8dd880543a4d771, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsLoader
+  _mixer: {fileID: 24100000, guid: fc10403eabc0a99428e28808f7a7e779, type: 2}
 --- !u!1001 &3153358936732732404
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -417,6 +432,22 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GameFlow, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 4489970364662614116, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4489970364662614116, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1657921092}
+    - target: {fileID: 4489970364662614116, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CloseOptions
+      objectReference: {fileID: 0}
+    - target: {fileID: 4489970364662614116, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameFlow, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 5005323222198569196, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
       propertyPath: m_text
       value: Paused
@@ -433,6 +464,10 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4293317068
       objectReference: {fileID: 0}
+    - target: {fileID: 7778750253499561849, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1657921092}
     - target: {fileID: 8523159894352919973, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -474,6 +509,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da060fef73be263418121373ee22386b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryPanel
+--- !u!114 &3153358936732732409 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3178225548944549911, guid: 2b4f2a650adbe474590e00c31144219b, type: 3}
+  m_PrefabInstance: {fileID: 3153358936732732404}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb94851d72cdfb43bb6275462a255ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OptionsPanel
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

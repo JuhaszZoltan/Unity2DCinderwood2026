@@ -8,17 +8,18 @@ public enum GameState
 {
     Playing,
     Paused,
-    GameOver
+    GameOver,
+    Inventory
 }
 
 /// <summary>
-/// A játék állapotának gazdája egy pályán: egyedül ő állítja a játék óráját (Time.timeScale),
-/// ő kapcsolja a Player akciócsoportot, és ő mutatja meg a szünet és a vereség paneljét.
-/// A Pause akcióra szünetet tart, a hős halála után megmutatja a vereség paneljét.
+/// A játék állapotának gazdája: egyedül ő állítja a játék óráját (Time.timeScale), ő kapcsolja a Player akciócsoportot,
+/// és ő mutatja meg a szünet, a vereség és a táska paneljét.
+/// A Pause akcióra szünetet tart, az Inventory akcióra kinyitja a táskát, a hős halála után megmutatja a vereség paneljét.
 /// A panelek gombjai a Resume, a RestartLevel és a QuitToMenu metódust hívják.
-/// Jelenetenként egy GameObjectre való (GameManager).
+/// A UI jelenet GameManager objektumára való; a hőst a PlayerBinder adja oda neki.
 /// </summary>
-public class GameFlow : MonoBehaviour
+public class GameFlow : MonoBehaviour, IPlayerBindable
 {
     [Header("Szünet")]
     [Tooltip("A szünet panelje a HUD-on; csak szünet alatt látszik.")]
@@ -28,9 +29,6 @@ public class GameFlow : MonoBehaviour
     [SerializeField] private Button _firstButton;
 
     [Header("Vereség")]
-    [Tooltip("A hős élete: a Died eseménye indítja a vereséget.")]
-    [SerializeField] private Health _playerHealth;
-
     [Tooltip("A vereség panelje a HUD-on; csak a hős halála után látszik.")]
     [SerializeField] private GameObject _gameOverPanel;
 
@@ -39,6 +37,10 @@ public class GameFlow : MonoBehaviour
 
     [Tooltip("Ennyi másodperc telik el a hős halála és a vereség panelje között (ennyi ideig látszik a halál mozdulata).")]
     [SerializeField] private float _gameOverDelay = 1f;
+
+    [Header("Táska")]
+    [Tooltip("A táska panelje a HUD-on (az InventoryPanel objektum InventoryPanel componente).")]
+    [SerializeField] private InventoryPanel _inventoryPanel;
 
     [Header("Jelenetek")]
     [Tooltip("A főmenü jelenetének neve, pontosan úgy, ahogy a Scene Listben szerepel.")]
@@ -56,6 +58,8 @@ public class GameFlow : MonoBehaviour
 
     private InputActionMap _playerMap;
     private InputAction _pauseAction;
+    private InputAction _inventoryAction;
+    private Health _playerHealth;
     private GameState _state = GameState.Playing;
 
     public GameState State => _state;
@@ -64,22 +68,20 @@ public class GameFlow : MonoBehaviour
     {
         _playerMap = InputSystem.actions.FindActionMap("Player");
         _pauseAction = InputSystem.actions.FindAction("Pause");
+        _inventoryAction = InputSystem.actions.FindAction("Inventory");
     }
 
-    private void OnEnable()
+    public void Bind(GameObject player)
     {
+        _playerHealth = player.GetComponent<Health>();
         _playerHealth.Died += PlayerHealth_Died;
-    }
-
-    private void OnDisable()
-    {
-        _playerHealth.Died -= PlayerHealth_Died;
     }
 
     private void Start()
     {
         _pausePanel.SetActive(false);
         _gameOverPanel.SetActive(false);
+        _inventoryPanel.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -96,19 +98,31 @@ public class GameFlow : MonoBehaviour
             {
                 SetState(GameState.Paused);
             }
-            else if (_state == GameState.Paused)
+            else
             {
-                SetState(GameState.Playing);
+                Resume();
             }
-
-            // Vereség után a Pause akció nem csinál semmit: onnan csak a panel gombjai visznek tovább.
+        }
+        else if (_inventoryAction.WasPressedThisFrame())
+        {
+            if (_state == GameState.Playing && !_playerHealth.IsDead)
+            {
+                SetState(GameState.Inventory);
+            }
+            else if (_state == GameState.Inventory)
+            {
+                Resume();
+            }
         }
     }
 
-    /// <summary>A szünetpanel Resume gombja hívja: folytatja a játékot.</summary>
+    /// <summary>
+    /// Bezárja a nyitott panelt, és folytatja a játékot. A szünetpanel Resume és a táskapanel Close gombja hívja.
+    /// Vereség után nem csinál semmit: onnan csak a vereségpanel gombjai visznek tovább.
+    /// </summary>
     public void Resume()
     {
-        if (_state == GameState.Paused)
+        if (_state == GameState.Paused || _state == GameState.Inventory)
         {
             SetState(GameState.Playing);
         }
@@ -146,6 +160,7 @@ public class GameFlow : MonoBehaviour
 
         _pausePanel.SetActive(_state == GameState.Paused);
         _gameOverPanel.SetActive(_state == GameState.GameOver);
+        _inventoryPanel.gameObject.SetActive(_state == GameState.Inventory);
 
         if (_state == GameState.Playing)
         {
@@ -159,8 +174,10 @@ public class GameFlow : MonoBehaviour
             Time.timeScale = 0f;
             _playerMap.Disable();
 
-            // A Pause akció a Player csoport tagja: külön visszakapcsoljuk, különben nem lehetne folytatni.
+            // A Pause és az Inventory akció is a Player csoport tagja: külön visszakapcsoljuk őket,
+            // különben ugyanazzal a gombbal nem lehetne kilépni a panelből.
             _pauseAction.Enable();
+            _inventoryAction.Enable();
         }
 
         if (_state == GameState.Paused)
@@ -171,6 +188,11 @@ public class GameFlow : MonoBehaviour
         else if (_state == GameState.GameOver)
         {
             _gameOverFirstButton.Select();
+        }
+        else if (_state == GameState.Inventory)
+        {
+            _inventoryPanel.Open();
+            PlaySound(_pauseSound);
         }
     }
 
@@ -191,5 +213,10 @@ public class GameFlow : MonoBehaviour
     {
         Time.timeScale = 1f;
         _playerMap.Enable();
+
+        if (_playerHealth != null)
+        {
+            _playerHealth.Died -= PlayerHealth_Died;
+        }
     }
 }

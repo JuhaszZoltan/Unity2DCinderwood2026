@@ -6,17 +6,15 @@ using UnityEngine.UI;
 /// A HUD egy teljes képernyős Image objektumára való; a kép alapállapotban teljesen átlátszó.
 /// </summary>
 [RequireComponent(typeof(Image))]
-public class DamageFlash : MonoBehaviour
+public class DamageFlash : MonoBehaviour, IPlayerBindable
 {
-    [Tooltip("Akinek a sérülésére felvillan (a hős Health komponense).")]
-    [SerializeField] private Health _health;
-
     [Tooltip("A villanás legerősebb átlátszatlansága: 0 = láthatatlan, 1 = teljesen takar.")]
     [SerializeField] private float _maxAlpha = 0.25f;
 
     [Tooltip("Ennyi másodperc alatt halványul el teljesen.")]
     [SerializeField] private float _fadeTime = 0.4f;
 
+    private Health _health;
     private Image _image;
     private float _alpha;
 
@@ -26,16 +24,20 @@ public class DamageFlash : MonoBehaviour
         SetAlpha(0f);
     }
 
-    private void OnEnable()
+    public void Bind(GameObject player)
     {
+        _health = player.GetComponent<Health>();
         _health.Damaged += Health_Damaged;
         _health.Died += Health_Died;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        _health.Damaged -= Health_Damaged;
-        _health.Died -= Health_Died;
+        if (_health != null)
+        {
+            _health.Damaged -= Health_Damaged;
+            _health.Died -= Health_Died;
+        }
     }
 
     private void Update()

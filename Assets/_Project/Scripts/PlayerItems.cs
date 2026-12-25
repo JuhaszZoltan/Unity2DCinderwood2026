@@ -24,6 +24,9 @@ public class PlayerItems : MonoBehaviour
     private AudioSource _source;
     private InputAction[] _itemActions;
 
+    /// <summary>Az első ennyi rekesz van a gyorssávon.</summary>
+    public int QuickSlots => _quickSlots;
+
     private void Awake()
     {
         _inventory = GetComponent<Inventory>();
@@ -46,18 +49,22 @@ public class PlayerItems : MonoBehaviour
         {
             if (_itemActions[i].WasPressedThisFrame())
             {
-                Use(i);
+                TryUse(i);
             }
         }
     }
 
-    private void Use(int index)
+    /// <summary>
+    /// Megpróbál elhasználni egy darabot a megadott rekeszből. Hamisat ad vissza, ha a rekesz üres, a tárgy nem használható el,
+    /// vagy most semmit nem adna (teli az élet, teli a mana). A gyorssáv gombjai és a táskapanel is ezt hívja.
+    /// </summary>
+    public bool TryUse(int index)
     {
         ItemStack stack = _inventory.GetSlot(index);
 
         if (stack == null || stack.Item.Type != ItemType.Consumable)
         {
-            return;
+            return false;
         }
 
         ItemData item = stack.Item;
@@ -70,7 +77,7 @@ public class PlayerItems : MonoBehaviour
         // Ha a tárgy semmit nem adott volna (teli az élet, teli a mana), nem fogy el.
         if (!healed && !restored)
         {
-            return;
+            return false;
         }
 
         _inventory.RemoveAt(index);
@@ -79,5 +86,7 @@ public class PlayerItems : MonoBehaviour
         {
             _source.PlayOneShot(_useSound);
         }
+
+        return true;
     }
 }

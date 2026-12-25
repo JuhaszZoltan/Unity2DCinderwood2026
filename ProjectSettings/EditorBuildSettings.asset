@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Victory.unity
     guid: 789597d4eed4b2745b169854c18f3c89
+  - enabled: 1
+    path: Assets/_Project/Scenes/UI.unity
+    guid: 1c7168453844d0c45b7f34de082520e3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

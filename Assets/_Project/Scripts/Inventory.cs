@@ -105,6 +105,15 @@ public class Inventory : MonoBehaviour
         OnChanged();
     }
 
+    /// <summary>Kicseréli két rekesz tartalmát. Üres rekesszel is működik: ilyenkor a köteg átköltözik.</summary>
+    public void Swap(int first, int second)
+    {
+        ItemStack temporary = _slots[first];
+        _slots[first] = _slots[second];
+        _slots[second] = temporary;
+        OnChanged();
+    }
+
     /// <summary>Hány darab van a táskában a megadott tárgyból, az összes rekeszt együtt számolva.</summary>
     public int CountOf(ItemData item)
     {

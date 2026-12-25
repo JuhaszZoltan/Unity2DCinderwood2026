@@ -7,10 +7,10 @@ using UnityEngine.UI;
 /// hogy a játékos hiába nyomta meg a gombját. Mindent a hozzá kötött Ability komponensből olvas ki.
 /// A HUD képességsávjának egy-egy ikonjára való.
 /// </summary>
-public class AbilityIcon : MonoBehaviour
+public class AbilityIcon : MonoBehaviour, IPlayerBindable
 {
-    [Tooltip("A képesség, amelyet az ikon mutat (a hős egyik gyerekobjektuma).")]
-    [SerializeField] private Ability _ability;
+    [Tooltip("A hős hányadik képességét mutatja. A sorszám 0-tól indul, a sorrend a képességek sorrendje a Player prefab Hierarchyjében.")]
+    [SerializeField] private int _abilityIndex;
 
     [Tooltip("Az ikon képe.")]
     [SerializeField] private Image _icon;
@@ -30,6 +30,7 @@ public class AbilityIcon : MonoBehaviour
     [Tooltip("A rázkódás legnagyobb kitérése képpontban.")]
     [SerializeField] private float _shakeDistance = 6f;
 
+    private Ability _ability;
     private AudioSource _source;
     private RectTransform _iconTransform;
     private Vector2 _restPosition;
@@ -42,18 +43,29 @@ public class AbilityIcon : MonoBehaviour
         _restPosition = _iconTransform.anchoredPosition;
     }
 
-    private void OnEnable()
+    public void Bind(GameObject player)
     {
+        // A GetComponentsInChildren fentről lefelé járja be a hierarchiát, ezért a sorrend mindig ugyanaz.
+        Ability[] abilities = player.GetComponentsInChildren<Ability>();
+        _ability = abilities[_abilityIndex];
         _ability.Denied += Ability_Denied;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        _ability.Denied -= Ability_Denied;
+        if (_ability != null)
+        {
+            _ability.Denied -= Ability_Denied;
+        }
     }
 
     private void Update()
     {
+        if (_ability == null)
+        {
+            return;
+        }
+
         _cooldownOverlay.fillAmount = _ability.CooldownFraction;
 
         if (_ability.CanAfford)

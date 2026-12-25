@@ -193,7 +193,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9a7955309b56c44d8eab70e69ecdbd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
-  _health: {fileID: 0}
   _background: {fileID: 8401909478175428909}
   _fill: {fileID: 2444853847379709300}
   _hideWhenFull: 1

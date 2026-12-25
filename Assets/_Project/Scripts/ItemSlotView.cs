@@ -3,14 +3,11 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Egy rekesz képe a HUD-on: a táska megadott sorszámú rekeszének tárgyát és darabszámát mutatja.
+/// Egy rekesz képe a gyorssávon és a táskapanelen: a táska megadott sorszámú rekeszének tárgyát és darabszámát mutatja.
 /// Az Inventory Changed eseményére rajzolja újra magát.
 /// </summary>
-public class ItemSlotView : MonoBehaviour
+public class ItemSlotView : MonoBehaviour, IPlayerBindable
 {
-    [Tooltip("A hős táskája.")]
-    [SerializeField] private Inventory _inventory;
-
     [Tooltip("Melyik rekeszt mutatja. A sorszám 0-tól indul: az 1-es gombhoz a 0 tartozik.")]
     [SerializeField] private int _slotIndex;
 
@@ -20,19 +17,27 @@ public class ItemSlotView : MonoBehaviour
     [Tooltip("A darabszámot mutató szöveg.")]
     [SerializeField] private TMP_Text _countLabel;
 
-    private void OnEnable()
+    private Inventory _inventory;
+
+    /// <summary>Megmondja, melyik rekeszt mutassa. A táskapanel hívja, amely a rekeszeit futás közben hozza létre.</summary>
+    public void SetSlot(int slotIndex)
     {
+        _slotIndex = slotIndex;
+    }
+
+    public void Bind(GameObject player)
+    {
+        _inventory = player.GetComponent<Inventory>();
         _inventory.Changed += Inventory_Changed;
-    }
-
-    private void OnDisable()
-    {
-        _inventory.Changed -= Inventory_Changed;
-    }
-
-    private void Start()
-    {
         Refresh();
+    }
+
+    private void OnDestroy()
+    {
+        if (_inventory != null)
+        {
+            _inventory.Changed -= Inventory_Changed;
+        }
     }
 
     private void Inventory_Changed()

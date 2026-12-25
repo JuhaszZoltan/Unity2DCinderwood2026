@@ -6,11 +6,8 @@ using UnityEngine.UI;
 /// a script csak a színüket váltja az Embers EmbersChanged eseményére.
 /// A HUD EmberPips objektumára való.
 /// </summary>
-public class EmberPips : MonoBehaviour
+public class EmberPips : MonoBehaviour, IPlayerBindable
 {
-    [Tooltip("Akinek a tölteteit mutatja (a hős).")]
-    [SerializeField] private Embers _embers;
-
     [Tooltip("A pöttyök képei balról jobbra; annyi legyen, amennyi a töltetek maximuma.")]
     [SerializeField] private Image[] _pips;
 
@@ -20,19 +17,21 @@ public class EmberPips : MonoBehaviour
     [Tooltip("Az üres hely színe: a kép sötét árnyéka marad a helyén.")]
     [SerializeField] private Color _emptyColor = new Color(0.25f, 0.25f, 0.25f, 0.8f);
 
-    private void OnEnable()
+    private Embers _embers;
+
+    public void Bind(GameObject player)
     {
+        _embers = player.GetComponent<Embers>();
         _embers.EmbersChanged += Embers_EmbersChanged;
-    }
-
-    private void OnDisable()
-    {
-        _embers.EmbersChanged -= Embers_EmbersChanged;
-    }
-
-    private void Start()
-    {
         Refresh();
+    }
+
+    private void OnDestroy()
+    {
+        if (_embers != null)
+        {
+            _embers.EmbersChanged -= Embers_EmbersChanged;
+        }
     }
 
     private void Embers_EmbersChanged()

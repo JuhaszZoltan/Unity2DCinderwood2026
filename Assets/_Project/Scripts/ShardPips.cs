@@ -6,11 +6,8 @@ using UnityEngine.UI;
 /// Ugyanaz a minta, mint az EmberPips, csak a szám máshonnan jön: a táskától (Inventory) kérdezi meg.
 /// A HUD ShardPips objektumára való.
 /// </summary>
-public class ShardPips : MonoBehaviour
+public class ShardPips : MonoBehaviour, IPlayerBindable
 {
-    [Tooltip("A hős táskája.")]
-    [SerializeField] private Inventory _inventory;
-
     [Tooltip("A szilánk adatlapja (ItemData asset).")]
     [SerializeField] private ItemData _shard;
 
@@ -23,19 +20,21 @@ public class ShardPips : MonoBehaviour
     [Tooltip("A hiányzó szilánk színe: a kép sötét árnyéka marad a helyén.")]
     [SerializeField] private Color _emptyColor = new Color(0.4f, 0.4f, 0.45f, 0.9f);
 
-    private void OnEnable()
+    private Inventory _inventory;
+
+    public void Bind(GameObject player)
     {
+        _inventory = player.GetComponent<Inventory>();
         _inventory.Changed += Inventory_Changed;
-    }
-
-    private void OnDisable()
-    {
-        _inventory.Changed -= Inventory_Changed;
-    }
-
-    private void Start()
-    {
         Refresh();
+    }
+
+    private void OnDestroy()
+    {
+        if (_inventory != null)
+        {
+            _inventory.Changed -= Inventory_Changed;
+        }
     }
 
     private void Inventory_Changed()

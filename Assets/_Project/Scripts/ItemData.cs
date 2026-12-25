@@ -12,6 +12,10 @@ public class ItemData : ScriptableObject
     [Tooltip("A tárgy neve, ahogy a játékos látja.")]
     [SerializeField] private string _displayName;
 
+    [Tooltip("Egy-két mondat a tárgyról: a táskapanel mutatja a kijelölt rekesz mellett.")]
+    [TextArea(2, 4)]
+    [SerializeField] private string _description;
+
     [Tooltip("A tárgy képe: ez látszik a pályán és a HUD rekeszében is.")]
     [SerializeField] private Sprite _icon;
 
@@ -28,6 +32,7 @@ public class ItemData : ScriptableObject
     [SerializeField] private int _manaRestored;
 
     public string DisplayName => _displayName;
+    public string Description => _description;
     public Sprite Icon => _icon;
     public ItemType Type => _type;
     public int MaxStack => _maxStack;

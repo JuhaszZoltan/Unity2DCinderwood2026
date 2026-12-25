@@ -5,27 +5,26 @@ using UnityEngine;
 /// Érmeszámláló a HUD-on: a hős erszényének (Wallet) tartalmát írja ki.
 /// A Wallet CoinsChanged eseményére frissül.
 /// </summary>
-public class CoinCounter : MonoBehaviour
+public class CoinCounter : MonoBehaviour, IPlayerBindable
 {
-    [Tooltip("A hős erszénye.")]
-    [SerializeField] private Wallet _wallet;
-
     [Tooltip("A számot mutató szöveg.")]
     [SerializeField] private TMP_Text _label;
 
-    private void OnEnable()
+    private Wallet _wallet;
+
+    public void Bind(GameObject player)
     {
+        _wallet = player.GetComponent<Wallet>();
         _wallet.CoinsChanged += Wallet_CoinsChanged;
-    }
-
-    private void OnDisable()
-    {
-        _wallet.CoinsChanged -= Wallet_CoinsChanged;
-    }
-
-    private void Start()
-    {
         Refresh();
+    }
+
+    private void OnDestroy()
+    {
+        if (_wallet != null)
+        {
+            _wallet.CoinsChanged -= Wallet_CoinsChanged;
+        }
     }
 
     private void Wallet_CoinsChanged()

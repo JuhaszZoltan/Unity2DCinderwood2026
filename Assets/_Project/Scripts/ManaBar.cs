@@ -6,28 +6,26 @@ using UnityEngine.UI;
 /// Ugyanúgy működik, mint az életcsík: a Mana ManaChanged eseményére rajzolja újra magát.
 /// A HUD ManaBar objektumára való.
 /// </summary>
-public class ManaBar : MonoBehaviour
+public class ManaBar : MonoBehaviour, IPlayerBindable
 {
-    [Tooltip("Akinek a manáját mutatja (a hős).")]
-    [SerializeField] private Mana _mana;
-
     [Tooltip("A kitöltés képe (Image Type: Filled).")]
     [SerializeField] private Image _fill;
 
-    private void OnEnable()
+    private Mana _mana;
+
+    public void Bind(GameObject player)
     {
+        _mana = player.GetComponent<Mana>();
         _mana.ManaChanged += Mana_ManaChanged;
-    }
-
-    private void OnDisable()
-    {
-        _mana.ManaChanged -= Mana_ManaChanged;
-    }
-
-    // A Mana az Awake metódusában állítja be a kezdőértéket; a Start mindig az Awake-ek után fut.
-    private void Start()
-    {
         Refresh();
+    }
+
+    private void OnDestroy()
+    {
+        if (_mana != null)
+        {
+            _mana.ManaChanged -= Mana_ManaChanged;
+        }
     }
 
     private void Mana_ManaChanged()

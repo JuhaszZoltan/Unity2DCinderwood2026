@@ -86,6 +86,16 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     public float GroundSpeedFactor { get; set; } = 1f;
 
+    /// <summary>
+    /// Igaz, amíg a hős talajon áll. A kamera ebből tudja, melyik szinthez igazodjon.
+    /// Az elrugaszkodás után a talajérzékelő a fizika következő lépéséig még igazat mond, a hős viszont már emelkedik:
+    /// aki ugrik, az innen nézve az első pillanattól a levegőben van.
+    /// </summary>
+    public bool IsGrounded
+    {
+        get { return _isGrounded && !_isJumping; }
+    }
+
     /// <summary>Akkor szól, amikor a hős elrugaszkodik.</summary>
     public event Action Jumped;
 

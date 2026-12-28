@@ -4,7 +4,7 @@
 <!-- pdf-only
 <div class="gdd-cover-art"><img src="img/gdd-cover.jpg" alt="Cinderwood: the wizard's apprentice at the edge of the forest"></div>
 <p class="cover-title">Cinderwood</p>
-<p class="cover-sub">Game Design Document · version 0.21</p>
+<p class="cover-sub">Game Design Document · version 0.22</p>
 <p class="gdd-cover-line">A wizard's apprentice fights through a cursed forest with a staff, a firebolt and a handful of embers to relight the watchtower beacon.</p>
 -->
 
@@ -26,8 +26,8 @@ Licence: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 | | |
 |---|---|
 | Working title | Cinderwood |
-| Document version | 0.21 |
-| Date | 2026-12-25 |
+| Document version | 0.22 |
+| Date | 2026-12-28 |
 | Status | Released: playable from start to finish; balancing continues in patches |
 | Engine | Unity 6.7 LTS (6000.7), Universal 2D |
 
@@ -60,6 +60,7 @@ Licence: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 | 0.19 | 2026-12-25 | The Huntress built (3.4, A.4): a charged bow instead of collected arrows and a dagger; pack chosen (14) |
 | 0.20 | 2026-12-25 | Crouch (3.1, 6.1, 7, A.1) and its two places in the levels (6.2, 6.3) |
 | 0.21 | 2026-12-25 | The document catches up with the released game: status, milestones (13.2), asset list (14), Web page (15.3) |
+| 0.22 | 2026-12-28 | First public playtest evaluated (new section 13.5): the camera follows the ground level, looks down while falling and crouching, and shows a wider area (8, 10.3, A.9) |
 
 ---
 
@@ -378,7 +379,7 @@ These follow from how the hero moves (3.1, Appendix A.1). Unlike the values in t
 | Minimum ceiling height above a walkable floor | 3 tiles |
 | Minimum platform length where an enemy patrols | 6 tiles |
 | Distance between checkpoints | 40–60 tiles |
-| Screen size in tiles | 16 × 9 |
+| Screen size in tiles | 20 × 11.25 (until 0.21: 16 × 9) |
 
 ### 6.2 Level 1: Whispering Woods
 
@@ -472,11 +473,16 @@ Rules for the port: landscape orientation only; the main buttons are at least 9 
 
 ## 8. Camera
 
-- Follows the hero with a small dead zone, so short movements do not move the camera.
+- Sideways it follows the hero with a small dead zone, so short movements do not move the camera.
+- Up and down it follows **the ground the hero stands on**, not the hero. A jump does not move the view, and after landing the view always returns to the same place above the ground.
+- When the hero falls below the last ground, the view follows at once and moves a little further down. The player always sees at least three units below the feet.
+- Crouching doubles as looking down: after a short moment the view moves lower. A quick duck does not trigger it.
 - Looks a little ahead in the facing direction, so the player sees more of what is coming than of what is behind.
 - Never shows the area outside the level: each level defines a boundary.
-- Vertical movement is damped more than horizontal.
+- A very high bounce (mushroom) lifts the view only when the hero would leave the screen.
 - Screen shake on Ember Burst, on taking damage and on boss teleports; can be switched off in the options. Never on frequent events such as landing or a normal hit.
+
+The second, third and fourth rule are the result of the first public playtest (13.5).
 
 Values: Appendix A.9.
 
@@ -562,7 +568,8 @@ Rule of thumb: **cool = scenery, warm = gameplay.** If a prop is only decoration
 
 | | Value | Consequence |
 |---|---|---|
-| Camera | orthographic, size 4.5, 16:9 | the screen shows **16 × 9 units**, exactly one 512 × 288 background image |
+| Camera | orthographic, size 5.625, 16:9 (until 0.21: 4.5) | the screen shows **20 × 11.25 units**. On a 1080-line screen one tile pixel is exactly 3 × 3 screen pixels and one character pixel 2 × 2 |
+| Background layers | drawn for 16 × 9 units (512 × 288), scaled by 1.25 | one image fills the screen again |
 | Environment art (tiles, backgrounds, props) | 32 pixels per unit | one tile is one unit |
 | Characters | 48 pixels per unit | the hero (about 86 pixels tall in the source art) stands about 1.8 units tall |
 | Import settings | point filtering, no compression | pixels stay sharp |
@@ -579,7 +586,7 @@ Characters therefore have smaller pixels than the environment (mixed pixel densi
 
 Both pictures show the Game view of the sample project at the end of chapter 3 of the course: final art at final scale, before the hero is added.
 
-**Figure 1:** the start of level 1. One screen is 16 × 9 tiles; the top of the ground is 2 tiles above the bottom edge of the screen.
+**Figure 1:** the start of level 1, drawn for the first camera size: one screen is 16 × 9 tiles; the top of the ground is 2 tiles above the bottom edge of the screen.
 
 <p class="figure"><img class="shot" src="img/gdd-mockup-01-start.jpg" alt="Mockup: the start of level 1" width="560"></p>
 
@@ -735,6 +742,30 @@ Assets/
 2. Where did the player die most often, and did they think it was fair?
 3. Did the player notice the shard counter before reaching the portal?
 4. How long did Level 1 take? Target: 3–4 minutes on the second try.
+
+### 13.5 Playtest results
+
+A playtest is worth as much as what it changes. Every remark gets one line here: what the player said, what we found when we measured it, and what we decided. The design sections are updated afterwards, and the change log names the version.
+
+**First playtest, before release (2026-12-25, development build)**
+
+| What the player said | What we found | What we decided |
+|---|---|---|
+| "I found the button for the gate by accident." | the Use button was not shown anywhere near a locked thing | button prompts at the gate, the portal and people (3.6) |
+| "It is not clear what the rune shards are for." | no message at pickup, nothing on the portal shows that shards are missing | pickup messages, shard sockets in the portal, a friendly character who explains it (3.7) |
+| "The swinging log should not hurt from above." | the whole log was one hazard | the top is safe and can be ridden (5) |
+| "The quick slots belong on the D-pad." | the D-pad was unused | quick slots on the D-pad (7) |
+
+**First public playtest, after release (2026-12-28, Web build of 0.39.1)**
+
+| What the player said | What we found | What we decided |
+|---|---|---|
+| "Often I can't see whether there is a platform below me." | only 1.1 units were visible below the feet after a jump (1.9 before it), and falling from a high ledge the feet left the screen | the view follows the ground level and falls with the hero: 3.6 units below the feet on the ground, more than 3 while falling from the same ledge (8) |
+| "If I climb high and come back, the camera does not return." | the vertical dead zone was 1.8 units high, and the camera stopped at its edge: 0.84 units above its original place | no vertical dead zone; the resting place is fixed above the ground (8) |
+| "When crouching, the camera could look lower." | the hero had no way to look down on purpose | crouching for 0.4 s moves the view 3 units down (8) |
+| "It could be a little further away." | 16 × 9 units, and at 1080 lines a tile pixel was 3.75 screen pixels wide | 20 × 11.25 units, whole pixels (10.3) |
+
+**What we did not change:** the horizontal camera (nobody complained), the size of the boss arena view, and the levels themselves. A camera problem is solved in the camera, not by moving platforms.
 
 ---
 
@@ -932,7 +963,13 @@ Drops: ember 50%, health potion 15%, mana potion 15%, coin 1–3 always (the Fly
 
 | Element | Value (T) |
 |---|---|
+| Visible area | 20 × 11.25 units (boss arena: 21.3 × 12) |
 | Camera look-ahead | 2 units in the facing direction |
+| Height of the view's centre above the ground | 2 units; 3.6 units are visible below the feet |
+| Rise without camera movement | 4 units (a jump is 3.2) |
+| Look down while falling | as far as the hero has fallen, at most 2 units |
+| Look down while crouching | 3 units, after 0.4 s |
+| Time to reach a new height | about 0.25 s, 0.15 s while falling |
 | Low-health vignette | stays visible at or below 30% health |
 | Hit stop | 0.08 s when the hero is hit, 0.04 s when a melee hit lands |
 | Touch buttons (Android port), on a 6.3-inch screen | stick 18 mm, Jump 11.6 mm, main abilities 9.5 mm, quick item slots 6 mm (too small, to be improved) |

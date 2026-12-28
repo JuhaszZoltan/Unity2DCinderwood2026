@@ -475,7 +475,7 @@ Rules for the port: landscape orientation only; the main buttons are at least 9 
 
 - Sideways it follows the hero with a small dead zone, so short movements do not move the camera.
 - Up and down it follows **the ground the hero stands on**, not the hero. A jump does not move the view, and after landing the view always returns to the same place above the ground.
-- When the hero falls below the last ground, the view follows at once and moves a little further down. The player always sees at least three units below the feet.
+- When the hero falls below the last ground, the view follows at once and moves a little further down. Standing on the ground, the player sees 3.6 units below the feet; during a fall of four units it stays above 3, and even after a longer fall or a mushroom bounce above 2.
 - Crouching doubles as looking down: after a short moment the view moves lower. A quick duck does not trigger it.
 - Looks a little ahead in the facing direction, so the player sees more of what is coming than of what is behind.
 - Never shows the area outside the level: each level defines a boundary.
